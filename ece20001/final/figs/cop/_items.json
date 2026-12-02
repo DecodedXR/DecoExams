@@ -1,0 +1,610 @@
+{
+ "9.1": {
+  "files": [
+   "cop_9_1.png"
+  ],
+  "text": "9.1 Choose an equivalent scheme for a general circuit with an idea transformer\n(see the picture to the right) from the set below:\n",
+  "nopt": 0
+ },
+ "9.2": {
+  "files": [
+   "cop_9_2.png"
+  ],
+  "text": "9.2 Find the output current ˜IO of the ideal transformer. Given ˜IS = 2A\n",
+  "nopt": 0
+ },
+ "9.3": {
+  "files": [
+   "cop_9_3.png"
+  ],
+  "text": "9.3 What must R be such that it absorbs maximum power?\n(1)\n1.5 Ω\n(2)\n15 Ω\n(3)\n150 Ω\n(4)\n1.5 k Ω\n(5)\n15 k Ω\n(6)\n0.75 Ω\n(7)\n7.5 Ω\n(8)\n75 Ω\n(9)\nNone of the above\n",
+  "nopt": 9
+ },
+ "9.4": {
+  "files": [
+   "cop_9_4.png"
+  ],
+  "text": "9.4 Find the input impedance of the following circuit.\nThe transformer is\nassumed ideal.\n",
+  "nopt": 0
+ },
+ "9.5": {
+  "files": [
+   "cop_9_5.png",
+   "cop_9_5_p2.png"
+  ],
+  "text": "9.5 For the ideal transformer circuit below, find Zin\n(1)\n(5 + j7) Ω\n(2)\n(7 + j9) Ω\n(3)\n(21 + j23) Ω\n(4)\n(5 - j7) Ω\n(5)\n(4 + j4) Ω\n(6)\n(6 + j8) Ω\n(7)\n(13 + j15) Ω\n(8)\nNone of the above\n",
+  "nopt": 8
+ },
+ "9.6": {
+  "files": [
+   "cop_9_6.png"
+  ],
+  "text": "9.6 For the ideal transformer circuit below, find the output voltage ˆVO\n(1)\n30.5 ∠−60◦V\n(2)\n30 ∠120◦V\n(3)\n10 ∠60◦V\n(4)\n30 ∠60◦V\n(5)\n30 ∠0◦V\n(6)\n36.2 ∠80◦V\n(7)\n42.5 ∠100◦V\n(8)\nNone of the above\n",
+  "nopt": 8
+ },
+ "9.7": {
+  "files": [
+   "cop_9_7.png"
+  ],
+  "text": "9.7 From the ideal transformer figure shown below, find the voltage VX\n(1)\nVX = 32∠−90◦V\n(2)\nVX = 64∠−90◦V\n(3)\nVX = 32∠−45◦V\n(4)\nVX = 64∠+ 90◦V\n(5)\nVX = 32∠+ 45◦V\n(6)\nVX = 64∠−45◦V\n(7)\nVX = 64∠0◦V\n(8)\nNone of the above\n",
+  "nopt": 8
+ },
+ "9.8": {
+  "files": [
+   "cop_9_8.png"
+  ],
+  "text": "9.8 Solve for ˜V assuming an ideal transformer.\n(1)\n32 V\n(2)\n10 V\n(3)\n40 V\n(4)\n8 V\n(5)\n15 V\n(6)\n-10 V\n(7)\n-40 V\n",
+  "nopt": 7
+ },
+ "9.9": {
+  "files": [
+   "cop_9_9.png"
+  ],
+  "text": "9.9 Find IRMS if VRMS = 2V in A. Assume transformer is ideal.\n",
+  "nopt": 0
+ },
+ "9.10": {
+  "files": [
+   "cop_9_10.png",
+   "cop_9_10_p2.png"
+  ],
+  "text": "9.10 For the transformer circuit shown below, a = 0.5, C = 4F, ZS(ω) = 1Ω.\nThen ZI(ω) =:\n(1)\n16jω\n(2)\n1\njω\n(3)\n1\n16jω\n(4)\n1\n4jω\n(5)\n0.5jω\n(6)\n2\njω\n(7)\n1\n8jω\n(8)\n8\njω\n(9)\nNone of the above\n",
+  "nopt": 9
+ },
+ "9.11": {
+  "files": [
+   "cop_9_11.png"
+  ],
+  "text": "9.11 In the circuit below ZS(ω) = 2Ω, C =\n1\n25F.\nThe transfer function of\nH(ω) = Vout(ω)\nVin(ω) =:\n(1)\n1\n2(25)2jω+1\n(2)\n1\n50jω+1\n(3)\n1\n2jω+1\n(4)\n5\n2jω+1\n(5)\n0.5\n2jω+1\n(6)\n5\n50jω+1\n(7)\n2\n2jω+1\n(8)\n5\n2(25)2jω+1\n(9)\nNone of the above\n",
+  "nopt": 9
+ },
+ "9.12": {
+  "files": [
+   "cop_9_12.png"
+  ],
+  "text": "9.12 For the circuit below, RS = 10Ω, Ri = 40Ωand the LOAD resistor is\nRL = 1\n8. The value of the turns ratio a for maximum power transfer to\nthe load resistor is a =:\n",
+  "nopt": 0
+ },
+ "9.13": {
+  "files": [
+   "cop_9_13.png"
+  ],
+  "text": "9.13 Consider the circuit below. Note that the voltage source is AC, and the\nfrequency has already been accounted for all impedance shown.\n(1)\n11.8 ∠27.82◦V\n(2)\n11.8 ∠152.18◦V\n(3)\n11.8 ∠−27.82◦V\n(4)\n11.8 ∠−152.18◦V\n(5)\n59 ∠−170.95◦V\n(6)\n59 ∠170.95◦V\n(7)\nNone of the above\n",
+  "nopt": 7
+ },
+ "9.14": {
+  "files": [
+   "cop_9_14.png"
+  ],
+  "text": "9.14 For the circuit in Fig 9.41, find the output current ˜IO and the equivalent\nimpedance seen by the source at the primary side of the ideal transformer.\n",
+  "nopt": 0
+ },
+ "9.15": {
+  "files": [
+   "cop_9_15.png",
+   "cop_9_15_p2.png",
+   "cop_9_15_p3.png"
+  ],
+  "text": "9.15 For the circuit given below. the Thevenin equivalent impedance Zth(ω) is\n(1)\njω\n2\n(2)\n2\njω\n(3)\njω\n(4)\n2jω\n(5)\n1\n(6)\n2\n(7)\njω\n4\n(8)\n8jω\n(9)\nNone of the above\nSemiconductors\n",
+  "nopt": 9
+ },
+ "10.1": {
+  "files": [
+   "cop_10_1.png"
+  ],
+  "text": "10.1 An intrinsic semiconductor is found to have 1 × 1014 holes in its valence\nband. How many electrons are in its conduction band?\n",
+  "nopt": 0
+ },
+ "10.2": {
+  "files": [
+   "cop_10_2.png"
+  ],
+  "text": "10.2 An intrinsic silicon crystal is heated to 380 K. Estimate the number of\nelectrons in its conduction band (Hint: see Figure 10.16).\n",
+  "nopt": 0
+ },
+ "10.3": {
+  "files": [
+   "cop_10_3.png"
+  ],
+  "text": "10.3 Which of the following is true for a p-type semiconductor when zero volts\nis applied across it? In the options below, n is the free electron density, p\nis the hole density and T is temperature.\n(1)\nn = p only in the extrinsic T region but not in the other regions\n(2)\nn > p only in the extrinsic T region but not in the other regions\n(3)\nn > p irrespective of T\n(4)\np = n only in the freeze-out region but not in the other regions\n(5)\nnp = n2\ni irrespective of T\n(6)\nNone of the above\n",
+  "nopt": 6
+ },
+ "10.4": {
+  "files": [
+   "cop_10_4.png"
+  ],
+  "text": "10.4 Explain what a hole is as clearly as possible.\nYou should address its\nproperties and its role in a semiconductor. Your explanation should be\nprimarily verbal, but you may include equations and diagrams.\n",
+  "nopt": 0
+ },
+ "10.5": {
+  "files": [
+   "cop_10_5.png"
+  ],
+  "text": "10.5 Explain the difference between the conduction band and the valence band\nin a semiconductor as clearly as possible.\nYour explanation should be\nprimarily verbal with diagrams to support the verbal.\n",
+  "nopt": 0
+ },
+ "10.6": {
+  "files": [
+   "cop_10_6.png"
+  ],
+  "text": "10.6 As temperature increases for a doped semiconductor, what is the correct\nsequence of regions?\n(1)\nintrinsic →extrinsic →freeze-out\n(2)\nintrinsic →freeze-out →extrinsic\n(3)\nextrinsic →intrinsic →freeze-out\n(4)\nextrinsic →freeze-out →intrinsic\n(5)\nfreeze-out →intrinsic →extrinsic\n(6)\nfreeze-out →extrinsic →intrinsic\n",
+  "nopt": 6
+ },
+ "10.7": {
+  "files": [
+   "cop_10_7.png",
+   "cop_10_7_p2.png"
+  ],
+  "text": "10.7 As temperature increases, which electron is more likely to be released into\nthe conduction band first?\n(1)\n5th electron not bonded to a neighboring Silicon atom (i.e. dopant)\n(2)\nAn electron bonded between the n-type dopant and Silicon\n(3)\nAn electron bonded between two silicon atoms\n",
+  "nopt": 3
+ },
+ "10.8": {
+  "files": [
+   "cop_10_8.png"
+  ],
+  "text": "10.8 It is safe to say that column III and V elements in the periodic table\ncontribute what?\n(1)\nelectrons and holes, respectively\n(2)\nholes and electrons, respectively\n(3)\nneither and holes, respectively\n(4)\nneither and electrons, respectively\n(5)\nholes and neither, respectively\n(6)\nelectrons and neither, respectively\n",
+  "nopt": 6
+ },
+ "10.9": {
+  "files": [
+   "cop_10_9.png"
+  ],
+  "text": "10.9 Two different samples of the semiconductor gallium arsenic (GaAs) were\ndoped by silicon (Si), but in a different manner. In the first sample, the\nsilicon atoms replaced some of the gallium (Gs) atoms.\nIn the second\nsample, the silicon atoms replaced some of the arsenic (As) atoms. What\nkind of doping p-type or n-type in those tow samples did this lead in?\n",
+  "nopt": 0
+ },
+ "10.10": {
+  "files": [
+   "cop_10_10.png"
+  ],
+  "text": "10.10 If the bandgap energy increased what would happen to the intrinsic carrier\nconcentration?\n",
+  "nopt": 0
+ },
+ "10.11": {
+  "files": [
+   "cop_10_11.png"
+  ],
+  "text": "10.11 For a intrinsic semiconductor, what would happen to the number of free\ncarriers if the temperature were increased?\n(1)\nincrease\n(2)\ndecrease\n(3)\nno change\n",
+  "nopt": 3
+ },
+ "10.12": {
+  "files": [
+   "cop_10_12.png",
+   "cop_10_12_p2.png"
+  ],
+  "text": "10.12 Please indicate where: the conduction band is.\n(1)\n1\n(2)\n2\n(3)\n3\n(4)\n4\n(5)\n5\n",
+  "nopt": 5
+ },
+ "10.13": {
+  "files": [
+   "cop_10_13.png"
+  ],
+  "text": "10.13 A student made the following statement. \"At sufficiently high tempera-\nture every semiconductor becomes intrinsic regardless of its doping level\".\nDiscuss if this is true or false and explain why.\n",
+  "nopt": 0
+ },
+ "10.14": {
+  "files": [
+   "cop_10_14.png"
+  ],
+  "text": "10.14 A p-type silicon piece is doped with NA = 1016 cm−3 Boron atoms.\nCalculate the electron concentration 7 assuming room temperature and\nni = 1010 cm−3.\n(1)\n106 cm−3\n(2)\n105 cm−3\n(3)\n103 cm−3\n(4)\n1021 cm−3\n(5)\n1026 cm−3\n(6)\n1011 cm−3\n(7)\n104 cm−3\n(8)\nNone of the above\n",
+  "nopt": 8
+ },
+ "10.15": {
+  "files": [
+   "cop_10_15.png"
+  ],
+  "text": "10.15 A silicon sample is doped with group III (Boron) atoms with dopant den-\nsity = 1016 cm−3. What are the values for the free electron density (n)\nand hole density (p) in the extrinsic-T region? Use the intrinsic carrier\nconcentration of silicon ni = 1010 cm−3\n(1)\nn = 1016 cm−3; p = 1016 cm−3\n(2)\nn = 1016 cm−3; p = 104 cm−3\n(3)\nn = 104 cm−3; p = 1016 cm−3\n(4)\nn = 1010 cm−3; p = 1010 cm−3\n(5)\nn = 1016 cm−3; p = 1010 cm−3\n(6)\nn = 104 cm−3; p = 1010 cm−3\n(7)\nn = 104 cm−3; p = 104 cm−3\n(8)\nNone of the above\n",
+  "nopt": 8
+ },
+ "10.16": {
+  "files": [
+   "cop_10_16.png"
+  ],
+  "text": "10.16 Consider an n-type silicon for which the dopant concentration is ND =\n1016cm−3.\nFind: (1) Find the electron and the hole concentration at\nT = 300K, (2) Repeat the above for T = 500K. Use the true ni value\ngiven in class.\n",
+  "nopt": 0
+ },
+ "10.17": {
+  "files": [
+   "cop_10_17.png"
+  ],
+  "text": "10.17 Estimate amount of free electrons and holds in N-doped silicon wafer. (a)\nat room temperature with 1014cm−3 doping level, and (b) at 650K with\n1015cm−3 doping level\n",
+  "nopt": 0
+ },
+ "10.18": {
+  "files": [
+   "cop_10_18.png"
+  ],
+  "text": "10.18 A photon with wavelength 950nm impinges upon an intrinsic Silicon wafer\n(band gap energy is 1.1eV ). It excites an electron form the valence band\n(previously bonding to Si atoms) into the conduction band. What must\nbe the kinetic energy of the electron in the conduction band in Joules?\nIgore any thermal contributions.\n",
+  "nopt": 0
+ },
+ "10.19": {
+  "files": [
+   "cop_10_19.png"
+  ],
+  "text": "10.19 A silicon piece has been doped with boron atoms at a concentration of\n1014cm−3.\nCalculate the electron concentration in the silicon piece at\nroom temperature.\n",
+  "nopt": 0
+ },
+ "10.20": {
+  "files": [
+   "cop_10_20.png"
+  ],
+  "text": "10.20 A semiconductor water with the intrinsic concentration of ni = 1013cm−3\nis uniformly doped n-type with donor concentration ND = 1515cm−3.\nAssume that all impurities are ionized, what is the whole concentration?\n",
+  "nopt": 0
+ },
+ "10.21": {
+  "files": [
+   "cop_10_21.png",
+   "cop_10_21_p2.png"
+  ],
+  "text": "10.21 Fill in the missing cntries in the table below for silicon (Si). The first line\nhas been filled in to provide guidance and values. Please show all calcula-\ntions for electron and hole concentrations and provide a brief explanation\nfor all choices in the first tow columns.\nPN Junctions and Diodes\n",
+  "nopt": 0
+ },
+ "11.1": {
+  "files": [
+   "cop_11_1.png"
+  ],
+  "text": "11.1 Intrinsic silicon with a cross sectional area of 10−4 cm becomes a PN\njunction when it is doped with ND\n= 1016 cm−3 on one side and\nNA = 1018 cm−3 on the other. Use ϵr = 11.7 for silicon. Assume room\ntemperature (300 K). Find:\n(1)\nThe built in voltage Vbi.\n(2)\nThe width of the depletion region in micrometers.\n(3)\nThe magnitude of the charge stored on either side of the depletion region in pC.\n",
+  "nopt": 3
+ },
+ "11.2": {
+  "files": [
+   "cop_11_2.png"
+  ],
+  "text": "11.2 A silicon pn junction is doped with Phosphorus (n-side), and Boron (p-\nside). Assume that VT = kT\nq is 26mV, and that the built-in voltage is Vbi =\n0.6 V. Calculate the new Vbi if the Boron doping concentration is increased\nby 15 times and the phosphorus concentration remains unchanged.\n(1)\n0.75 V\n(2)\n0.67 V\n(3)\n0.8 V\n(4)\n0.7 V\n(5)\n0.6 V\n(6)\n0.57 V\n(7)\n0.5 V\n(8)\nNone of the above\n",
+  "nopt": 8
+ },
+ "11.3": {
+  "files": [
+   "cop_11_3.png"
+  ],
+  "text": "11.3 Which of the following is correct for a p-n junction? ND is net donor\ndopant density, NA is net acceptor dopant density\n(1)\nDepletion region has negative charges on the n side and positive charges on the p side\n(2)\nIf ND > NA, then xn > xp\n(3)\nThe built-in potential\n\u0000Vbi\n\u0001\nincreases if ND is increased.\n(4)\nThe built-in potential\n\u0000Vbi\n\u0001\ndecreases if NA is increased.\n(5)\nBoth (2) and (3) are correct.\n(6)\nNone of the above\n",
+  "nopt": 6
+ },
+ "11.4": {
+  "files": [
+   "cop_11_4.png"
+  ],
+  "text": "11.4 The width of the depletion region on the n-side (xn) and p side (xp)\nis 0.5µm. Which of the following is the built-in potential in the p −n\njunction? Note: ND is the donor dopant density on the n-side, ni is the\nintrinsic carrier concentration, kT/q is the thermal voltage.\n(1)\nVbi =\n\u0010 kT\nq\n\u0011\nln\n\u0012 ND\nni\n\u0013\n(2)\nVbi =\n\u0010 kT\nq\n\u0011\nln\n\u0012 ni\nND\n\u0013\n(3)\nVbi = 2\n\u0010 kT\nq\n\u0011\nln\n\u0012\n1 + ND\nni\n\u0013\n(4)\nVbi = 2\n\u0010 kT\nq\n\u0011\nln\n\u0012 ND\nni\n\u0013\n(5)\nVbi =\n\u0010 kT\nq\n\u0011\nln\n\u0012\n1 −NA\nni\n\u0013\n(6)\nCannot be determined from the information above\n",
+  "nopt": 6
+ },
+ "11.5": {
+  "files": [
+   "cop_11_5.png"
+  ],
+  "text": "11.5 For the ideal diode model, which of the following statements is true?\nPlease refer to the figure below for the definitions of VD and ID.\n(1)\nIn the forward bias regime, VD = 0 and ID < 0\n(2)\nIn the forward bias regime, VD < 0 and ID > 0\n(3)\nIn the reverse bias regime, VD = 0 and ID < 0\n(4)\nIn the reverse bias regime, VD < 0 and ID = 0\n(5)\nThe ideal diode approximates the diode as a short, irrespective of the bias conditions.\n(6)\nNone of the above\n",
+  "nopt": 6
+ },
+ "11.6": {
+  "files": [
+   "cop_11_6.png"
+  ],
+  "text": "11.6 Consider a silicon pn junction at room temperature. The charge stored\nin the p side of the depletion region is -5 pC. What is the charge in the n\nside of the depletion region?\n",
+  "nopt": 0
+ },
+ "11.7": {
+  "files": [
+   "cop_11_7.png"
+  ],
+  "text": "11.7 Find the current I in the following circuit. All the diodes in this circuit\nare ideal\n(1)\n0.5 mA\n(2)\n1 mA\n(3)\n3 mA\n(4)\n0.125 mA\n(5)\n0.25 mA\n(6)\n4 mA\n(7)\n2 mA\n(8)\nNone of the above.\n",
+  "nopt": 8
+ },
+ "11.8": {
+  "files": [
+   "cop_11_8.png"
+  ],
+  "text": "11.8 Find the current I in the following circuit. All the diodes in this circuit\nare ideal.\n(1)\n0.5 mA\n(2)\n1 mA\n(3)\n0 mA\n(4)\n2 mA\n(5)\n0.2 mA\n(6)\n4 mA\n(7)\n5 mA\n(8)\nNone of the above.\n",
+  "nopt": 8
+ },
+ "11.9": {
+  "files": [
+   "cop_11_9.png",
+   "cop_11_9_p2.png"
+  ],
+  "text": "11.9 In the circuit shown below, find the value of V0. (Assume the ideal diode\nmodel).\n(1)\nV0 = 1 V\n(2)\nV0 = 1.25 V\n(3)\nV0 = 2 V\n(4)\nV0 = 2.5 V\n(5)\nV0 = 3 V\n(6)\nV0 = 4 V\n(7)\nV0 = 5 V\n(8)\nNone of the above.\n",
+  "nopt": 8
+ },
+ "11.10": {
+  "files": [
+   "cop_11_10.png"
+  ],
+  "text": "11.10 Assuming the diodes are ideal, what is the average DC’ voltage seen at\nthe output?\n(1)\n5\nπ\n√\n2\n(2)\n5\n2\n√\n2\n(3)\n5\nπ\n(4)\n10\nπ\n(5)\n5\n√\n2\n(6)\n5\n2π\n",
+  "nopt": 6
+ },
+ "11.11": {
+  "files": [
+   "cop_11_11.png"
+  ],
+  "text": "11.11 Find I and Vo for the following:\n",
+  "nopt": 0
+ },
+ "11.12": {
+  "files": [
+   "cop_11_12.png"
+  ],
+  "text": "11.12 Find the voltage Vo and currents I1 and I2.\n",
+  "nopt": 0
+ },
+ "11.13": {
+  "files": [
+   "cop_11_13.png"
+  ],
+  "text": "11.13 Find the voltage Vo at the junction of the diodes (marked as red). Assume\nall the diodes are ideal.\n(1)\n4 V\n(2)\n0 V\n(3)\n2 V\n(4)\n1 V\n(5)\n-4 V\n(6)\n-2 V\n(7)\n-2.5 V\n",
+  "nopt": 7
+ },
+ "11.14": {
+  "files": [
+   "cop_11_14.png"
+  ],
+  "text": "11.14 Which logic function does the circuit implement?\n(1)\n(A and B) and C\n(2)\n(A or B) and C\n(3)\nA and (B or C)\n(4)\n(A and B) or C\n(5)\nA or (B and C)\n(6)\n(A or B) or C\n",
+  "nopt": 6
+ },
+ "11.15": {
+  "files": [
+   "cop_11_15.png",
+   "cop_11_15_p2.png"
+  ],
+  "text": "11.15 Find the voltage V in the following circuit.\n(1) -3 V\n(2) -2 V\n(3) -1 V\n(4) 0 V\n(5) 1 V\n(6) 2 V\n(7) 3 V\n",
+  "nopt": 0
+ },
+ "11.16": {
+  "files": [
+   "cop_11_16.png"
+  ],
+  "text": "11.16 If vin = 5u(t) −5u(t −2)V , determine the voltage vo at t = 1s.\n(1) -10 V\n(2) -5 V\n(3) -2.5 V\n(4) 0 V\n(5) 2.5 V\n(6) 5 V\n(7) 10 V\n",
+  "nopt": 0
+ },
+ "11.17": {
+  "files": [
+   "cop_11_17.png"
+  ],
+  "text": "11.17 Assume diodes D1 and D2 are ideal, find the current I, through the 2Ω\nresistor (in A)\n",
+  "nopt": 0
+ },
+ "11.18": {
+  "files": [
+   "cop_11_18.png",
+   "cop_11_18_p2.png"
+  ],
+  "text": "11.18 In the following circuit the diode is ideal. Calculate Vo.\n(1)\n0 V\n(2)\n1 V\n(3)\n2 V\n(4)\n3 V\n(5)\n4 V\n(6)\n5 V\n(7)\n6 V\n(8)\n7 V\n",
+  "nopt": 8
+ },
+ "11.19": {
+  "files": [
+   "cop_11_19.png"
+  ],
+  "text": "11.19 Which logic function does the following diode circuit implement?\n(1)\n(A AND B) OR C\n(2)\nA AND (B OR C)\n(3)\nA AND B AND C\n(4)\nA OR B OR C\n(5)\nA OR (B AND C)\n(6)\n(A OR B) AND C\n(7)\nNone of the above.\n",
+  "nopt": 7
+ },
+ "11.20": {
+  "files": [
+   "cop_11_20.png"
+  ],
+  "text": "11.20 Assuming that the diodes are ideal, calculate the voltage V and the current\nI in the following circuit.\n",
+  "nopt": 0
+ },
+ "11.21": {
+  "files": [
+   "cop_11_21.png"
+  ],
+  "text": "11.21 Consider the battery charging circuit in the figure bedow, Vm = 20V, R =\n10Ωand VB = 10V . Assume the diode is ideal. Find the peak value of\ni(t) and the percentage of each cycle in which the diode is forward biased.\n",
+  "nopt": 0
+ },
+ "11.22": {
+  "files": [
+   "cop_11_22.png",
+   "cop_11_22_p2.png"
+  ],
+  "text": "11.22 This problem has two distinct parts, one on this page and one on the\nnext page.\nCalculate the following if ID = 5 mA: i.\nPower supplied\nby the source PS in milliwatts. ii. Power absorbed by the diode PD in\nmilliwatts. iii. Resistance value R in ohms.\nMOS Transistors\n",
+  "nopt": 0
+ },
+ "12.1": {
+  "files": [
+   "cop_12_1.png"
+  ],
+  "text": "12.1 In a MOSFET, the gate voltage turns the transistor ON and OFF by\ncontrolling the\n(1)\nDensity of minority carriers in substrate.\n(2)\nDensity of majority carriers in substrate.\n(3)\nDensity of minority carriers in source.\n(4)\nDensity of majority carriers in drain.\n(5)\nDensity of electrons in metal layer.\n(6)\nNone of the above.\n",
+  "nopt": 6
+ },
+ "12.2": {
+  "files": [
+   "cop_12_2.png"
+  ],
+  "text": "12.2 IDS −VDS characteristics of a MOSFET resembles a linear resistor in the\n(1)\nSaturation region and Large VDS.\n(2)\nTriode region and Small VDS.\n(3)\nSaturation region and Small VDS.\n(4)\nTriode region and Large VDS .\n(5)\nCut-off region and Small VDS .\n(6)\nNone of the above.\n",
+  "nopt": 6
+ },
+ "12.3": {
+  "files": [
+   "cop_12_3.png"
+  ],
+  "text": "12.3 A MOSFET, makes a good analog amplifier if the transistor is biased\nwithin:\n(1)\nTriode and Saturation edge.\n(2)\nTriode region.\n(3)\nSaturation region.\n(4)\nBoth (1) and (3).\n(5)\nBoth (1) and (2).\n(6)\nNone of the above.\n",
+  "nopt": 6
+ },
+ "12.4": {
+  "files": [
+   "cop_12_4.png"
+  ],
+  "text": "12.4 Which condition(s) are true for an ideal transistor in DC conditions?\n(1)\nI1 + I2 = I3\n(2)\nI1 = I3\n(3)\nI2 = I3\n(4)\nI1 = 0\n(5)\nI2 = 0\n(6)\nOption 1 and 4\n(7)\nOption 2 and 5\n(8)\nOption 3 and 4\n",
+  "nopt": 8
+ },
+ "12.5": {
+  "files": [
+   "cop_12_5.png"
+  ],
+  "text": "12.5 If the threshold voltage is 4 V, what are the majority carriers in the high-\nlighted region for the following conditions. 1. VGS = 3 V; 2. VGS = 5 V\n",
+  "nopt": 0
+ },
+ "12.6": {
+  "files": [
+   "cop_12_6.png"
+  ],
+  "text": "12.6 Find Vo in the following circuit. The transistors are identical. Hint: the\ndrain-gate connection implies a specific mode of operation.\n(1) 0 V\n(2) 1 V\n(3) 1.5 V\n(4) 2 V\n(5) 2.5 V\n(6) 3 V\n(7) 3.5 V\n",
+  "nopt": 0
+ },
+ "12.7": {
+  "files": [
+   "cop_12_7.png",
+   "cop_12_7_p2.png"
+  ],
+  "text": "12.7 Which of the following statements is FALSE for typical conditions at room\ntemperature?\n(1)\nThe band gap of a metal is larger than that of an insulator.\n(2)\nA p-doped semiconductor has fewer free electrons than an intrinsic one.\n(3)\nThe conduction band of an insulator is practically empty.\n(4)\nDoping with a donor results in an n-type semiconductor.\n(5)\nDiffusion current may exist in the absence of electric field.\n(6)\nThe threshold voltage of a typical Silicon diode is in the order of 0.7 V.\n(7)\nElectrons are the dominant carriers in the source region of an nMOS transistor.\n",
+  "nopt": 7
+ },
+ "12.8": {
+  "files": [
+   "cop_12_8.png"
+  ],
+  "text": "12.8 A student brings you the following measurement characteristic on an\nnMOS transistor like the ones we discussed in class. You think this is\nnot correct. Why?\n(1)\nThe current should not be zero for zero VDS. .\n(2)\nThe current cannot grow almost linearly for small VDS.\n(3)\nThe current cannot be almost constant for larger VDS.\n(4)\nThe current cannot increase for increasing VGS .\n(5)\nThe current cannot be positive.\n(6)\nThe current cannot depend on both VDS and VGS.\n(7)\nCurrent cannot flow for negative VGS .\n",
+  "nopt": 7
+ },
+ "12.9": {
+  "files": [
+   "cop_12_9.png"
+  ],
+  "text": "12.9 An nMOS inverter implements which of the following gates?\n(1)\nAND\n(2)\nNOT\n(3)\nNAND\n(4)\nNOR\n(5)\nXOR\n(6)\nOR\n(7)\nNone of the above.\n",
+  "nopt": 7
+ },
+ "12.10": {
+  "files": [
+   "cop_12_10.png"
+  ],
+  "text": "12.10 Find the voltage VS. The transistor parameters are k = 2 mA/V2, VT =\n1 V.\n(1)\n2 V\n(2)\n3 V\n(3)\n−6 V\n(4)\n6 V\n(5)\n−4 V\n(6)\n1 V\n(7)\n−3 V\n(8)\nNone of the above.\n",
+  "nopt": 8
+ },
+ "12.11": {
+  "files": [
+   "cop_12_11.png"
+  ],
+  "text": "12.11 Find the value of the resistance such that VS = 1 V.\nThe transistor\nparameters are k = 1 mA/V2, VT = 1 V.\n(1)\n0.5kΩ\n(2)\n2kΩ\n(3)\n1kΩ\n(4)\n3kΩ\n(5)\n4kΩ\n(6)\n0.25kΩ\n(7)\n5kΩ\n(8)\nNone of the above.\n",
+  "nopt": 8
+ },
+ "12.12": {
+  "files": [
+   "cop_12_12.png"
+  ],
+  "text": "12.12 What is the power dissipated by the transistor below? Needed: Vt = 1V\nand k = 1mA/V 2.\n",
+  "nopt": 0
+ },
+ "12.13": {
+  "files": [
+   "cop_12_13.png"
+  ],
+  "text": "12.13 Find the drain resistance RD, in kΩ, such that the drain voltage. VD\nwill be 1.0 V when the gate voltage VG is 2.8 V.\nThe supply voltage\nis VDD = 10V , the MOSFET threshold voltage is VT = 0.8V , and the\ntransconductance parameter is k = 2.0 mA/V 2.\n",
+  "nopt": 0
+ },
+ "12.14": {
+  "files": [
+   "cop_12_14.png"
+  ],
+  "text": "12.14 Which of the following gate voltages VG, would drive the transistor to\noperate in Triode Region? (If multiple gate voltages are in Triode region;\nyou must chose the correct combination of voltages that are in triode\ninstead of just one).\nAssume VDD = 6V, RD = 1kΩ, VT = 2.5V and\nk = 2 mA/V 2\n",
+  "nopt": 0
+ },
+ "12.15": {
+  "files": [
+   "cop_12_15.png"
+  ],
+  "text": "12.15 For the following circuit calculate the resistance value R such that the\ntransistor current is 2 mA. Assume that VT = 1 V and k = 1 mA V−2.\n",
+  "nopt": 0
+ },
+ "12.16": {
+  "files": [
+   "cop_12_16.png"
+  ],
+  "text": "12.16 For the following circuit calculate the resistance value R such that the\ndrain voltage is 2 V. Assume that VT = 1 V and k = 1 mA V−2.\n",
+  "nopt": 0
+ },
+ "12.17": {
+  "files": [
+   "cop_12_17.png"
+  ],
+  "text": "12.17 Find the voltage VDS in the following circuit. For the transistor we know\nVT = 1 V and k = 1 mA/V2.\n",
+  "nopt": 0
+ },
+ "12.18": {
+  "files": [
+   "cop_12_18.png"
+  ],
+  "text": "12.18 For the MOS circuit shown below what is the value of Vo? Assume Vtn =\n0.8 V, kn = 0.5 mA/N2, and λ = 0\n(1)\nVo = 0.6 V\n(2)\nVo = 5 V\n(3)\nVo = −0.6 V\n(4)\nVo = 1 V\n(5)\nVo = −1 V\n(6)\nNone of the above\n",
+  "nopt": 6
+ },
+ "12.19": {
+  "files": [
+   "cop_12_19.png"
+  ],
+  "text": "12.19 For the circuit shown below what is VDS ? Assume VTN = 0.8 V, kn′ =\n160µA/V2 and W/L = 3\n(1)\n2.5 V\n(2)\n5 V\n(3)\n3.2 V\n(4)\n6.8 V\n(5)\n0.7 V\n(6)\n4.3 V\n(7)\nNone of the above\n",
+  "nopt": 7
+ },
+ "12.20": {
+  "files": [
+   "cop_12_20.png"
+  ],
+  "text": "12.20 Determine the operating point Q = (VDS, ID) if VG = 3.5 V.\na.\nDo the analysis assuming triode.\nExplain where the analysis goes\nwrong.\nb. Do the analysis assuming saturation. Make sure to verify the assump-\ntion afterwards.\n",
+  "nopt": 0
+ },
+ "12.21": {
+  "files": [
+   "cop_12_21.png"
+  ],
+  "text": "12.21 The MOS device below has parameters Vt = 0.5V and k = 4mA/V 2.\nFind the minimum value for Vin that guarantes that Vout ≤0.8 V. Hint:\nsimilar to the diode circuit problems, you will need to guess the mode of\noperation of the transistor and then verify your guess.\n",
+  "nopt": 0
+ },
+ "12.22": {
+  "files": [
+   "cop_12_22.png"
+  ],
+  "text": "12.22 The MOS transistor in the circuit below has parameters Vt = 1V and k =\n1mA/V 2. For purposes of analysis assume the transistor is in saturation.\n(1) Derive an equation for Vs, the voltage at the source of the transistor.\nThis will be a quadratic equation and thus can be left implicitly in terms\nof Vs.\n(2) The equation derived in (a) is a quadratic equation and thus has two\nsolutions. Identify the \"incorroct\" solution and explain why it is physically\nimpossible.\n(3) Find the largest value of RD that will guarantee that the device remains\nin saturation.\n",
+  "nopt": 0
+ },
+ "12.23": {
+  "files": [
+   "cop_12_23.png"
+  ],
+  "text": "12.23 Given the MOS transistor below, what is the voltage gain (i.e ∆VD\n∆VG )?\nHint: Find the quiescent point (DC point) then vary VG by ±0.01 V to\nfind VD for different VG. ∆VD = VD1 −VD2 and ∆VG = VG1 −VG2.\nNeeded: Vt = 0.4 V and k = 4 mA/V 2.\n",
+  "nopt": 0
+ },
+ "12.24": {
+  "files": [
+   "cop_12_24.png"
+  ],
+  "text": "12.24 For the MOS circuit shown below, VO =?λ = 0, VT N = 1 V, KN =\n0.2 mA/V2\n(1)\n4 V\n(2)\n2.5 V\n(3)\n2 V\n(4)\n3.5 V\n(5)\n3 V\n(6)\nNone of the above\n",
+  "nopt": 6
+ },
+ "12.25": {
+  "files": [
+   "cop_12_25.png",
+   "cop_12_25_p2.png"
+  ],
+  "text": "12.25 What is ID for the circuit shown below?\nAssum\nVT N = 1 V\n(1)\n0.1 A\n(2)\n1 A\n(3)\n0.2 A\n(4)\n0.5 A\n(5)\n0.4 A\n(6)\n0 A (transistor is in cut off)\n(7)\nNone of the above\n",
+  "nopt": 7
+ },
+ "12.26": {
+  "files": [
+   "cop_12_26.png"
+  ],
+  "text": "12.26 In the circuit in Figure 3 , the current reading from the ammeter is 4 mA\nwith the switch open, and 3 mA with the switch closed, where iDS =\n(K/2) (vGS −VT )2. What are VT and K?\n",
+  "nopt": 0
+ },
+ "12.27": {
+  "files": [
+   "cop_12_27.png"
+  ],
+  "text": "12.27 Consider the circuit shown in Figure 12. The parameters characterizing\nthe behavior of the MOSFET are K = 2mA/V 2, and VT = 1V , and\niDS = (K/2) (vGS −VT )2. Determine the value of VO, the DC component\nof the output voltage. Assume that vi = 0.\n",
+  "nopt": 0
+ }
+}
