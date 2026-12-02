@@ -168,3 +168,15 @@ h2{font-size:24px;font-weight:600;margin:0 0 6px}
 mjx-container{max-width:100%}
 @media (max-width:560px){header.top{grid-template-columns:1fr}.cv{display:none}.bars{grid-template-columns:minmax(0,1fr) 90px auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* step-by-step lessons (teach.js) */
+.twords{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:8px 16px;margin:6px 0}
+.twords dt{font-weight:600}.twords dd{margin:0}
+@media (max-width:640px){.twords{grid-template-columns:1fr;gap:2px}.twords dd{margin-bottom:8px}}
+.tmethod{padding-left:22px}.tmethod li,.ttraps li{margin:6px 0}
+.thint{color:var(--muted);font-size:14px}
+.wex{border:1px solid var(--rule);border-radius:8px;padding:10px 14px;margin:12px 0;background:var(--surface);overflow-x:auto}
+.wex .wq{margin:4px 0 8px}.wex .wq>b:first-child{color:var(--gold)}
+.wsteps{padding-left:22px;margin:8px 0}.wsteps li{margin:8px 0}.wsteps li>span{display:block;margin-top:2px}
+.wsteps li.wans{list-style:none;margin-left:-22px;background:var(--good-soft);border-radius:6px;padding:8px 12px}
+.wbtns{display:flex;gap:8px;flex-wrap:wrap}

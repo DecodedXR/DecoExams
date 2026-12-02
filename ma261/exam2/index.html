@@ -97,6 +97,8 @@
 window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},startup:{typeset:false},options:{enableMenu:false}};
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async id="mjx"></script>
+<script src="../lessons.js"></script>
+<script src="../../teach.js"></script>
 <script>
 const EXAMS = {
   F22: { name: "Fall 2022", note: "Official key, version 01." },
@@ -1881,7 +1883,7 @@ function renderLessons(){
     const d=document.createElement("details");d.className="lesson";d.dataset.k=k;
     d.dataset.n=String(ti+1).padStart(2,"0");
     d.innerHTML=`<summary><span class="n">${d.dataset.n}</span><div class="st"><h3>${TOPICS[k]} <span class="diff d${DIFF[k][0]}">${DLAB[DIFF[k][0]]}</span> <span class="prio">Importance ${PRIO[k][0]}/10</span></h3><span class="hook">${HOOKS[k]}</span></div><span class="dots" aria-hidden="true">${L.warm.map(()=>"<i></i>").join("")}</span></summary>
-      <div class="body"><h4>Refresher</h4><div class="refresh">${L.learn}</div>${VIZ[k]?`<h4>Play with it</h4><div class="vizhost"></div>`:""}<h4>Warm-ups</h4><div class="refresh"><div class="ex"><b>On the exam:</b> ${L.exam}<br><b>Difficulty: ${DLAB[DIFF[k][0]]}.</b> ${DIFF[k][1]}</div></div><div class="qlist"></div>
+      <div class="body">${teachHTML(k,"words")}<h4>The idea and the formulas</h4><div class="refresh">${L.learn}</div>${teachHTML(k,"rest")}${VIZ[k]?`<h4>Play with it</h4><div class="vizhost"></div>`:""}<h4>Warm-ups</h4><div class="refresh"><div class="ex"><b>On the exam:</b> ${L.exam}<br><b>Difficulty: ${DLAB[DIFF[k][0]]}.</b> ${DIFF[k][1]}</div></div><div class="qlist"></div>
       <div class="lfoot"><button class="btn primary next">Now try the ${n} real exam question${n===1?"":"s"} →</button><button class="btn ghost wreset" type="button">Reset these warm-ups</button></div></div>`;
     const fill=()=>{const ql=d.querySelector(".qlist");ql.innerHTML="";L.warm.forEach(w=>ql.appendChild(card(w,"warm")))};fill();
     twoClick(d.querySelector(".wreset"),()=>{L.warm.forEach(w=>delete warm[w.id]);saveWarm();fill();renderLessonProg()});
