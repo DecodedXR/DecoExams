@@ -180,3 +180,16 @@ mjx-container{max-width:100%}
 .wsteps{padding-left:22px;margin:8px 0}.wsteps li{margin:8px 0}.wsteps li>span{display:block;margin-top:2px}
 .wsteps li.wans{list-style:none;margin-left:-22px;background:var(--good-soft);border-radius:6px;padding:8px 12px}
 .wbtns{display:flex;gap:8px;flex-wrap:wrap}
+.tfig{margin:10px 0;max-width:100%}.tfig svg{max-width:100%;height:auto;display:block}
+.tfigs{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:flex-end}
+.tfig figcaption{font-size:13px;color:var(--muted);margin-top:2px;max-width:340px}
+.tfig line,.tfig polyline,.tfig path,.tfig circle,.tfig polygon{stroke:var(--ink);stroke-width:1.6;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.tfig text{fill:var(--ink);font:13px var(--f-body);stroke:none}
+.tfig .ah,.tfig .fillk,.tfig circle.dot{fill:var(--ink);stroke:none}
+.tfig circle.open{fill:var(--surface)}
+.tfig polygon.sh{fill:var(--gold-soft);stroke:none}.tfig polygon.sh2{fill:var(--good-soft);stroke:none}
+.tfig .hi{stroke:var(--gold);stroke-width:2.4}.tfig .ah.hi{fill:var(--gold);stroke:none}
+.tfig .mut{stroke:var(--muted);stroke-width:1.1}.tfig .ah.mut{fill:var(--muted);stroke:none}
+.tfig .axis{stroke:var(--muted);stroke-width:1}.tfig .ah.axis{fill:var(--muted);stroke:none}
+.tfig .core{stroke-width:3}
+.tfig .good{stroke:var(--good);stroke-width:2.2}.tfig .bad{stroke:var(--bad);stroke-width:2}

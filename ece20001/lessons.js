@@ -694,3 +694,68 @@ mosfet: {
 }
 
 }; })();
+
+/* Figures for the worked examples (drawn by figSVG in ../teach.js). Key "topic.exampleIndex". */
+(() => { const T = window.TEACH, e = Math.exp, F = {
+"basics.1": { w: 2, h: 2, c: [["V", 0, 2, 0, 0, "<A: 10 V"], ["E", 0, 0, 2, 0, "B: 6 V"], ["E", 2, 0, 2, 2, "C: V_C"], ["W", 2, 2, 0, 2], ["A", 2, 2, 0, 2, "2 A"]],
+  cap: "The 2 A flows clockwise: up through A (into its − end), right through B, down through C." },
+"kvl.0": { w: 3, h: 2, c: [["V", 0, 2, 0, 0, "<12 V"], ["R", 0, 0, 2, 0, "2 Ω"], ["R", 2, 0, 2, 2, "<6 Ω"], ["W", 2, 0, 3, 0], ["R", 3, 0, 3, 2, "3 Ω"], ["W", 3, 2, 0, 2], ["N", 2, 0], ["N", 2, 2]],
+  cap: "The 6 Ω and 3 Ω share both nodes (dots), so they are in parallel." },
+"kvl.1": { w: 2, h: 2, c: [["V", 0, 2, 0, 0, "<20 V"], ["R", 0, 0, 2, 0, "4 Ω"], ["R", 2, 0, 2, 2, "6 Ω"], ["V", 0, 2, 2, 2, "5 V"], ["T", 1, 1, "I ↻"]],
+  cap: "Walking clockwise from the bottom left: up through the 20 V (− first), across 4 Ω, down 6 Ω, then left through the 5 V (+ first)." },
+"nodal.0": { w: 3, h: 2, c: [["V", 0, 2, 0, 0, "<10 V"], ["R", 0, 0, 2, 0, "2 Ω"], ["R", 2, 0, 2, 2, "<4 Ω"], ["W", 2, 0, 3, 0], ["I", 3, 2, 3, 0, "1 A"], ["W", 3, 2, 0, 2], ["N", 2, 0, "V₁"], ["G", 1, 2]] },
+"nodal.1": { w: 3, h: 2, c: [["I", 0, 2, 0, 0, "<3 A"], ["W", 0, 0, 1, 0], ["V", 1, 0, 3, 0, "6 V"], ["R", 1, 0, 1, 2, "2 Ω"], ["R", 3, 0, 3, 2, "4 Ω"], ["W", 0, 2, 3, 2], ["N", 1, 0, "V₁"], ["N", 3, 0, "V₂"], ["G", 2, 2]],
+  cap: "The 6 V source joins two unknown nodes, so nodes 1 and 2 form one supernode." },
+"nodal.2": { w: 4, h: 2, c: [["V", 0, 2, 0, 0, "<10 V"], ["R", 0, 0, 2, 0, "2 Ω"], ["R", 2, 0, 2, 2, "<4 Ω"], ["W", 2, 0, 4, 0], ["R", 4, 0, 4, 2, "4 Ω"], ["W", 4, 2, 0, 2], ["T", 1, 1.1, "I₁ ↻"], ["T", 3, 1.1, "I₂ ↻"]],
+  cap: "The middle 4 Ω is shared: I₁ flows down through it, I₂ flows up." },
+"thev.0": { w: 3, h: 2, c: [["V", 0, 2, 0, 0, "<24 V"], ["R", 0, 0, 2, 0, "6 Ω"], ["R", 2, 0, 2, 2, "<3 Ω"], ["W", 2, 0, 3, 0], ["W", 2, 2, 3, 2], ["W", 0, 2, 2, 2], ["o", 3, 0, "a"], ["o", 3, 2, "b"]] },
+"thev.1": { w: 2.5, h: 2, c: [["W", 0, 0, 2, 0], ["W", 0, 2, 2, 2], ["R", 1, 0, 1, 2, "<6 Ω"], ["J", 2, 0, 2, 2, "0.5Vₓ"], ["o", 0, 0, ""], ["o", 0, 2, ""], ["T", -0.3, 0, "a"], ["T", -0.3, 2, "b"], ["T", -0.3, 1, "Vₓ"]],
+  cap: "The diamond is a dependent source: its current depends on Vₓ = V_ab, so it can't be switched off." },
+"maxpower.0": [
+  { w: 3.5, h: 2, c: [["V", 0, 2, 0, 0, "<30 V"], ["R", 0, 0, 2, 0, "10 Ω"], ["R", 2, 0, 2, 2, "<15 Ω"], ["W", 2, 0, 3.5, 0], ["R", 3.5, 0, 3.5, 2, "R_L"], ["W", 3.5, 2, 0, 2]] },
+  { x: [0, 30], y: [0, 15], eq: false, W: 280, H: 160, ax: ["R_L (Ω)", "P (W)"], tx: [[6, "6"], [12, "12"], [24, "24"]], ty: [[13.5, "13.5"]],
+    curves: [{ f: r => 324 * r / (6 + r) ** 2, a: 0, b: 30, c: "hi" }, { f: () => 13.5, a: 0, b: 6, c: "mut", d: 1 }], pts: [[6, 13.5, "peak at R_L = R_th"]],
+    cap: "Load power against R_L: it peaks where R_L equals R_th = 6 Ω." }],
+"lc.1": { w: 3, h: 2, c: [["V", 0, 2, 0, 0, "<10 V"], ["C", 0, 0, 2, 0, "6 F"], ["C", 2, 0, 2, 2, "<2 F"], ["W", 2, 0, 3, 0], ["C", 3, 0, 3, 2, "1 F"], ["W", 3, 2, 0, 2]] },
+"dcss.0": [
+  { w: 4, h: 2, c: [["V", 0, 2, 0, 0, "<12 V"], ["R", 0, 0, 1.5, 0, "4 Ω"], ["L", 1.5, 0, 3, 0, "2 H"], ["R", 3, 0, 3, 2, "<8 Ω"], ["W", 3, 0, 4, 0], ["C", 4, 0, 4, 2, "0.5 F"], ["W", 4, 2, 0, 2], ["N", 3, 0, "A"]], cap: "As drawn." },
+  { w: 4, h: 2, c: [["V", 0, 2, 0, 0, "<12 V"], ["R", 0, 0, 1.5, 0, "4 Ω"], ["W", 1.5, 0, 3, 0, "wire (was L)"], ["R", 3, 0, 3, 2, "<8 Ω"], ["W", 3, 0, 3.7, 0], ["W", 3, 2, 0, 2], ["o", 3.7, 0, ""], ["W", 3.7, 2, 3, 2], ["o", 3.7, 2, ""], ["T", 4.2, 1, "gap (was C)"]], cap: "In steady state: L becomes a wire, C becomes a gap." }],
+"dcss.1": { w: 3, h: 2, c: [["V", 0, 2, 0, 0, "<20 V"], ["R", 0, 0, 2, 0, "5 Ω"], ["R", 2, 0, 2, 2, "<15 Ω"], ["W", 2, 0, 3, 0], ["R", 3, 0, 3, 1, "10 Ω"], ["C", 3, 1, 3, 2, "C"], ["W", 3, 2, 0, 2], ["N", 2, 0, "A"]] },
+"first.0": [
+  { w: 2.5, h: 2, c: [["V", 0, 2, 0, 0, "<10 V"], ["S", 0, 0, 1, 0, "t = 0"], ["R", 1, 0, 2.5, 0, "2 kΩ"], ["C", 2.5, 0, 2.5, 2, "5 μF"], ["W", 2.5, 2, 0, 2]] },
+  { x: [0, 0.05], y: [0, 11], eq: false, W: 280, H: 150, ax: ["t (s)", "v_C (V)"], tx: [[0.01, "τ = 0.01"], [0.03, "0.03"], [0.05, "0.05"]], ty: [[10, "10"], [6.32, "6.32"]],
+    curves: [{ f: t => 10 - 10 * e(-100 * t), a: 0, b: .05, c: "hi" }, { f: () => 10, a: 0, b: .05, c: "mut", d: 1 }], pts: [[0.01, 6.32, "63% after one τ"]],
+    cap: "v_C(t) = 10 − 10e^(−100t): fast at first, then levelling off at 10 V." }],
+"first.1": [
+  { w: 3.2, h: 2, c: [["V", 0, 2, 0, 0, "<12 V"], ["R", 0, 0, 1.2, 0, "2 Ω"], ["S", 1.2, 0, 2, 0, "opens at t = 0"], ["R", 2, 0, 2, 2, "<4 Ω"], ["W", 2, 0, 3.2, 0], ["L", 3.2, 0, 3.2, 2, "2 H"], ["W", 3.2, 2, 0, 2]] },
+  { x: [-0.5, 2.5], y: [0, 7], eq: false, W: 280, H: 150, ax: ["t (s)", "i_L (A)"], tx: [[0.5, "τ = 0.5"], [1.5, "1.5"]], ty: [[6, "6"]],
+    curves: [{ f: () => 6, a: -.5, b: 0, c: "hi" }, { f: t => 6 * e(-2 * t), a: 0, b: 2.5, c: "hi" }], pts: [[0, 6, "can't jump", 8, 16]],
+    cap: "i_L stays at 6 A through the switch, then decays as 6e^(−2t)." }],
+"phasor.1": { x: [-4, 4], y: [-0.6, 5], W: 280, ax: ["Re", "Im"], vecs: [[0, 0, 3, 0, "3"], [3, 0, 0, 4, "j4"], [0, 0, -3, 4, "−3 + j4"]],
+  curves: [{ f: x => 4 * x / 3, a: 0, b: 3, c: "good", arr: 1 }], text: [[1.0, 2.4, "5∠53.13°"], [-1.6, 1.0, "126.87°, not −53.13°"]],
+  cap: "Add head to tail: 3 + j4 has length 5. −3 + j4 points into the second quadrant." },
+"imp.0": { w: 2, h: 2, c: [["V", 0, 2, 0, 0, "<10∠0° V"], ["R", 0, 0, 2, 0, "3 Ω"], ["L", 2, 0, 2, 2, "j4 Ω"], ["W", 2, 2, 0, 2]], cap: "ω = 100 rad/s, so 40 mH becomes j4 Ω." },
+"imp.1": { w: 3, h: 2, c: [["V", 0, 2, 0, 0, "<20∠0° V"], ["R", 0, 0, 2, 0, "5 Ω"], ["R", 2, 0, 2, 2, "<10 Ω"], ["W", 2, 0, 3, 0], ["C", 3, 0, 3, 2, "−j10 Ω"], ["W", 3, 2, 0, 2], ["N", 2, 0, "V_p"]] },
+"power.0": { x: [-1, 4.5], y: [-1, 4.5], W: 220, ax: ["", ""], vecs: [[0, 0, 100 / 30 * Math.cos(Math.PI / 6), 100 / 30 * Math.sin(Math.PI / 6), "V (30°)"], [0, 0, 1.6 * Math.cos(-Math.PI / 6), 1.6 * Math.sin(-Math.PI / 6), "I (−30°)"]],
+  text: [[1.6, .25, "60°"]], cap: "The current lags the voltage by 60°, so pf = cos 60° = 0.5 lagging." },
+"power.2": { x: [0, 6.5], y: [0, 7], eq: false, W: 280, H: 120, ax: ["t (s)", "v (V)"], tx: [[1, "1"], [3, "3"], [6, "6"]], ty: [[6, "6"], [3.46, "3.46"], [2, "2"]], text: [[6.4, 3.85, "rms", "end"], [6.4, 2.4, "average", "end"]],
+  curves: [{ p: s => { const k = Math.floor(s), f = s - k, ph = [[0, 0], [0, 6], [1, 6], [1, 0], [3, 0]], seg = k % 4, per = Math.floor(k / 4) * 3; const a = ph[seg], b = ph[seg + 1]; return [per + a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }, a: 0, b: 7.999, n: 800, c: "hi" },
+    { f: () => 3.464, a: 0, b: 6.5, c: "good", d: 1 }, { f: () => 2, a: 0, b: 6.5, c: "mut", d: 1 }],
+  cap: "RMS (3.46 V) sits above the plain average (2 V): squaring weights the high part more." },
+"resonance.0": { x: [0, 3000], y: [0, 2.3], eq: false, W: 290, H: 150, ax: ["ω", "|I| (A)"], tx: [[500, "500"], [1000, "ω₀ = 1000"], [2000, "2000"]], ty: [[2, "2"]],
+  curves: [{ f: w => 20 / Math.hypot(10, 0.1 * w - 1e5 / w), a: 20, b: 3000, n: 400, c: "hi" }], pts: [[1000, 2, "R alone: 2 A"], [500, 0.133, "0.133 A", 6, -10]],
+  cap: "The current is large only near ω₀, where the L and C reactances cancel." },
+"xfmr.0": { w: 4, h: 2, c: [["V", 0, 2, 0, 0, "<10∠0° V"], ["R", 0, 0, 1.6, 0, "2 Ω"], ["W", 1.6, 0, 2, 0], ["L", 2, 0, 2, 2, ""], ["K", 2.36, .25, 2.36, 1.75], ["K", 2.44, .25, 2.44, 1.75], ["L", 2.8, 2, 2.8, 0, ""], ["W", 2.8, 0, 4, 0], ["R", 4, 0, 4, 2, "32 Ω"], ["W", 4, 2, 2.8, 2], ["W", 2, 2, 0, 2],
+  ["N", 2.15, .3], ["N", 2.65, .3], ["T", 2.4, -0.3, "1 : 4"]], cap: "Primary on the left (N₁ turns), secondary on the right (N₂ = 4N₁). The dots mark the ends that rise together." },
+"semi.1": { x: [-0.6, 1.7], y: [0, 1], eq: false, W: 300, H: 70, ax: ["", ""],
+  shade: [{ poly: [[-0.6, 0], [0, 0], [0, 1], [-0.6, 1]], c: "sh2" }, { poly: [[-0.01, 0], [1, 0], [1, 1], [-0.01, 1]] }],
+  curves: [{ f: x => 0, a: -0.6, b: 1.7, c: "mut" }, { f: x => 1, a: -0.6, b: 1.7, c: "mut" }, { p: t => [0, t], a: 0, b: 1, c: "ink" }],
+  text: [[-0.3, 0.5, "p (10¹⁷)"], [0.5, 0.5, "depletion, x_n = 1 μm"], [1.35, 0.5, "n (10¹⁵)"]],
+  cap: "Shaded: the depletion region. On the heavily doped p side it is only 0.01 μm wide, too thin to see." },
+"diode.0": { w: 2, h: 2, c: [["V", 0, 2, 0, 0, "<5 V"], ["R", 0, 0, 2, 0, "1 kΩ"], ["D", 2, 0, 2, 2, "D"], ["W", 2, 2, 0, 2]], cap: "The triangle points the way current can flow: down through the diode." },
+"diode.1": { w: 3, h: 3, c: [["V", 0, 3, 0, 1, "<5 V"], ["W", 0, 1, 0, 0], ["D", 0, 0, 2, 0, "D1"], ["V", 1, 3, 1, 1.6, "2 V"], ["W", 1, 1.6, 1, 1], ["D", 1, 1, 2, 1, "<D2"], ["W", 2, 1, 2, 0], ["W", 2, 0, 3, 0], ["R", 3, 0, 3, 3, "1 kΩ"], ["W", 0, 3, 3, 3], ["N", 3, 0, "out"], ["G", 1.5, 3]],
+  cap: "Both anodes face the sources; both cathodes meet at out." },
+"mosfet.0": { w: 2.3, h: 3, c: [["T", 2, -0.35, "+10 V"], ["R", 2, 0, 2, 1, "R_D"], ["M", 1, 2], ["V", 0, 3, 0, 2, "<3 V"], ["W", 0, 2, 1, 2], ["W", 0, 3, 2, 3], ["G", 1, 3], ["N", 2, 1, ""]],
+  cap: "V_GS = 3 V is applied gate to source; R_D connects the drain to the 10 V supply." }
+};
+for (const k in F) { const [t, i] = k.split("."); T[t].ex[+i].fig = F[k]; } })();

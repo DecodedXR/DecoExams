@@ -1091,3 +1091,80 @@ dvt: {
 }
 
 }; })();
+
+/* Figures for the worked examples (drawn by figSVG in ../teach.js). Key "topic.exampleIndex". */
+(() => { const T = window.TEACH, { sqrt, cos, sin, PI, hypot } = Math;
+const ring = (r, z, c, a = 0, b = 2 * PI) => ({ p: t => [r * cos(t), r * sin(t), z], a, b, c });
+const tri3 = [[1, 0, 0], [0, 2, 0], [0, 0, 3]], plane3 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+const parab = [1, 2, 3, 4].map(z => ring(sqrt(z), z, z === 4 ? "ink" : "mut")).concat([
+  { p: t => [t, 0, t * t], a: -2, b: 2, c: "ink" }, { p: t => [0, t, t * t], a: -2, b: 2, c: "ink" }]);
+const unit = (f, s = 1) => (x, y) => { const [u, v] = f(x, y), l = hypot(u, v) || 1; return [u / l * s, v / l * s]; };
+const F = {
+"vec.1": { d3: { ax: 3.4, polys: [{ pts: tri3 }], pts: [[1, 0, 0, "P(1,0,0)", -70, 14], [0, 2, 0, "Q(0,2,0)", 4, 14], [0, 0, 3, "R(0,0,3)"]] }, cap: "The triangle PQR. Its area is half the length of PQ × PR." },
+"lp.1": { d3: { ax: 3.4, polys: [{ pts: tri3 }], segs: [{ pts: [[0, 0, 0], [1.1, 1.1, 1.1]], c: "hi", arr: 1 }], pts: [[6 / 11, 6 / 11, 6 / 11, "hits at t = 6/11"], [1, 0, 0, "P"], [0, 2, 0, "Q"], [0, 0, 3, "R"]] },
+  cap: "The line ⟨t, t, t⟩ (gold) leaves the origin and pierces the plane through P, Q, R." },
+"quad.0": { d3: { ax: 2.6, curves: [...[1.5, 2.2].flatMap(k => [ring(sqrt(k * k - 1), k, "mut"), ring(sqrt(k * k - 1), -k, "mut")]),
+  ...[1, -1].flatMap(s => [{ p: z => [sqrt(z * z - 1), 0, s * z], a: 1, b: 2.2 }, { p: z => [-sqrt(z * z - 1), 0, s * z], a: 1, b: 2.2 }, { p: z => [0, sqrt(z * z - 1), s * z], a: 1, b: 2.2 }, { p: z => [0, -sqrt(z * z - 1), s * z], a: 1, b: 2.2 }])],
+  pts: [[0, 0, 1, "(0,0,1)"], [0, 0, -1, "(0,0,−1)"]] }, cap: "Two separate bowls. Nothing lies between z = −1 and z = 1." },
+"vfn.0": { d3: { ax: 1.6, curves: [{ p: t => [cos(t), sin(t), t / 8], a: 0, b: 4 * PI, c: "hi", arr: 1 }] }, cap: "The helix climbs at a steady rate while circling (height squashed to fit)." },
+"vfn.1": { x: [0, 0.7], y: [0, 0.55], eq: false, W: 260, H: 140, ax: ["x", "z"], tx: [[0.3, "0.3"], [0.6, "0.6"]], ty: [[0.45, "0.45"]],
+  curves: [{ p: t => [t, 3 * t - 5 * t * t], a: 0, b: 0.6, c: "hi", arr: 1 }], pts: [[0, 0, "start"], [0.6, 0, "lands, t = 3/5", -40, -12]], cap: "Side view: height z against the x-coordinate." },
+"arc.1": { x: [-1.4, 1.4], y: [-0.3, 1.8], W: 240, curves: [{ f: x => x * x, a: -1.3, b: 1.3, c: "hi" }, { p: t => [0.5 * cos(t), 0.5 + 0.5 * sin(t)], a: 0, b: 2 * PI, c: "good", d: 1 }],
+  pts: [[0, 0, "κ = 2", 8, 14]], cap: "At the bottom the parabola bends like a circle of radius 1/κ = ½ (dashed)." },
+"lvl.0": { x: [-3.6, 3.6], y: [-1, 3.6], W: 250, shade: [{ lo: () => 0, hi: x => sqrt(Math.max(0, 9 - x * x)), a: -3, b: 3 }],
+  curves: [{ p: t => [3 * cos(t), 3 * sin(t)], a: 0, b: PI, c: "ink" }, { f: () => 0, a: -3, b: 3, c: "bad", d: 1 }], text: [[0, 1.4, "domain"], [0, -0.55, "y = 0 left out"]],
+  cap: "Solid edge: included (≥ 0). Dashed edge: left out (ln needs y > 0)." },
+"lvl.1": { x: [-2.4, 2.4], y: [-2.5, 4], W: 230, curves: [-2, -1, 0, 1, 2].map(k => ({ f: x => x * x + k, a: -2.4, b: 2.4, c: k ? "mut" : "hi" })),
+  text: [[1.25, 3.2, "k = 2", "start"], [0.45, -0.35, "k = 0", "start"], [0.3, -2.25, "k = −2", "start"]], cap: "Level curves y = x² + k: the same parabola slid up and down." },
+"lim.1": { x: [-1.2, 1.2], y: [-1.2, 1.2], W: 210, curves: [{ f: () => 0, a: -1.1, b: 1.1, c: "good" }, { f: x => x, a: -1.1, b: 1.1, c: "hi" }],
+  text: [[0.55, -0.18, "y = 0 gives 0"], [0.15, 0.95, "y = x gives ½", "end"]], cap: "Two roads into the origin, two different values: the limit does not exist." },
+"grad.0": { x: [-0.3, 2.6], y: [-0.3, 3.6], W: 210, pts: [[1, 2, "(1, 2)", -44, 4]],
+  vecs: [[1, 2, 0.4, 1.3, "∇f"], [1, 2, 0.57, 0.57, "u"], [1, 2, 0.78, -0.24, "no change"]], cap: "The gradient points uphill; walking perpendicular to it keeps f constant." },
+"ext.1": { x: [-0.6, 3.6], y: [-0.6, 3.6], W: 230, shade: [{ poly: [[0, 0], [3, 0], [3, 3], [0, 3]] }],
+  pts: [[1, 2, "−5 (min)"], [3, 0, "3 (max)", -12, 16], [0, 0, "0", -12, 16], [0, 3, "−3", -18, -6], [3, 3, "0"], [1, 0, "−1", -4, 16], [1, 3, "−4"], [0, 2, "−4", -20, 4], [3, 2, "−1"]],
+  cap: "Every candidate with its value: the critical point inside, the best point on each edge, and the corners." },
+"lag.0": { x: [-3.6, 3.6], y: [-3.6, 3.6], W: 240, curves: [{ p: t => [sqrt(8) * cos(t), sqrt(8) * sin(t)], a: 0, b: 2 * PI, c: "ink" },
+  ...[[4, "hi"], [-4, "mut"]].flatMap(([k, c]) => [{ f: x => k / x, a: 1.12, b: 3.6, c, d: k < 0 }, { f: x => k / x, a: -3.6, b: -1.12, c, d: k < 0 }])],
+  pts: [[2, 2, "max 4"], [-2, -2, ""], [2, -2, "min −4"], [-2, 2, ""]], cap: "The level curves xy = 4 (gold) and xy = −4 (dashed) just touch the circle at the answers." },
+"dbl.1": { x: [-0.2, 1.3], y: [-0.2, 1.3], W: 220, shade: [{ lo: x => x * x, hi: x => x, a: 0, b: 1 }],
+  curves: [{ f: x => x, a: 0, b: 1.2, c: "ink" }, { f: x => x * x, a: 0, b: 1.12, c: "ink" }, { p: t => [0.5, t], a: 0.25, b: 0.5, c: "good", arr: 1 }],
+  text: [[1.05, 1.25, "y = x"], [1.25, 1.0, "y = x²"]], cap: "For each x, y runs from x² (bottom) up to x (top)." },
+"ord.0": { x: [-0.3, 4.6], y: [-0.3, 2.6], W: 260, shade: [{ lo: x => sqrt(x), hi: () => 2, a: 0, b: 4 }],
+  curves: [{ f: x => sqrt(x), a: 0, b: 4.4, c: "ink" }, { f: () => 2, a: 0, b: 4, c: "ink" }, { p: t => [t, 1.2], a: 0, b: 1.44, c: "good", arr: 1 }],
+  text: [[3.4, 1.55, "y = √x  (x = y²)"], [0.75, 1.42, "x: 0 → y²"]], cap: "Slice sideways: at height y, x runs from 0 to y²." },
+"ord.1": { x: [-0.2, 1.3], y: [-0.2, 1.3], W: 210, shade: [{ lo: x => x, hi: () => 1, a: 0, b: 1 }],
+  curves: [{ f: x => x, a: 0, b: 1.15, c: "ink" }, { p: t => [t, 0.6], a: 0, b: 0.6, c: "good", arr: 1 }], text: [[0.3, 0.7, "x: 0 → y"]], cap: "The triangle above y = x, sliced horizontally." },
+"pol.0": { x: [-2.4, 2.4], y: [-2.4, 2.4], W: 210, shade: [{ r1: 1, r2: 2 }], vecs: [[0, 0, 1.6 * cos(.6), 1.6 * sin(.6), "r: 1 → 2"]], cap: "A ring: r from 1 to 2, all the way around." },
+"pol.1": { x: [-0.3, 1.3], y: [-0.3, 1.3], W: 200, shade: [{ r2: 1, t1: 0, t2: PI / 2 }], vecs: [[0, 0, cos(.7), sin(.7), "r: 0 → 1"]], text: [[0.35, 0.12, "θ: 0 → π/2"]],
+  cap: "The x-y limits describe a quarter disk." },
+"tri.1": { d3: { ax: 1.4, polys: [{ pts: [[0, 0, 0], [1, 0, 0], [0, 1, 0]], c: "sh2" }, { pts: plane3 }], segs: [{ pts: [[0.25, 0.25, 0], [0.25, 0.25, 0.5]], c: "good", arr: 1 }] },
+  cap: "z runs from the floor up to the plane (green arrow); the shadow on the floor is the triangle x + y ≤ 1." },
+"cyl.1": { x: [-2.3, 2.3], y: [-0.4, 4.6], W: 210, ax: ["r", "z"], shade: [{ lo: () => 0, hi: x => 4 - x * x, a: -1, b: 1 }],
+  curves: [{ f: x => 4 - x * x, a: -2, b: 2, c: "mut", d: 1 }, { p: t => [1, t], a: 0, b: 4.4, c: "mut", d: 1 }, { p: t => [-1, t], a: 0, b: 4.4, c: "mut", d: 1 }],
+  text: [[1.1, 4.3, "cylinder r = 1", "start"], [0, 1.5, "solid"]], cap: "A slice through the z-axis: under z = 4 − r², inside r = 1." },
+"sph.1": { x: [-1.3, 1.3], y: [-0.3, 1.3], W: 220, ax: ["", "z"], shade: [{ r2: 1, t1: 0, t2: PI }], vecs: [[0, 0, sin(.6), cos(.6), "ρ"]],
+  curves: [{ p: t => [0.3 * sin(t), 0.3 * cos(t)], a: 0, b: .6, c: "good" }], text: [[0.12, 0.42, "φ"]], cap: "A slice of the top half-ball: φ from 0 (straight up) to π/2 (flat)." },
+"com.0": { x: [-0.2, 1.3], y: [-0.2, 1.3], W: 200, shade: [{ poly: [[0, 0], [1, 0], [0, 1]] }], pts: [[1 / 3, 1 / 3, "(⅓, ⅓)"]], cap: "The balance point of the triangle." },
+"com.1": { x: [-0.3, 2.4], y: [-0.3, 1.3], W: 250, shade: [0, 1, 2, 3].map(i => ({ poly: [[0, i / 4], [2, i / 4], [2, (i + 1) / 4], [0, (i + 1) / 4]], c: i > 1 ? "sh2" : "sh" })),
+  pts: [[1, 2 / 3, "(1, ⅔)"]], text: [[1, 1.12, "density ρ = y: heavier toward the top"]], cap: "The centre of mass sits above the middle because the top is heavier." },
+"vf.1": { x: [-2, 2], y: [-1.2, 3.2], W: 230, field: { f: unit((x, y) => [2 * x, -1]), step: 0.5, scale: 0.32 },
+  curves: [-1, 0, 1].map(c => ({ f: x => x * x + c, a: -2, b: 2, c: "hi" })), cap: "The arrows ⟨2x, −1⟩ cross every parabola y = x² + c at a right angle." },
+"li.0": { x: [-0.4, 2.6], y: [-0.4, 2.6], W: 200, curves: [{ p: t => [2 * cos(t), 2 * sin(t)], a: 0, b: PI / 2, c: "hi", arr: 1 }], text: [[1.0, 0.8, "C"]], cap: "The quarter circle of radius 2." },
+"li.1": { x: [-0.2, 1.4], y: [-0.2, 2.3], W: 190, field: { f: unit((x, y) => [y, x * x]), step: 0.4, scale: 0.22 }, curves: [{ p: t => [t, 2 * t], a: 0, b: 1, c: "hi", arr: 1 }],
+  pts: [[0, 0, ""], [1, 2, "(1, 2)"]], cap: "Grey arrows: the field ⟨y, x²⟩ (directions only). Gold: the path." },
+"grn.0": { x: [-0.3, 1.4], y: [-0.3, 1.4], W: 200, shade: [{ poly: [[0, 0], [1, 0], [1, 1], [0, 1]] }],
+  curves: [[[0, 0], [1, 0]], [[1, 0], [1, 1]], [[1, 1], [0, 1]], [[0, 1], [0, 0]]].map(([a, b]) => ({ p: t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], a: 0, b: 0.6, c: "hi", arr: 1 })),
+  cap: "Counterclockwise around the square, region on your left." },
+"grn.1": { x: [-3.5, 3.5], y: [-2.5, 2.5], W: 250, shade: [{ poly: Array.from({ length: 73 }, (_, i) => [3 * cos(i * PI / 36), 2 * sin(i * PI / 36)]) }],
+  curves: [{ p: t => [3 * cos(t), 2 * sin(t)], a: 0, b: 2 * PI, c: "ink" }, { p: t => [3 * cos(t), 2 * sin(t)], a: 0, b: 1, c: "hi", arr: 1 }], text: [[0, 0, "area 6π"]], cap: "x = 3cos t, y = 2sin t, traced counterclockwise." },
+"ps.0": { d3: { ax: 1.4, polys: [{ pts: plane3 }], pts: [[1, 0, 0, "(1,0,0)", -50, 14], [0, 1, 0, "(0,1,0)"], [0, 0, 1, "(0,0,1)"]] }, cap: "The piece of z = 1 − x − y in the first octant." },
+"ps.1": { d3: { ax: 2.4, curves: parab }, cap: "z = x² + y² up to z = 4, drawn with level rings." },
+"si.0": { d3: { ax: 1.4, polys: [{ pts: plane3 }] }, cap: "On this triangle x + y + z = 1, so the integrand is just 1." },
+"si.1": { d3: { ax: 1.4, polys: [{ pts: plane3 }], segs: [{ pts: [[1 / 3, 1 / 3, 1 / 3], [0.7, 0.7, 0.7]], c: "hi", arr: 1 }] }, cap: "Gold: the upward normal ⟨1, 1, 1⟩." },
+"stk.1": { d3: { ax: 2.4, polys: [{ pts: Array.from({ length: 48 }, (_, i) => [2 * cos(i * PI / 24), 2 * sin(i * PI / 24), 0]), c: "sh2" }], curves: [...parab.slice(0, 4), parab[4], parab[5], ring(2, 0, "hi", 0, 5.5)].map((c, i) => i === 6 ? { ...c, arr: 1 } : c) },
+  cap: "The dome and the flat disk (green) share the same rim (gold), so they give the same answer." },
+"dvt.1": { d3: { ax: 1.5, segs: [[[0, 0, 0], [1, 0, 0]], [[1, 0, 0], [1, 1, 0]], [[1, 1, 0], [0, 1, 0]], [[0, 1, 0], [0, 0, 0]], [[0, 0, 1], [1, 0, 1]], [[1, 0, 1], [1, 1, 1]], [[1, 1, 1], [0, 1, 1]], [[0, 1, 1], [0, 0, 1]],
+  [[0, 0, 0], [0, 0, 1]], [[1, 0, 0], [1, 0, 1]], [[1, 1, 0], [1, 1, 1]], [[0, 1, 0], [0, 1, 1]]].map(pts => ({ pts })), polys: [{ pts: [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]] }] },
+  cap: "Six faces, one triple integral. (One face shaded.)" }
+};
+for (const k in F) { const [t, i] = k.split("."); T[t].ex[+i].fig = F[k]; } })();
