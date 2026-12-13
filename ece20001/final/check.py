@@ -10,6 +10,8 @@ missing = [(p["id"], f) for p in P for f in p["figs"] + (p.get("ctxfigs") or [])
 html = open(os.path.join(HERE, "index.html"), encoding="utf-8").read()
 wfig = re.findall(r'"(\w+?\d)"', re.search(r"const WFIG = \[(.*?)\]", html).group(1))
 missing += [("warm-up", w) for w in wfig if not fig(f"../../exam2/figs/w_{w}.svg")]
+wfig_f = re.findall(r'"(\w+?\d)"', re.search(r"const WFIG_F = \[(.*?)\]", html).group(1))
+missing += [("warm-up", w) for w in wfig_f if not fig(f"w_{w}.svg")]
 assert not missing, f"missing figures: {missing}"
 topics = set(re.findall(r"^(\w+): \{\n  on:", html, re.M))
 assert topics == set(d["topics"]), topics ^ set(d["topics"])
