@@ -492,8 +492,19 @@ semi: {
 <p><b>Mass action law</b> (in equilibrium, at any temperature): np = n_i². So the minority density is \(\frac{n_i^2}{\text{majority}}\).</p>
 <div class="ex"><b>Example:</b> boron \(N_A=10^{16}\), \(n_i=10^{10}\): \(p=10^{16}\), \(n=\frac{10^{20}}{10^{16}}=10^4\ \text{cm}^{-3}\) (COP 10.14, Boilerexams S23 Final Q17).</div>
 <p><b>Temperature regions</b> as \(T\) rises: freeze-out (dopants not yet ionized) → extrinsic (\(n\approx N_D\)) → intrinsic (\(n_i\) overtakes the doping).</p>
-<p><b>pn junction:</b> at the boundary, carriers diffuse across and leave a <b>depletion region</b> of fixed ions: positive on the n side, negative on the p side. The charges are equal and opposite: \(N_Ax_p=N_Dx_n\), so the lightly doped side has the wider depletion region.</p>
-<p><b>Built-in voltage:</b> \(V_{bi}=\dfrac{kT}{q}\ln\dfrac{N_AN_D}{n_i^2}\), with \(\frac{kT}q\approx0.026\) V at room temperature. Depletion width: \(W=\sqrt{\frac{2\varepsilon}{q}\left(\frac1{N_A}+\frac1{N_D}\right)V_{bi}}\).</p>`,
+<p><b>pn junction:</b> p-type silicon touching n-type silicon. Near the boundary the free carriers cross over and cancel, leaving a <b>depletion region</b>: a strip with no free carriers, only fixed ions. Its n side is positive (it lost electrons) and its p side negative. Its length on the p side is \(x_p\), on the n side \(x_n\), and the total is \(W=x_p+x_n\).</p>
+<p><b>The equations you need</b> (textbook 11.23, 11.41, 11.48 to 11.52). Symbols: \(N_A\) and \(N_D\) are the doping on the p and n sides (cm⁻³); \(V_T=\frac{kT}{q}\approx0.026\) V at room temperature; \(q=1.6\times10^{-19}\) C; for silicon \(\varepsilon=11.7\times8.854\times10^{-14}=1.036\times10^{-12}\) F/cm. Keep lengths in cm and convert at the end (1 cm = \(10^4\) µm).</p>
+<ol>
+<li><b>Built-in voltage:</b> \(V_{bi}=V_T\ln\dfrac{N_AN_D}{n_i^2}\) (natural log).</li>
+<li><b>Charge balance:</b> \(N_Ax_p=N_Dx_n\), so \(\dfrac{x_n}{x_p}=\dfrac{N_A}{N_D}\). The lightly doped side gets the wider part.</li>
+<li><b>Total width:</b> \(W=\sqrt{\dfrac{2\varepsilon}{q}\left(\dfrac1{N_A}+\dfrac1{N_D}\right)V_{bi}}\).</li>
+<li><b>Split the width:</b> \(x_n=W\dfrac{N_A}{N_A+N_D}\) and \(x_p=W\dfrac{N_D}{N_A+N_D}\).</li>
+<li><b>Stored charge</b> (junction area \(A\) in cm²): \(Q=qN_Dx_nA=qN_Ax_pA\): \(+Q\) on the n side, \(-Q\) on the p side.</li>
+<li><b>Peak electric field</b> (at the boundary): \(|E_{max}|=\dfrac{qN_Dx_n}{\varepsilon}=\dfrac{2V_{bi}}{W}\).</li>
+</ol>
+<p><b>With a voltage \(V_A\) applied</b> (+ on the p side): use \(V_{bi}-V_A\) in place of \(V_{bi}\) in 3 and 4 (textbook 11.57). Forward bias (\(V_A>0\)) shrinks the strip; reverse bias widens it. The diode current is \(I=I_0\left(e^{V_A/V_T}-1\right)\) (textbook 11.58).</p>
+<p><b>Shortcuts:</b> multiply one doping by \(m\) and \(V_{bi}\) rises by \(V_T\ln m\), no \(n_i\) needed (COP 11.2: \(0.6+0.026\ln15=0.67\) V). Equal doping \(N_A=N_D=N\): \(V_{bi}=2V_T\ln\frac{N}{n_i}\) (COP 11.4).</p>
+<div class="ex"><b>Example</b> (COP 11.1, worked out): \(N_D=10^{16}\), \(N_A=10^{18}\ \text{cm}^{-3}\), area \(10^{-4}\ \text{cm}^2\). \(V_{bi}=0.026\ln\frac{10^{34}}{10^{20}}=0.026\ln10^{14}=0.84\) V. \(W=\sqrt{\frac{2(1.036\times10^{-12})}{1.6\times10^{-19}}(10^{-18}+10^{-16})(0.84)}=3.3\times10^{-5}\) cm \(=0.33\) µm, almost all on the light n side. \(x_n\approx W\), so \(Q=qN_Dx_nA\approx(1.6\times10^{-19})(10^{16})(3.3\times10^{-5})(10^{-4})=5.2\) pC.</div>`,
   warm: [
     { step:"Which type", a:0, q:R`Silicon is doped with phosphorus. What do you get?`, o:["n-type: electrons are the majority","p-type: holes are the majority","Still intrinsic","n-type: holes are the majority"],
       s:R`Phosphorus is in group V: one extra electron, a donor. n-type, electrons are the majority carriers.` },

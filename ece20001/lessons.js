@@ -576,14 +576,19 @@ semi: {
     [R`\(n_i\)`, R`The intrinsic concentration: electrons (and holes) per cm³ in pure silicon, about \(10^{10}\) at room temperature.`],
     [R`Donor \(N_D\) / acceptor \(N_A\)`, R`Dopant atoms per cm³. Donors (group V, like phosphorus) give electrons; acceptors (group III, like boron) create holes.`],
     ["Majority / minority", R`The carrier there is more of / less of. In n-type, electrons are the majority.`],
-    ["Depletion region", R`The zone at a pn junction emptied of free carriers, leaving fixed charged ions.`]
+    ["Depletion region", R`The strip at a pn junction emptied of free carriers, leaving fixed charged ions. \(x_p\) is its length on the p side, \(x_n\) on the n side, \(W=x_p+x_n\) the total.`],
+    [R`\(V_T=kT/q\)`, R`The thermal voltage, about 0.026 V at room temperature (300 K).`],
+    [R`\(\varepsilon\)`, R`Permittivity of silicon: \(\varepsilon=\varepsilon_r\varepsilon_0=11.7\times8.854\times10^{-14}=1.036\times10^{-12}\) F/cm. Work in cm, then convert: 1 cm = \(10^4\) µm.`]
   ],
   method: [
     R`Decide the type: donors → n-type, acceptors → p-type.`,
     R`Majority carrier ≈ the doping (\(n\approx N_D\) or \(p\approx N_A\)).`,
     R`Minority carrier from the mass action law \(np=n_i^2\): minority = \(n_i^2/\text{majority}\).`,
-    R`pn junction: charges balance, \(N_Ax_p=N_Dx_n\). The lightly doped side gets the wider depletion region.`,
-    R`Built-in voltage: \(V_{bi}=0.026\ln\frac{N_AN_D}{n_i^2}\) V at room temperature (natural log).`
+    R`pn junction, built-in voltage: \(V_{bi}=V_T\ln\frac{N_AN_D}{n_i^2}\) (natural log, \(V_T\approx0.026\) V).`,
+    R`Total depletion width: \(W=\sqrt{\frac{2\varepsilon}{q}\left(\frac1{N_A}+\frac1{N_D}\right)V_{bi}}\), with \(q=1.6\times10^{-19}\) C and everything in cm.`,
+    R`Split it with the charge balance \(N_Ax_p=N_Dx_n\): \(x_n=W\frac{N_A}{N_A+N_D}\) and \(x_p=W\frac{N_D}{N_A+N_D}\). The lightly doped side gets the wider part.`,
+    R`Charge on each side (area \(A\)): \(Q=qN_Dx_nA=qN_Ax_pA\), \(+Q\) on the n side and \(-Q\) on the p side. Peak field at the boundary: \(|E_{max}|=\frac{qN_Dx_n}{\varepsilon}=\frac{2V_{bi}}{W}\).`,
+    R`With a voltage \(V_A\) applied (+ on the p side), use \(V_{bi}-V_A\) in place of \(V_{bi}\) in \(W\): forward bias shrinks the strip, reverse bias widens it.`
   ],
   ex: [
     { t: "Carrier densities",
@@ -600,12 +605,24 @@ semi: {
         ["Use the total.", R`\(x_n+0.01x_n=1.01\) μm, so \(x_n=1\) μm and \(x_p=0.01\) μm. The light n side holds almost all of it.`],
         ["Built-in voltage.", R`\(\frac{N_AN_D}{n_i^2}=\frac{10^{32}}{10^{20}}=10^{12}\), \(\ln10^{12}\approx27.63\).`],
         ["Multiply.", R`\(V_{bi}=0.026\cdot27.63\approx0.72\) V.`]
-      ], a: R`\(x_n=1\) μm, \(x_p=0.01\) μm, \(V_{bi}\approx0.72\) V.` }
+      ], a: R`\(x_n=1\) μm, \(x_p=0.01\) μm, \(V_{bi}\approx0.72\) V.` },
+    { t: "Width, split and field from the doping alone",
+      q: R`Silicon at 300 K with \(N_A=5\times10^{14}\) and \(N_D=10^{15}\) cm⁻³, \(n_i=10^{10}\) cm⁻³ (textbook Exercise 11.8). Find \(V_{bi}\), \(W\), \(x_n\), \(x_p\) and \(|E_{max}|\).`,
+      steps: [
+        ["Built-in voltage.", R`\(\frac{N_AN_D}{n_i^2}=\frac{5\times10^{29}}{10^{20}}=5\times10^9\), \(\ln(5\times10^9)=22.33\), so \(V_{bi}=0.026\cdot22.33=0.58\) V.`],
+        ["The doping term.", R`\(\frac1{N_A}+\frac1{N_D}=2\times10^{-15}+1\times10^{-15}=3\times10^{-15}\) cm³.`],
+        ["The constant.", R`\(\frac{2\varepsilon}{q}=\frac{2(1.036\times10^{-12})}{1.6\times10^{-19}}=1.295\times10^7\).`],
+        ["Total width.", R`\(W=\sqrt{1.295\times10^7\cdot3\times10^{-15}\cdot0.58}=\sqrt{2.25\times10^{-8}}=1.5\times10^{-4}\) cm \(=1.5\) µm.`],
+        ["Split it.", R`\(N_A+N_D=1.5\times10^{15}\). \(x_n=1.5\cdot\frac{5\times10^{14}}{1.5\times10^{15}}=0.5\) µm and \(x_p=1.5\cdot\frac{10^{15}}{1.5\times10^{15}}=1.0\) µm. Check: \(N_Ax_p=5\times10^{14}\cdot1.0=N_Dx_n=10^{15}\cdot0.5\). ✓ The lighter p side is wider.`],
+        ["Peak field.", R`\(|E_{max}|=\frac{2V_{bi}}{W}=\frac{2(0.58)}{1.5\times10^{-4}}\approx7.7\times10^3\) V/cm.`]
+      ], a: R`\(V_{bi}=0.58\) V, \(W=1.5\) µm, \(x_n=0.5\) µm, \(x_p=1.0\) µm, \(|E_{max}|\approx7.7\) kV/cm.` }
   ],
   traps: [
     R`The minority density is \(n_i^2\) divided by the majority, not \(n_i\) divided by it.`,
     R`The wider depletion region is on the <b>lightly</b> doped side.`,
-    R`\(V_{bi}\) uses the natural log (ln), not log₁₀.`
+    R`\(V_{bi}\) uses the natural log (ln), not log₁₀.`,
+    R`Units: doping is per cm³, so put \(\varepsilon\) in F/cm and get \(W\) in cm. Multiply by \(10^4\) for µm.`,
+    R`Change one doping by a factor \(m\) and \(V_{bi}\) moves by \(V_T\ln m\); you do not need \(n_i\) (COP 11.2).`
   ]
 },
 
