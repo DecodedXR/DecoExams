@@ -504,6 +504,17 @@ semi: {
 </ol>
 <p><b>With a voltage \(V_A\) applied</b> (+ on the p side): use \(V_{bi}-V_A\) in place of \(V_{bi}\) in 3 and 4 (textbook 11.57). Forward bias (\(V_A>0\)) shrinks the strip; reverse bias widens it. The diode current is \(I=I_0\left(e^{V_A/V_T}-1\right)\) (textbook 11.58).</p>
 <p><b>Shortcuts:</b> multiply one doping by \(m\) and \(V_{bi}\) rises by \(V_T\ln m\), no \(n_i\) needed (COP 11.2: \(0.6+0.026\ln15=0.67\) V). Equal doping \(N_A=N_D=N\): \(V_{bi}=2V_T\ln\frac{N}{n_i}\) (COP 11.4).</p>
+<p><b>Which equation? Start from what the question asks for:</b></p>
+<table><tr><th>They ask for</th><th>Use</th><th>You need</th></tr>
+<tr><td>\(V_{bi}\)</td><td>1</td><td>\(N_A\), \(N_D\), \(n_i\)</td></tr>
+<tr><td>How \(V_{bi}\) changes when one doping is multiplied by \(m\)</td><td>old \(V_{bi}+V_T\ln m\)</td><td>old \(V_{bi}\) and \(m\) only</td></tr>
+<tr><td>A doping or one side's width, given the other three of \(N_A,N_D,x_p,x_n\)</td><td>2</td><td>any three of the four</td></tr>
+<tr><td>\(W\) from doping alone</td><td>1, then 3</td><td>\(N_A\), \(N_D\), \(n_i\)</td></tr>
+<tr><td>\(x_n\) or \(x_p\) from doping alone</td><td>1, 3, then 4</td><td>\(N_A\), \(N_D\), \(n_i\)</td></tr>
+<tr><td>Charge \(Q\)</td><td>5</td><td>\(x_n\) (or \(x_p\)), its doping, the area</td></tr>
+<tr><td>Charge on the other side</td><td>same size, opposite sign</td><td>nothing else (COP 11.6)</td></tr>
+<tr><td>Peak field</td><td>6</td><td>\(V_{bi}\) and \(W\)</td></tr></table>
+<div class="ex"><b>Example</b> (Fall 2023 Final Q12): \(x_p=30\) nm, \(x_n=300\) nm, \(N_A=10^{17}\); find \(N_D\). Three of the four are given, so use 2: \(N_D=\frac{N_Ax_p}{x_n}=10^{17}\cdot\frac{30}{300}=10^{16}\ \text{cm}^{-3}\). No square root, no \(V_{bi}\).</div>
 <div class="ex"><b>Example</b> (COP 11.1, worked out): \(N_D=10^{16}\), \(N_A=10^{18}\ \text{cm}^{-3}\), area \(10^{-4}\ \text{cm}^2\). \(V_{bi}=0.026\ln\frac{10^{34}}{10^{20}}=0.026\ln10^{14}=0.84\) V. \(W=\sqrt{\frac{2(1.036\times10^{-12})}{1.6\times10^{-19}}(10^{-18}+10^{-16})(0.84)}=3.3\times10^{-5}\) cm \(=0.33\) µm, almost all on the light n side. \(x_n\approx W\), so \(Q=qN_Dx_nA\approx(1.6\times10^{-19})(10^{16})(3.3\times10^{-5})(10^{-4})=5.2\) pC.</div>`,
   warm: [
     { step:"Which type", a:0, q:R`Silicon is doped with phosphorus. What do you get?`, o:["n-type: electrons are the majority","p-type: holes are the majority","Still intrinsic","n-type: holes are the majority"],
