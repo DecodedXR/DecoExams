@@ -834,7 +834,10 @@ exam:R`Only small parts: true/false and matching on bigram models vs LLMs (what 
 warm:[
  {step:"One bigram",kind:"num",q:R`<p>In the slides' corpus, "i" appears twice and "i loved" once. P(loved | i)?</p>`,ans:[1/2],sol:R`<p>P(loved | i) means: "after the word i, how often does loved come next?"</p>
 <p>Out of the <b>2</b> times "i" appears, it's followed by "loved" <b>1</b> time.</p>
-<p>So P(loved | i) = 1 ÷ 2 = <b>1/2</b>.</p>`},
+<p>So P(loved | i) = 1 ÷ 2 = <b>1/2</b>.</p>
+<p><b>Why not 1/3?</b> The "i loved" is not a third, separate thing. It's one of the two i's. List the two times "i" appears:</p>
+<p>① i <b>loved</b> this movie<br>② i <b>hated</b> this movie</p>
+<p>That's 2 i's: one followed by loved, one followed by hated. So it's 1 out of 2, not 1 out of 3. The bottom of the fraction is only "how many times i appears"; don't add the pair count to it.</p>`},
  {step:"Start symbol",kind:"num",q:R`<p>Two of the three sentences start "&lt;s&gt; i". P(i | &lt;s&gt;)?</p>`,ans:[2/3],sol:R`<p>P(i | &lt;s&gt;) means: "how often is i the first word of a sentence?"</p>
 <p>Every sentence starts with &lt;s&gt;, so &lt;s&gt; appears <b>3</b> times. It's followed by "i" in <b>2</b> of them.</p>
 <p>So P(i | &lt;s&gt;) = <b>2/3</b>.</p>`},
