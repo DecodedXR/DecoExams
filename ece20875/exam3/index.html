@@ -648,7 +648,7 @@ def cross_entropy(probs, y):
  ctx:R`<p>Tiny 2-D embeddings: comedy = [1, 4], funny = [2, 6], horror = [5, 1]. Candidates: scary = [4, 2], sad = [1, 3], happy = [3, 6].</p>`,
  parts:[
  {p:"A",pts:4,kind:"num",q:R`<p>Analogy comedy : funny :: horror : ?. Compute funny − comedy + horror.</p>`,ans:[6,3],lab:["first","second"],sol:R`<p>[2−1+5, 6−4+1] = [6, 3].</p>`},
- {p:"B",pts:4,kind:"mc",q:R`<p>Which candidate has the highest cosine with [6, 3]?</p>`,o:["sad","happy","all tie","scary"],a:"D",sol:R`<p>scary = [4, 2] points exactly the same way as [6, 3]: in both, the first number is twice the second ([4, 2] = ⅔ × [6, 3]). Same direction, so cosine = 30 ÷ (√45 × √20) = 30 ÷ 30 = 1, the highest possible. For comparison, happy [3, 6] scores 36 ÷ 45 = 0.8 and sad [1, 3] scores 15 ÷ √450 ≈ 0.71.</p>`},
+ {p:"B",pts:4,kind:"mc",q:R`<p>Which candidate has the highest cosine with [6, 3]?</p>`,o:["sad","happy","all tie","scary"],a:"D",sol:R`<p>Cosine asks: do the arrows point the same way? In [6, 3] the first number is 2 times the second. Only scary [4, 2] has that same pattern (4 is 2 times 2), so it points the same way, and its cosine is 1, the highest possible. sad and happy have the bigger number second, so they point elsewhere.</p>`},
  {p:"C",pts:4,kind:"num",q:R`<p>cos([1, 2, 2], [2, 1, 2]) as a fraction or decimal.</p>`,ans:[8/9],sol:R`<p>Dot 2 + 2 + 4 = 8; both lengths are 3. 8/9 ≈ 0.889.</p>`},
  {p:"D",pts:2,kind:"mc",q:R`<p>Embeddings trained on web text place "nurse" nearer "she" than "he". What is this?</p>`,o:["A bug in cosine","Overfitting to one window","Bias inherited from the training text","Positional encoding"],a:"C",sol:R`<p>The vectors reflect how the text used the words, stereotypes included.</p>`}
  ]},
@@ -790,19 +790,18 @@ warm:[
  {step:"Dot vs cosine",key:"dc1",kind:"num",q:R`<p>a = (3, 4), b = (6, 8), c = (5, 12). Find a·b, a·c, cos(a, b), cos(a, c).</p>`,ans:[50,63,1,63/65],lab:["a·b","a·c","cos(a,b)","cos(a,c)"],sol:R`<p>Lengths 5, 10, 13. 50/50 = 1; 63/65 ≈ 0.969.</p>`},
  {step:"Why they disagree",key:"dc2",kind:"mc",q:R`<p>Same vectors. Why does the dot product pick c but the cosine pick b?</p>`,o:["The cosine is wrong for 2-D vectors","b has a negative entry","The dot product grows with length; c is longer, b points the same way as a","They always agree; it's a rounding error"],a:"C"},
  {step:"Size of E",key:"es0",kind:"num",q:R`<p>20,000 words, 100 numbers per embedding. Rows of E, columns of E, numbers stored?</p>`,ans:[100,20000,2000000],lab:["rows","columns","numbers"],sol:R`<p>D × K = 100 × 20,000.</p>`},
- {step:"Exam shape: nearest",key:"es1",kind:"mc",q:R`<p>Target [6, 3]. Candidates: sad [1, 3], scary [4, 2], happy [3, 6]. Highest cosine?</p>`,o:["scary","sad","happy","they tie"],a:"A",sol:R`<p><b>What it asks:</b> which word's vector points most nearly the same way as the target [6, 3]? Highest cosine = smallest angle = most similar.</p>
-<p><b>Do the cosine for each</b> (dot ÷ (‖target‖ × ‖candidate‖)). ‖target‖ = √(36 + 9) = √45 ≈ 6.71.</p>
-<ul><li>sad [1, 3]: dot = 6·1 + 3·3 = 15; ‖sad‖ = √(1 + 9) = √10 ≈ 3.16; cosine = 15 ÷ (6.71 × 3.16) ≈ <b>0.71</b>.</li>
-<li>scary [4, 2]: dot = 6·4 + 3·2 = 30; ‖scary‖ = √(16 + 4) = √20 ≈ 4.47; cosine = 30 ÷ (6.71 × 4.47) = 30 ÷ 30 = <b>1</b>.</li>
-<li>happy [3, 6]: dot = 6·3 + 3·6 = 36; ‖happy‖ = √(9 + 36) = √45 ≈ 6.71; cosine = 36 ÷ 45 = <b>0.8</b>.</li></ul>
-<p>scary wins with 1, the biggest a cosine can be.</p>
-<p><b>Shortcut (no arithmetic):</b> in each vector, the first number is twice the second, for both [6, 3] and [4, 2]. So scary is just a shorter copy of the target: [4, 2] = ⅔ × [6, 3]. Same direction means an angle of 0, and cosine 1. happy [3, 6] has its numbers the other way round, so it points elsewhere. Note that happy has the bigger dot product (36 vs 30) only because it is longer; cosine ignores length.</p>`},
- {step:"Exam shape: static",key:"es2",kind:"mc",q:R`<p>Which model gives "bank" different vectors in "river bank" and "bank loan"?</p>`,o:["word2vec skip-gram","one-hot","context counts","a transformer"],a:"D",sol:R`<p><b>What it asks:</b> "bank" means two different things here (a riverside, a money bank). Which method can give the same word two different vectors depending on the sentence it is in?</p>
-<ul><li><b>word2vec:</b> trains a single table with one fixed vector per word. Looking up "bank" always returns the same row, whatever sentence it is in. This is called <i>static</i>.</li>
-<li><b>one-hot:</b> "bank" is always the same single 1 in the same slot. Also static.</li>
-<li><b>context counts:</b> counts "bank"'s neighbours over the <i>whole</i> training text, both meanings added together, into one vector. Also static.</li>
-<li><b>a transformer:</b> starts from the word's vector, then each layer uses <i>attention</i> to mix in the vectors of the other words in <i>this</i> sentence. Next to "river" the result shifts one way; next to "loan", another. So it gives a different vector each time. This is called <i>contextual</i>. ✔</li></ul>
-<p>Rule to remember: one vector per word, ever = static (word2vec, one-hot, counts). A new vector per sentence = contextual (transformers).</p>`}
+ {step:"Exam shape: nearest",key:"es1",kind:"mc",q:R`<p>Target [6, 3]. Candidates: sad [1, 3], scary [4, 2], happy [3, 6]. Highest cosine?</p>`,o:["scary","sad","happy","they tie"],a:"A",sol:R`<p>Cosine only asks one thing: <b>do the two arrows point the same way?</b> Size doesn't matter.</p>
+<p>Look at the target [6, 3]: the first number is <b>2 times</b> the second.</p>
+<p>Now check each word the same way:</p>
+<ul><li>scary [4, 2]: 4 is 2 times 2. <b>Same pattern</b> → same direction → cosine 1. ✔</li>
+<li>sad [1, 3]: the second number is bigger. Different direction.</li>
+<li>happy [3, 6]: the second number is bigger. Different direction.</li></ul>
+<p>Cosine 1 is the highest possible, so <b>scary</b> wins.</p>
+<p>(Check: 30 ÷ (√45 × √20) = 30 ÷ 30 = 1.)</p>`},
+ {step:"Exam shape: static",key:"es2",kind:"mc",q:R`<p>Which model gives "bank" different vectors in "river bank" and "bank loan"?</p>`,o:["word2vec skip-gram","one-hot","context counts","a transformer"],a:"D",sol:R`<p>"bank" means two different things in these two phrases. Which method can notice that?</p>
+<p><b>word2vec, one-hot, context counts:</b> like a dictionary with one entry per word. "bank" always gets the same vector, no matter the sentence. ✘</p>
+<p><b>Transformer:</b> reads the whole sentence first, then adjusts each word's vector to fit. "bank" next to "river" and "bank" next to "loan" come out different. ✔</p>
+<p>Remember: same vector every time = <i>static</i>. Changes with the sentence = <i>contextual</i> (transformers).</p>`}
 ]},
 lm:{learn:R`<p class="idea"><b>The big idea:</b> a language model gives a probability to a piece of text, or to the next token given the ones before. The simplest useful one, the <i>bigram</i> model, looks back only one token and learns by counting.</p>
 <p><b>Bag of words.</b> Ignore order and multiply each word's probability: \(p=\prod_n p(x_n)\). Naive Bayes sentiment does this per class, with Laplace smoothing \(\frac{\text{count}+1}{\text{total}+|V|}\) (Exam 2 review).</p>
