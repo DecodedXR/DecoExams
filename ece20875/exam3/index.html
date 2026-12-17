@@ -803,34 +803,73 @@ warm:[
 <p><b>Transformer:</b> reads the whole sentence first, then adjusts each word's vector to fit. "bank" next to "river" and "bank" next to "loan" come out different. ✔</p>
 <p>Remember: same vector every time = <i>static</i>. Changes with the sentence = <i>contextual</i> (transformers).</p>`}
 ]},
-lm:{learn:R`<p class="idea"><b>The big idea:</b> a language model gives a probability to a piece of text, or to the next token given the ones before. The simplest useful one, the <i>bigram</i> model, looks back only one token and learns by counting.</p>
-<p><b>Bag of words.</b> Ignore order and multiply each word's probability: \(p=\prod_n p(x_n)\). Naive Bayes sentiment does this per class, with Laplace smoothing \(\frac{\text{count}+1}{\text{total}+|V|}\) (Exam 2 review).</p>
-<p><b>The chain rule</b> keeps the order exactly: \(p(x_1,\dots,x_N)=p(x_1)\,p(x_2|x_1)\,p(x_3|x_1,x_2)\cdots\). Long histories are too rare to count, so an n-gram model keeps only the last \(n-1\) tokens. A bigram model uses \(p(x_n|x_{n-1})\).</p>
-<p><b>Counting (maximum likelihood):</b> \(P(w|\text{prev})=\frac{C(\text{prev}\ w)}{C(\text{prev})}\). Mark each sentence with &lt;s&gt; at the start and &lt;/s&gt; at the end.</p>
-<div class="ex"><b>The slides' corpus:</b> "&lt;s&gt; i loved this movie &lt;/s&gt;", "&lt;s&gt; i hated this movie &lt;/s&gt;", "&lt;s&gt; this movie was great &lt;/s&gt;".<br>
-P(i | &lt;s&gt;) = 2/3, P(loved | i) = 1/2, P(movie | this) = 3/3 = 1, P(was | movie) = 1/3.<br>
-P(&lt;s&gt; i loved this movie &lt;/s&gt;) = 2/3 · 1/2 · 1 · 1 · 2/3 = 2/9.</div>
-<p><b>Zeros.</b> If any bigram was never seen, its count is 0 and the whole sentence gets probability 0, however reasonable it is. Smoothing (add 1) fixes this.</p>
-<p><b>Use logs.</b> Multiplying hundreds of numbers below 1 underflows to 0 on a computer. Add \(\log p\) instead; the ranking doesn't change.</p>
-<p><b>Generating.</b> Turn the next-token probabilities into running totals, draw a random number in [0, 1), and pick the first token whose running total passes it (Python's <code>bisect</code>). Append it and repeat.</p>
-<p><b>Why n-grams run out.</b> With a context of L tokens the table has up to \(|V|^L\) rows: 1,000 words and L = 2 is already a million. Most rows are never seen. Neural models learn weights instead of storing counts.</p>
+lm:{learn:R`<p class="idea"><b>The big idea:</b> a language model guesses the next word. Give it "i loved this", and it says how likely each possible next word is ("movie": likely, "banana": unlikely). The simplest one, the <i>bigram</i> model, only looks at the <b>one word right before</b>, and it learns just by counting.</p>
+<p><b>Notation.</b> \(P(w\mid\text{prev})\) reads "the chance the next word is w, given the word before it was prev". Example: P(loved | i) = "after the word i, how often does loved come next?"</p>
+<p><b>How to count it.</b></p>
+\(P(w\mid\text{prev})=\dfrac{\text{how many times "prev w" appears as a pair}}{\text{how many times "prev" appears}}\)
+<p>Before counting, put &lt;s&gt; ("start") at the beginning of every sentence and &lt;/s&gt; ("end") at the end. That way the model also learns which words start and end sentences.</p>
+<div class="ex"><b>The slides' 3 sentences:</b><br>
+① &lt;s&gt; i loved this movie &lt;/s&gt;<br>
+② &lt;s&gt; i hated this movie &lt;/s&gt;<br>
+③ &lt;s&gt; this movie was great &lt;/s&gt;<br><br>
+• P(i | &lt;s&gt;): &lt;s&gt; appears 3 times. It's followed by "i" twice (① ②). So <b>2/3</b>.<br>
+• P(loved | i): "i" appears 2 times. It's followed by "loved" once (①). So <b>1/2</b>.<br>
+• P(movie | this): "this" appears 3 times, and every time "movie" comes next. So 3/3 = <b>1</b>.<br>
+• P(&lt;/s&gt; | movie): "movie" appears 3 times. Twice the sentence ends right after (① ②); once "was" comes next (③). So <b>2/3</b>.</div>
+<p><b>Chance of a whole sentence = multiply the chance of each step.</b> Go word by word, and each time ask "how likely was this word, given the one before?"</p>
+<div class="ex"><b>Example:</b> &lt;s&gt; i loved this movie &lt;/s&gt;<br>
+&lt;s&gt;→i: 2/3 · i→loved: 1/2 · loved→this: 1 · this→movie: 1 · movie→&lt;/s&gt;: 2/3<br>
+= 2/3 × 1/2 × 1 × 1 × 2/3 = <b>2/9</b>.</div>
+<p><b>Why "only the word before" is allowed (the chain rule).</b> The exact rule is: P(a, b, c) = P(a) × P(b | a) × P(c | a, b), so each word depends on <i>all</i> the words before it. That's too many combinations to count, so the bigram model cheats and keeps only the last word: it uses P(c | b) in place of P(c | a, b).</p>
+<p><b>The zero problem.</b> If a pair never appeared in the training sentences, its count is 0, so its chance is 0. And anything multiplied by 0 is 0, so the whole sentence gets 0, even a perfectly normal one like "i liked this movie". Fix: <i>smoothing</i>, which adds 1 to every count so nothing is exactly 0.</p>
+<p><b>Why use logs.</b> Multiplying hundreds of small numbers (like 0.01 × 0.02 × …) gets so tiny that a computer rounds it to 0. Taking logs turns multiplying into adding, which stays a normal-sized number. The more likely sentence still has the bigger score.</p>
+<p><b>Making up text.</b> Pick the next word at random, using its chances (a likely word gets picked more often). Add it on, then repeat from the new last word.</p>
+<p><b>Why counting stops working for longer memory.</b> If the model looks back L words, every combination of L words needs its own row of counts: \(|V|^L\) rows, where |V| is how many different words there are. 1,000 words and L = 2 → 1,000 × 1,000 = 1,000,000 rows, and most never appear in the training text. Neural networks (LLMs) learn weights instead of storing a count for every combination.</p>
 <h5>Bigram model vs LLM (the practice exams' true/false)</h5>
-<ul><li><b>What it conditions on.</b> A bigram model looks at the previous token only. An LLM looks at the entire preceding context (up to its window).</li>
-<li><b>How it's trained.</b> A bigram model counts. An LLM learns weights by gradient descent on the next-token loss.</li>
-<li><b>Unseen contexts.</b> A bigram model gives 0 to a pair it never saw unless it's smoothed. An LLM never gives exactly 0, because softmax is always positive.</li>
-<li><b>Both</b> give probabilities to the next token, so both can be scored with perplexity.</li></ul>`,
-exam:R`Only small parts: true/false and matching on bigram models vs LLMs (what each conditions on, counting vs learning, zeros without smoothing, perplexity). The counting skills below are still how those statements are judged.`,
+<ul><li><b>What it looks at.</b> Bigram: just the one word before. LLM: all the words before (up to its limit).</li>
+<li><b>How it learns.</b> Bigram: counting. LLM: training weights (gradient descent).</li>
+<li><b>Zeros.</b> Bigram: gives exactly 0 to any pair it never saw (unless smoothed). LLM: never exactly 0, because its last step (softmax) always gives positive numbers.</li>
+<li><b>Same for both:</b> both give a chance to every possible next word, so both can be scored with perplexity.</li></ul>`,
+exam:R`Only small parts: true/false and matching on bigram models vs LLMs (what each looks at, counting vs learning, zeros without smoothing, perplexity). The counting below is how you judge those statements.`,
 warm:[
- {step:"One bigram",kind:"num",q:R`<p>In the slides' corpus, "i" appears twice and "i loved" once. P(loved | i)?</p>`,ans:[1/2]},
- {step:"Start symbol",kind:"num",q:R`<p>Two of the three sentences start "&lt;s&gt; i". P(i | &lt;s&gt;)?</p>`,ans:[2/3]},
- {step:"Chain rule",kind:"mc",q:R`<p>Which equals p(a, b, c) exactly?</p>`,o:["p(a) p(b) p(c)","p(c|b) p(b|a)","p(a) p(b|a) p(c|a, b)","p(a|b) p(b|c) p(c|a)"],a:"C",sol:R`<p>The bigram model then approximates p(c | a, b) by p(c | b).</p>`},
- {step:"Sentence probability",kind:"num",q:R`<p>P(&lt;s&gt; i loved this movie &lt;/s&gt;) in the slides' corpus?</p>`,ans:[2/9],sol:R`<p>2/3 · 1/2 · 1 · 1 · 2/3.</p>`},
- {step:"Unseen bigram",kind:"mc",q:R`<p>Same corpus. P(&lt;s&gt; i loved this movie was great &lt;/s&gt;) is not 0, but P(&lt;s&gt; i liked this movie &lt;/s&gt;) is. Why?</p>`,o:["It is longer","'liked' never follows 'i' in the corpus","Laplace smoothing was used","&lt;/s&gt; is missing"],a:"B",sol:R`<p>C(i liked) = 0 makes one factor 0.</p>`},
- {step:"Logs",kind:"mc",q:R`<p>Why sum log probabilities?</p>`,o:["To make probabilities bigger than 1","To avoid underflow when multiplying many small numbers","Because log is required by MLE","To remove &lt;s&gt;"],a:"B"},
- {step:"Table size",kind:"num",q:R`<p>|V| = 1,000 and the model looks back L = 2 tokens. Up to how many contexts?</p>`,ans:[1000000],sol:R`<p>\(1000^2\).</p>`},
- {step:"Bigram vs LLM",key:"bl1",kind:"mc",q:R`<p>Which is true of a bigram model but <b>not</b> of an LLM?</p>`,o:["It can be scored with perplexity","It gives the next token a probability","It conditions on the previous token only and is trained by counting","It uses a vocabulary"],a:"C"},
- {step:"Zeros",key:"bl2",kind:"mc",q:R`<p>Which can give a probability of exactly 0 to a reasonable next word?</p>`,o:["An unsmoothed bigram model","An LLM, because of softmax","Both","Neither"],a:"A",sol:R`<p>Softmax outputs are always positive; an unseen bigram count is 0.</p>`},
- {step:"Exam shape",key:"es1",kind:"num",q:R`<p>Corpus "&lt;s&gt; the cat sat &lt;/s&gt;", "&lt;s&gt; the dog sat &lt;/s&gt;", "&lt;s&gt; a cat ran &lt;/s&gt;". Find P(the|&lt;s&gt;), P(cat|the), P(sat|cat), P(&lt;/s&gt;|sat), and P(&lt;s&gt; the cat sat &lt;/s&gt;).</p>`,ans:[2/3,1/2,1/2,1,1/6],lab:["P(the|<s>)","P(cat|the)","P(sat|cat)","P(</s>|sat)","sentence"],sol:R`<p>2/3 · 1/2 · 1/2 · 1 = 1/6.</p>`}
+ {step:"One bigram",kind:"num",q:R`<p>In the slides' corpus, "i" appears twice and "i loved" once. P(loved | i)?</p>`,ans:[1/2],sol:R`<p>P(loved | i) means: "after the word i, how often does loved come next?"</p>
+<p>Out of the <b>2</b> times "i" appears, it's followed by "loved" <b>1</b> time.</p>
+<p>So P(loved | i) = 1 ÷ 2 = <b>1/2</b>.</p>`},
+ {step:"Start symbol",kind:"num",q:R`<p>Two of the three sentences start "&lt;s&gt; i". P(i | &lt;s&gt;)?</p>`,ans:[2/3],sol:R`<p>P(i | &lt;s&gt;) means: "how often is i the first word of a sentence?"</p>
+<p>Every sentence starts with &lt;s&gt;, so &lt;s&gt; appears <b>3</b> times. It's followed by "i" in <b>2</b> of them.</p>
+<p>So P(i | &lt;s&gt;) = <b>2/3</b>.</p>`},
+ {step:"Chain rule",kind:"mc",q:R`<p>Which equals p(a, b, c) exactly?</p>`,o:["p(a) p(b) p(c)","p(c|b) p(b|a)","p(a) p(b|a) p(c|a, b)","p(a|b) p(b|c) p(c|a)"],a:"C",sol:R`<p>Go word by word, and each word gets to "see" <b>every</b> word before it:</p>
+<p>• a comes first, nothing before it → p(a)<br>• b, after seeing a → p(b | a)<br>• c, after seeing a and b → p(c | a, b)</p>
+<p>Multiply: <b>p(a) p(b|a) p(c|a, b)</b>.</p>
+<p>Why not the others? A ignores the order completely. B forgets p(a). D has words depending on words that come after them.</p>
+<p>(A bigram model then simplifies p(c | a, b) to just p(c | b).)</p>`},
+ {step:"Sentence probability",kind:"num",q:R`<p>P(&lt;s&gt; i loved this movie &lt;/s&gt;) in the slides' corpus?</p>`,ans:[2/9],sol:R`<p>Multiply the chance of each step, each from its own count:</p>
+<p>• &lt;s&gt; → i: 2 of 3 sentences start with i → 2/3<br>
+• i → loved: "i" appears 2 times, once followed by loved → 1/2<br>
+• loved → this: "loved" appears once, followed by this → 1<br>
+• this → movie: "this" appears 3 times, always followed by movie → 1<br>
+• movie → &lt;/s&gt;: "movie" appears 3 times, 2 times at the end → 2/3</p>
+<p>2/3 × 1/2 × 1 × 1 × 2/3 = <b>2/9</b>.</p>`},
+ {step:"Unseen bigram",kind:"mc",q:R`<p>Same corpus. P(&lt;s&gt; i loved this movie was great &lt;/s&gt;) is not 0, but P(&lt;s&gt; i liked this movie &lt;/s&gt;) is. Why?</p>`,o:["It is longer","'liked' never follows 'i' in the corpus","Laplace smoothing was used","&lt;/s&gt; is missing"],a:"B",sol:R`<p>Check each pair in "i liked this movie". The pair "i liked" never appears in the 3 sentences, so its count is 0 and P(liked | i) = 0.</p>
+<p>The sentence's chance is all the steps multiplied together, and anything × 0 = 0. One missing pair makes the whole sentence 0.</p>
+<p>The other sentence is longer, but every one of its pairs (i loved, loved this, this movie, movie was, was great) does appear, so it isn't 0.</p>`},
+ {step:"Logs",kind:"mc",q:R`<p>Why sum log probabilities?</p>`,o:["To make probabilities bigger than 1","To avoid underflow when multiplying many small numbers","Because log is required by MLE","To remove &lt;s&gt;"],a:"B",sol:R`<p>A long sentence means multiplying many small numbers: 0.01 × 0.02 × 0.005 × … The result gets so tiny that the computer can't store it and rounds it to 0. That's called <i>underflow</i>.</p>
+<p>Logs turn multiplying into adding: log(a × b) = log a + log b. Adding numbers like −4.6 + −3.9 + … stays a normal size, and the more likely sentence still gets the bigger total.</p>`},
+ {step:"Table size",kind:"num",q:R`<p>|V| = 1,000 and the model looks back L = 2 tokens. Up to how many contexts?</p>`,ans:[1000000],sol:R`<p>A "context" is the 2 words the model looks back at. The first can be any of 1,000 words, and so can the second.</p>
+<p>1,000 × 1,000 = <b>1,000,000</b> possible pairs, each needing its own counts. That's why counting breaks down when you look further back.</p>`},
+ {step:"Bigram vs LLM",key:"bl1",kind:"mc",q:R`<p>Which is true of a bigram model but <b>not</b> of an LLM?</p>`,o:["It can be scored with perplexity","It gives the next token a probability","It conditions on the previous token only and is trained by counting","It uses a vocabulary"],a:"C",sol:R`<p>Go through each choice and ask: is it true of <i>both</i>, or only of the bigram model?</p>
+<p>• A, perplexity: both give chances to the next word, so both can be scored this way. Both ✘<br>
+• B, gives the next token a chance: that's what both do. Both ✘<br>
+• C, only the previous word, learned by counting: only the bigram. An LLM looks at all the words before and learns weights. <b>Bigram only ✔</b><br>
+• D, a vocabulary: both need a list of words or tokens. Both ✘</p>`},
+ {step:"Zeros",key:"bl2",kind:"mc",q:R`<p>Which can give a probability of exactly 0 to a reasonable next word?</p>`,o:["An unsmoothed bigram model","An LLM, because of softmax","Both","Neither"],a:"A",sol:R`<p><b>Unsmoothed bigram:</b> if the pair never appeared in training, its count is 0, so its chance is 0 ÷ (something) = 0. ✔</p>
+<p><b>LLM:</b> its last step is softmax, which uses \(e^x\). \(e^x\) is always above 0, so every word gets at least a tiny chance, never exactly 0. ✘</p>`},
+ {step:"Exam shape",key:"es1",kind:"num",q:R`<p>Corpus "&lt;s&gt; the cat sat &lt;/s&gt;", "&lt;s&gt; the dog sat &lt;/s&gt;", "&lt;s&gt; a cat ran &lt;/s&gt;". Find P(the|&lt;s&gt;), P(cat|the), P(sat|cat), P(&lt;/s&gt;|sat), and P(&lt;s&gt; the cat sat &lt;/s&gt;).</p>`,ans:[2/3,1/2,1/2,1,1/6],lab:["P(the|<s>)","P(cat|the)","P(sat|cat)","P(</s>|sat)","sentence"],sol:R`<p>For each one, count how often the first word appears, then how often the second follows it.</p>
+<p>• P(the | &lt;s&gt;): 3 sentences, 2 start with "the" → <b>2/3</b><br>
+• P(cat | the): "the" appears 2 times, followed by "cat" once (the other time it's "dog") → <b>1/2</b><br>
+• P(sat | cat): "cat" appears 2 times, followed by "sat" once (the other time it's "ran") → <b>1/2</b><br>
+• P(&lt;/s&gt; | sat): "sat" appears 2 times, and both times the sentence ends → 2/2 = <b>1</b></p>
+<p>Whole sentence = multiply them all: 2/3 × 1/2 × 1/2 × 1 = <b>1/6</b>.</p>`}
 ]},
 nn:{learn:R`<p class="idea"><b>The big idea:</b> a neuron takes a weighted sum of its inputs and passes it through an <i>activation function</i>. Stack neurons side by side into a layer, and layers one after another into a network. The hidden layers let the network draw curved boundaries that one neuron can't.</p>
 <p><b>One neuron.</b> \(z=w\cdot x+b=w_1x_1+w_2x_2+\dots+b\), output \(f(z)\). w are weights, b is the bias.</p>
