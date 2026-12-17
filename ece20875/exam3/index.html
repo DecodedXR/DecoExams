@@ -206,9 +206,9 @@ const P=[
   sol:R`<p>(a, t): _ u p d at e d. (d, at): _ u p dat e d. (_, dat) can't apply: dat comes after p, not _. Result <b>_ | u | p | dat | e | d</b>.</p>`},
  {p:"B1",t:"emb",pts:4,kind:"num",q:R`<p><b>Part B.</b> Each word's vector counts how often it appears next to the context words (chili, plate): spicy = (4, 3), fiery = (8, 6), dish = (7, 24). Find the three lengths, the dot products spicy · fiery and spicy · dish, and the two cosines.</p>`,
   ans:[5,10,25,50,100,1,0.8],lab:["|spicy|","|fiery|","|dish|","spicy·fiery","spicy·dish","cos(spicy, fiery)","cos(spicy, dish)"],
-  sol:R`<p>Length = square root of the sum of squares: \(\sqrt{16+9}=5\), \(\sqrt{64+36}=10\), \(\sqrt{49+576}=25\).</p>
+  sol:R`<p>Length ‖v‖ of one vector = square each of its own entries, add, square-root (not the number of entries): ‖spicy‖ = \(\sqrt{4^2+3^2}=\sqrt{16+9}=5\), \(\sqrt{64+36}=10\), \(\sqrt{49+576}=25\).</p>
 <p>Dot products multiply matching entries and add: 4·8 + 3·6 = 50; 4·7 + 3·24 = 100.</p>
-<p>Cosine = dot ÷ (product of lengths): 50 / (5·10) = <b>1.0</b>; 100 / (5·25) = <b>0.8</b>.</p>`},
+<p>Cosine = dot ÷ (‖first‖ × ‖second‖): 50 / (5·10) = <b>1.0</b>; 100 / (5·25) = <b>0.8</b>.</p>`},
  {p:"B2",t:"emb",pts:1,kind:"mc",q:R`<p>Which word is most similar to spicy by the dot product, and which by cosine?</p>`,o:["fiery by both","dish by both","dot product: fiery; cosine: dish","dot product: dish; cosine: fiery"],a:"D",
   sol:R`<p>Dot product: 100 (dish) &gt; 50 (fiery). Cosine: 1.0 (fiery) &gt; 0.8 (dish). fiery points in exactly the same direction as spicy; it is just twice as long.</p>`},
  {p:"B3",t:"emb",pts:1,kind:"mc",q:R`<p>Why do the two measures disagree?</p>`,o:["The dot product depends only on the angle, while cosine grows with the vectors' lengths","Cosine divides by the context counts, so it ignores the words' meanings","The dot product grows with the vectors' lengths, and dish has larger counts; cosine depends only on the angle","Cosine favours frequent words, so it picks the word with the larger counts"],a:"C",
@@ -469,7 +469,9 @@ const P=[
  ctx:R`<p>The slides' count vectors (contexts as coordinates): hilarious = [129, 20, 1], funny = [361, 44, 6], creepy = [5, 47, 104]. Cosine \(=\frac{a\cdot b}{\|a\|\,\|b\|}\).</p>`,
  parts:[
  {p:"A",pts:4,kind:"num",q:R`<p>cos(hilarious, funny) and cos(creepy, funny), to 3 decimals.</p>`,ans:[0.999,0.108],lab:["hilarious·funny","creepy·funny"],
-  sol:R`<p>hilarious·funny = 46569 + 880 + 6 = 47455; ‖hilarious‖ ≈ 130.54, ‖funny‖ ≈ 363.72 → ≈ 0.999. creepy·funny = 1805 + 2068 + 624 = 4497; ‖creepy‖ ≈ 114.21 → ≈ 0.108.</p>`},
+  sol:R`<p>hilarious·funny = 46569 + 880 + 6 = 47455; ‖hilarious‖ = √(129² + 20² + 1²) = √(16641 + 400 + 1) = √17042 ≈ 130.54; ‖funny‖ = √(361² + 44² + 6²) = √(130321 + 1936 + 36) = √132293 ≈ 363.72. Cosine = 47455 ÷ (130.54 × 363.72) = 47455 ÷ 47480 ≈ <b>0.999</b>.</p>
+<p>creepy·funny = 5·361 + 47·44 + 104·6 = 1805 + 2068 + 624 = 4497; ‖creepy‖ = √(25 + 2209 + 10816) = √13050 ≈ 114.24. Cosine = 4497 ÷ (114.24 × 363.72) = 4497 ÷ 41551 ≈ <b>0.108</b>.</p>
+<p>Each ‖·‖ uses only that one word's own three numbers; the bottom of the fraction is the two lengths multiplied.</p>`},
  {p:"B",pts:2,kind:"mc",q:R`<p>Why use cosine instead of the raw dot product?</p>`,o:["Cosine ignores vector length, so a frequent word isn't 'similar to everything'","The dot product can be negative","Cosine is faster","The dot product needs one-hot vectors"],a:"A",
   sol:R`<p>funny appears far more often, so its counts are bigger. Cosine compares direction only.</p>`}
  ]},
@@ -754,8 +756,18 @@ emb:{learn:R`<p class="idea"><b>The big idea:</b> words used in similar places m
 <p><b>Looking a word up.</b> Put all K word vectors as the columns of a D×K matrix E. Then \(v=Ex\) where x is the word's one-hot vector: multiplying by a one-hot just picks that column.</p>
 <div class="ex"><b>Example:</b> \(E=\begin{bmatrix}1&4&7\\2&5&8\end{bmatrix}\), word 2's one-hot \(x=[0,1,0]\) → \(v=[4,5]\).</div>
 <p><b>word2vec</b> learns E by a guessing game over a sliding window. <i>Skip-gram:</i> the center word predicts each neighbour. <i>CBOW:</i> the neighbours predict the center. <i>Negative sampling:</i> also show random non-neighbours and teach the model to score them low. In "film is hilarious and got" with window ±2, the center "hilarious" gives 4 pairs: (hilarious, film), (hilarious, is), (hilarious, and), (hilarious, got).</p>
-<p><b>Cosine similarity</b> \(=\frac{a\cdot b}{\|a\|\,\|b\|}\), where \(a\cdot b\) multiplies matching entries and adds, and \(\|a\|=\sqrt{a\cdot a}\) is the length. It runs from −1 to 1: 1 = same direction, 0 = unrelated (perpendicular).</p>
-<div class="ex"><b>Example:</b> [1, 2, 2] and [2, 1, 2]: dot = 2 + 2 + 4 = 8, lengths 3 and 3, cosine = 8/9 ≈ 0.889. Slides: cos(hilarious, funny) = 0.999 but cos(creepy, funny) = 0.108.</div>
+<p><b>Cosine similarity</b> \(=\frac{a\cdot b}{\|a\|\,\|b\|}\). It has three pieces:</p>
+<ul><li><b>\(a\cdot b\)</b> (the <i>dot product</i>, top of the fraction): multiply the two vectors entry by entry, then add those products. This is the only piece that mixes the two vectors.</li>
+<li><b>\(\|a\|\)</b> (read "the norm of a", or "the length / magnitude of a"): <b>one vector on its own</b>. Square each of a's entries, add them up, take the square root: \(\|a\|=\sqrt{a_1^2+a_2^2+\dots+a_n^2}\). It is the vector's length as an arrow (Pythagoras), <b>not</b> the number of entries, and it does <b>not</b> involve b at all.</li>
+<li><b>\(\|b\|\)</b>: the same thing for b, on its own. The bottom of the fraction is these two lengths multiplied: \(\|a\|\times\|b\|\).</li></ul>
+<p>The result runs from −1 to 1: 1 = same direction, 0 = unrelated (perpendicular), −1 = opposite.</p>
+<div class="ex"><b>Example:</b> a = [1, 2, 2], b = [2, 1, 2].<br>
+1. Dot: 1·2 + 2·1 + 2·2 = 2 + 2 + 4 = <b>8</b>.<br>
+2. ‖a‖ = √(1² + 2² + 2²) = √(1 + 4 + 4) = √9 = <b>3</b>. (a has 3 entries too, but that's a coincidence: ‖[3, 4]‖ = √(9 + 16) = 5, though it has 2 entries.)<br>
+3. ‖b‖ = √(2² + 1² + 2²) = √9 = <b>3</b>.<br>
+4. Cosine = 8 ÷ (3 × 3) = 8/9 ≈ <b>0.889</b>.<br>
+Slides: cos(hilarious, funny) = 0.999 but cos(creepy, funny) = 0.108.</div>
+<p><b>Common mistakes:</b> ‖a‖ is not "how many numbers a has"; and the bottom is not \(\sqrt{a\cdot b}\) or \(\sqrt{\|a\|\cdot\|b\|}\). Find each vector's length separately, then multiply the two lengths.</p>
 <p>Cosine ignores length. A frequent word has big counts, but that shouldn't make it "similar to everything".</p>
 <p><b>Analogies.</b> "comedy is to funny as horror is to ?": compute funny − comedy + horror and find the nearest word (leaving out the three you used). The answer, scary, completes a parallelogram.</p>
 <p><b>Cautions.</b> Embeddings inherit the biases of the text they were trained on. And word2vec is <i>static</i>: one vector per word, so "bank" (river) = "bank" (money). Transformers give <i>contextual</i> vectors that change with the sentence.</p>
@@ -769,8 +781,8 @@ emb:{learn:R`<p class="idea"><b>The big idea:</b> words used in similar places m
 exam:R`Q1 Part B on both. Practice 1: lengths, dot products and cosines of 2-D count vectors, and why the dot product and cosine pick different "most similar" words. Practice 2: read a word's embedding as a column of E, the size of E for a big vocabulary, and an analogy by vector arithmetic. Plus true/false on the distributional hypothesis and on word2vec being static.`,
 warm:[
  {step:"Dot product",kind:"num",q:R`<p>[1, 2, 2] · [2, 1, 2]?</p>`,ans:[8]},
- {step:"Length",kind:"num",q:R`<p>Length of [1, 2, 2]?</p>`,ans:[3],sol:R`<p>\(\sqrt{1+4+4}=3\).</p>`},
- {step:"Cosine",kind:"num",q:R`<p>cos([1, 2, 2], [2, 1, 2])?</p>`,ans:[8/9],sol:R`<p>8 / (3 · 3) = 8/9.</p>`},
+ {step:"Length",kind:"num",q:R`<p>Length of [1, 2, 2]?</p>`,ans:[3],sol:R`<p>Square each entry, add, square-root: \(\sqrt{1^2+2^2+2^2}=\sqrt{1+4+4}=\sqrt9=3\). (Length ‖a‖ means this, not the count of entries.)</p>`},
+ {step:"Cosine",kind:"num",q:R`<p>cos([1, 2, 2], [2, 1, 2])?</p>`,ans:[8/9],sol:R`<p>dot ÷ (‖a‖ × ‖b‖): the dot is 8, each length is √9 = 3, so 8 / (3 · 3) = 8/9 ≈ 0.889.</p>`},
  {step:"Zero cosine",kind:"mc",q:R`<p>cos([1, 2, 2], [2, −1, 0]) = 0. What does that mean?</p>`,o:["The words are identical","One vector is longer","They are perpendicular: unrelated","One is the negative of the other"],a:"C",sol:R`<p>2 − 2 + 0 = 0.</p>`},
  {step:"E times one-hot",kind:"num",q:R`<p>\(E=\begin{bmatrix}1&4&7\\2&5&8\end{bmatrix}\), x = [0, 0, 1]. Find v = Ex.</p>`,ans:[7,8],lab:["v₁","v₂"],sol:R`<p>The third column.</p>`},
  {step:"Skip-gram pairs",kind:"num",q:R`<p>"I really like this movie", window ±2, center "like". How many training pairs?</p>`,ans:[4],sol:R`<p>really, I on the left; this, movie on the right.</p>`},
