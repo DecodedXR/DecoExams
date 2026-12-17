@@ -912,7 +912,8 @@ warm:[
  {step:"ReLU family",kind:"num",q:R`<p>ReLU(−2), ReLU(3), leaky ReLU(−2) with slope 0.1?</p>`,ans:[0,3,-0.2],lab:["ReLU(−2)","ReLU(3)","leaky(−2)"],sol:R`<p><b>ReLU:</b> negative → 0; positive → stays the same.<br>ReLU(−2) = <b>0</b>. ReLU(3) = <b>3</b>.</p>
 <p><b>Leaky ReLU:</b> positive stays the same; negative gets multiplied by the small slope (0.1) instead of becoming 0.<br>leaky(−2) = −2 × 0.1 = <b>−0.2</b>.</p>`},
  {step:"XOR row",kind:"num",q:R`<p>The XOR network: hidden \(h=\text{ReLU}(Wx+c)\), output \(y=1\cdot h_1-2\cdot h_2\), with \(W=\begin{bmatrix}1&1\\1&1\end{bmatrix}\), \(c=[0,-1]\). At x = (1, 1), find \(h_1,h_2\) and y.</p>`,ans:[2,1,0],lab:["h₁","h₂","y"],sol:R`<p><b>Step 1: hidden sums Wx + c.</b> Each row of W times x, plus that row's c:</p>
-<p>row 1: 1·1 + 1·1 + 0 = 2<br>row 2: 1·1 + 1·1 − 1 = 1</p>
+<p>c = [0, −1] is one bias per hidden unit: c₁ = 0 goes with row 1 (h₁), c₂ = −1 goes with row 2 (h₂). The −1 is <b>not</b> used for h₁.</p>
+<p>row 1: 1·1 + 1·1 + c₁ = 2 + 0 = 2<br>row 2: 1·1 + 1·1 + c₂ = 2 − 1 = 1</p>
 <p><b>Step 2: ReLU.</b> Both are positive, so they stay: h₁ = <b>2</b>, h₂ = <b>1</b>.</p>
 <p><b>Step 3: output y = 1·h₁ − 2·h₂</b> = 2 − 2 = <b>0</b>.</p>
 <p>XOR of (1, 1) is 0, so the network is right.</p>`},
