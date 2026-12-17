@@ -1668,7 +1668,7 @@ const close=(x,a)=>Math.abs(x-a)<=Math.max(.01*Math.abs(a),Math.abs(a)<.1?.0005:
 // mode: practice | warm (saved) | mock (no feedback until review)
 function partEl(p,mode,label){
   const st=mode==="warm"?warm:prog,el=document.createElement("div");el.className="part";
-  const ans=p.kind==="num"?p.ans.map((a,i)=>(p.lab?p.lab[i]+" = ":"")+a).join(", "):p.kind==="mc"?p.a:"";
+  const ans=p.kind==="num"?p.ans.map((a,i)=>(p.lab?esc(p.lab[i])+" = ":"")+a).join(", "):p.kind==="mc"?p.a:"";
   el.innerHTML=`${label===false?"":`<div class="ph"><b>${label||"Part "+p.p}</b>${p.pts?`<span>[${p.pts} pts]</span>`:""}<span class="tick"></span></div>`}
     <div class="pq">${p.q}</div><div class="inp"></div>
     <div class="foot"><span class="verdict"></span><button class="linkbtn sh" type="button">Show solution</button>
@@ -1700,7 +1700,7 @@ function partEl(p,mode,label){
     el.review=()=>{lock(el.pick);if(el.pick!=null)mark(el.pick===ai,true);else{mark(false,true);v.textContent="Not answered · correct: "+p.a}reveal()};
     if(live&&st[p.id]){lock(st[p.id].ok?ai:-1);mark(st[p.id].ok,true)}
   } else if(p.kind==="num"){
-    inp.innerHTML=`<div class="nums">${p.ans.map((a,i)=>`<label>${p.lab?p.lab[i]:"answer"}<input inputmode="decimal" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" autocomplete="off" spellcheck="false"></label>`).join("")}${mode==="mock"?"":`<button class="btn" type="button">Check</button>`}</div>`;
+    inp.innerHTML=`<div class="nums">${p.ans.map((a,i)=>`<label>${p.lab?esc(p.lab[i]):"answer"}<input inputmode="decimal" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" autocomplete="off" spellcheck="false"></label>`).join("")}${mode==="mock"?"":`<button class="btn" type="button">Check</button>`}</div>`;
     const ins=[...inp.querySelectorAll("input")],btn=inp.querySelector(".btn");
     if(dk&&drafts[dk])ins.forEach((x,i)=>x.value=drafts[dk][i]||"");
     ins.forEach(x=>x.addEventListener("input",()=>{x.classList.remove("right","wrong");if(dk){drafts[dk]=ins.map(y=>y.value);saveDrafts()}el.oninput&&el.oninput()}));
