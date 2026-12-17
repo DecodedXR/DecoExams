@@ -749,7 +749,7 @@ warm:[
   sol:R`<p>Merge 1: (c, a) = 8 beats (_, c) = 7 and (a, t) = 5. Merge 2: (_, ca) = 7, (ca, t) = 5, (s, ca) = 1 → <b>_ca</b>. Merge 3: (_ca, t) = 4 beats (_ca, r) = 3 → <b>_cat</b>.</p>`},
  {step:"Exam shape: train",key:"es1",kind:"mc",q:R`<p>Corpus "low lower lowest low" (pieces low, ␣lower, ␣lowest, ␣low). The merges, in order?</p>`,o:["(o,w), (l,ow), (␣,low)","(␣,l), (␣l,o), (␣lo,w), (e,r)","(l,o), (o,w), (w,e), (e,r)","(l,o), (lo,w), (␣,low), (␣low,e)"],a:"D",
   sol:R`<p>(l,o) and (o,w) tie at 4: take (l,o). Then (lo,w) 4, (␣,low) 3, (␣low,e) 2. Everything else is 1: stop.</p>`},
- {step:"Exam shape: encode",key:"es2",kind:"mc",q:R`<p>Same merges. Encode <code>lowly</code>.</p>`,o:["low l y","lowly","lo w l y","l o w l y"],a:"A",sol:R`<p>(l,o): lo w l y; (lo,w): low l y. The second l is followed by y, not o.</p>`}
+ {step:"Exam shape: encode",key:"es2",kind:"mc",q:R`<p>The merges learned, in order: (l, o), then (lo, w), then (␣, low), then (␣low, e). Encode <code>lowly</code> (no ␣ in front).</p>`,o:["low l y","lowly","lo w l y","l o w l y"],a:"A",sol:R`<p>(l,o): lo w l y; (lo,w): low l y. The second l is followed by y, not o.</p>`}
 ]},
 emb:{learn:R`<p class="idea"><b>The big idea:</b> words used in similar places mean similar things (the "distributional hypothesis"). So give each word a list of numbers, an <i>embedding</i>, such that similar words get vectors pointing in similar directions. Then measure similarity with the cosine.</p>
 <p><b>Two kinds of word vectors.</b> A <i>context-count vector</i> has one coordinate per context word, counting how often it appears nearby: long, mostly zeros. A <i>dense embedding</i> is short (say 100 numbers), learned, with no coordinate meaning anything by itself.</p>
@@ -788,7 +788,7 @@ warm:[
  {step:"Skip-gram pairs",kind:"num",q:R`<p>"I really like this movie", window ±2, center "like". How many training pairs?</p>`,ans:[4],sol:R`<p>really, I on the left; this, movie on the right.</p>`},
  {step:"Analogy arithmetic",kind:"num",q:R`<p>comedy = [1, 4], funny = [2, 6], horror = [5, 1]. funny − comedy + horror?</p>`,ans:[6,3],lab:["first","second"]},
  {step:"Dot vs cosine",key:"dc1",kind:"num",q:R`<p>a = (3, 4), b = (6, 8), c = (5, 12). Find a·b, a·c, cos(a, b), cos(a, c).</p>`,ans:[50,63,1,63/65],lab:["a·b","a·c","cos(a,b)","cos(a,c)"],sol:R`<p>Lengths 5, 10, 13. 50/50 = 1; 63/65 ≈ 0.969.</p>`},
- {step:"Why they disagree",key:"dc2",kind:"mc",q:R`<p>Same vectors. Why does the dot product pick c but the cosine pick b?</p>`,o:["The cosine is wrong for 2-D vectors","b has a negative entry","The dot product grows with length; c is longer, b points the same way as a","They always agree; it's a rounding error"],a:"C"},
+ {step:"Why they disagree",key:"dc2",kind:"mc",q:R`<p>a = (3, 4), b = (6, 8), c = (5, 12). The dot product says c is closest to a (a·c = 63 beats a·b = 50), but the cosine says b (cos = 1 beats 0.97). Why?</p>`,o:["The cosine is wrong for 2-D vectors","b has a negative entry","The dot product grows with length; c is longer, b points the same way as a","They always agree; it's a rounding error"],a:"C"},
  {step:"Size of E",key:"es0",kind:"num",q:R`<p>20,000 words, 100 numbers per embedding. Rows of E, columns of E, numbers stored?</p>`,ans:[100,20000,2000000],lab:["rows","columns","numbers"],sol:R`<p>D × K = 100 × 20,000.</p>`},
  {step:"Exam shape: nearest",key:"es1",kind:"mc",q:R`<p>Target [6, 3]. Candidates: sad [1, 3], scary [4, 2], happy [3, 6]. Highest cosine?</p>`,o:["scary","sad","happy","they tie"],a:"A",sol:R`<p>Cosine only asks one thing: <b>do the two arrows point the same way?</b> Size doesn't matter.</p>
 <p>Look at the target [6, 3]: the first number is <b>2 times</b> the second.</p>
@@ -840,7 +840,9 @@ warm:[
 <p>Just 1. That's the top: <b>1</b>.</p>
 <p><b>Answer:</b> 1 out of 2 = <b>1/2</b>.</p>
 <p><b>Not 1/3:</b> the bottom is just the number of i's (2). The "i loved" is one of those same two i's, not an extra one, so you don't add it on.</p>`},
- {step:"Start symbol",kind:"num",q:R`<p>Two of the three sentences start "&lt;s&gt; i". P(i | &lt;s&gt;)?</p>`,ans:[2/3],sol:R`<p>P(i | &lt;s&gt;) means: "how often is i the first word of a sentence?"</p>
+ {step:"Start symbol",kind:"num",q:R`<p>The slides' sentences:</p>
+<p>① &lt;s&gt; i loved this movie &lt;/s&gt;<br>② &lt;s&gt; i hated this movie &lt;/s&gt;<br>③ &lt;s&gt; this movie was great &lt;/s&gt;</p>
+<p>P(i | &lt;s&gt;): what fraction of sentences start with "i"?</p>`,ans:[2/3],sol:R`<p>P(i | &lt;s&gt;) means: "how often is i the first word of a sentence?"</p>
 <p>Every sentence starts with &lt;s&gt;, so &lt;s&gt; appears <b>3</b> times. It's followed by "i" in <b>2</b> of them.</p>
 <p>So P(i | &lt;s&gt;) = <b>2/3</b>.</p>`},
  {step:"Chain rule",kind:"mc",q:R`<p>Which equals p(a, b, c) exactly?</p>`,o:["p(a) p(b) p(c)","p(c|b) p(b|a)","p(a) p(b|a) p(c|a, b)","p(a|b) p(b|c) p(c|a)"],a:"C",sol:R`<p>Go word by word, and each word gets to "see" <b>every</b> word before it:</p>
@@ -848,14 +850,18 @@ warm:[
 <p>Multiply: <b>p(a) p(b|a) p(c|a, b)</b>.</p>
 <p>Why not the others? A ignores the order completely. B forgets p(a). D has words depending on words that come after them.</p>
 <p>(A bigram model then simplifies p(c | a, b) to just p(c | b).)</p>`},
- {step:"Sentence probability",kind:"num",q:R`<p>P(&lt;s&gt; i loved this movie &lt;/s&gt;) in the slides' corpus?</p>`,ans:[2/9],sol:R`<p>Multiply the chance of each step, each from its own count:</p>
+ {step:"Sentence probability",kind:"num",q:R`<p>The slides' sentences:</p>
+<p>① &lt;s&gt; i loved this movie &lt;/s&gt;<br>② &lt;s&gt; i hated this movie &lt;/s&gt;<br>③ &lt;s&gt; this movie was great &lt;/s&gt;</p>
+<p>Using only these sentences, what is P(&lt;s&gt; i loved this movie &lt;/s&gt;)?</p>`,ans:[2/9],sol:R`<p>Multiply the chance of each step, each from its own count:</p>
 <p>• &lt;s&gt; → i: 2 of 3 sentences start with i → 2/3<br>
 • i → loved: "i" appears 2 times, once followed by loved → 1/2<br>
 • loved → this: "loved" appears once, followed by this → 1<br>
 • this → movie: "this" appears 3 times, always followed by movie → 1<br>
 • movie → &lt;/s&gt;: "movie" appears 3 times, 2 times at the end → 2/3</p>
 <p>2/3 × 1/2 × 1 × 1 × 2/3 = <b>2/9</b>.</p>`},
- {step:"Unseen bigram",kind:"mc",q:R`<p>Same corpus. P(&lt;s&gt; i loved this movie was great &lt;/s&gt;) is not 0, but P(&lt;s&gt; i liked this movie &lt;/s&gt;) is. Why?</p>`,o:["It is longer","'liked' never follows 'i' in the corpus","Laplace smoothing was used","&lt;/s&gt; is missing"],a:"B",sol:R`<p>Check each pair in "i liked this movie". The pair "i liked" never appears in the 3 sentences, so its count is 0 and P(liked | i) = 0.</p>
+ {step:"Unseen bigram",kind:"mc",q:R`<p>The slides' sentences:</p>
+<p>① &lt;s&gt; i loved this movie &lt;/s&gt;<br>② &lt;s&gt; i hated this movie &lt;/s&gt;<br>③ &lt;s&gt; this movie was great &lt;/s&gt;</p>
+<p>P(&lt;s&gt; i loved this movie was great &lt;/s&gt;) is not 0, but P(&lt;s&gt; i liked this movie &lt;/s&gt;) is. Why?</p>`,o:["It is longer","'liked' never follows 'i' in the corpus","Laplace smoothing was used","&lt;/s&gt; is missing"],a:"B",sol:R`<p>Check each pair in "i liked this movie". The pair "i liked" never appears in the 3 sentences, so its count is 0 and P(liked | i) = 0.</p>
 <p>The sentence's chance is all the steps multiplied together, and anything × 0 = 0. One missing pair makes the whole sentence 0.</p>
 <p>The other sentence is longer, but every one of its pairs (i loved, loved this, this movie, movie was, was great) does appear, so it isn't 0.</p>`},
  {step:"Logs",kind:"mc",q:R`<p>Why sum log probabilities?</p>`,o:["To make probabilities bigger than 1","To avoid underflow when multiplying many small numbers","Because log is required by MLE","To remove &lt;s&gt;"],a:"B",sol:R`<p>A long sentence means multiplying many small numbers: 0.01 × 0.02 × 0.005 × … The result gets so tiny that the computer can't store it and rounds it to 0. That's called <i>underflow</i>.</p>
