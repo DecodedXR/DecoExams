@@ -734,22 +734,72 @@ tok:{learn:R`<p class="idea"><b>The big idea:</b> a model can only work with num
 <p>The practice exams write the word-start marker as <b>_</b> (the slides use ␣) and give each word with a count. When counting a pair, add the word's count for every time the pair appears in it. After a merge, the new symbol only matches where its letters are side by side <i>and</i> in the same order: in "_ u p dat e", "dat" follows "p", so (_, dat) doesn't apply there.</p>`,
 exam:R`Q1 Part A on both practice exams. Practice 1: four BPE merges on a word-count table (multiply each pair by the word's count), then encode two new words with those merges. Practice 2: fit Heaps' law \(|V|=kN^\beta\) from two (instances, types) points, predict the vocabulary for a bigger corpus, then the one-hot length and the cosine between two one-hot vectors.`,
 warm:[
- {step:"Types vs instances",kind:"num",q:R`<p>"the cat saw the dog and the cat ran": how many instances, how many types?</p>`,ans:[9,6],lab:["instances","types"],sol:R`<p>9 words in total. Distinct: the, cat, saw, dog, and, ran = 6.</p>`},
- {step:"One-hot",kind:"mc",q:R`<p>V = [cat, dog, fish, bird]. One-hot for fish?</p>`,o:["[0, 0, 0, 1]","[1, 1, 1, 0]","[0, 0, 1, 0]","[3]"],a:"C",sol:R`<p>fish is entry 3, so a 1 in place 3.</p>`},
- {step:"Why subwords",kind:"mc",q:R`<p>Why does BPE beat a fixed list of whole words?</p>`,o:["It makes sequences longer","It never merges anything","It only works on English","Unseen words can still be built from known pieces, and frequent words stay whole"],a:"D",sol:R`<p>New words fall back to smaller pieces, down to characters.</p>`},
- {step:"Count pairs",kind:"num",q:R`<p>Piece "banana" as characters. How many times does (a, n) occur, and how many neighbour pairs are there in total?</p>`,ans:[2,5],lab:["(a, n)","all pairs"],sol:R`<p>b-a, a-n, n-a, a-n, n-a: 5 pairs, (a, n) twice.</p>`},
- {step:"Tie rule",kind:"mc",q:R`<p>(o, w) and (l, o) both occur 4 times. Which is merged first?</p>`,o:["(o, w)","(l, o)","both at once","neither; ties stop BPE"],a:"B",sol:R`<p>"l" comes before "o", so (l, o) is the smaller pair.</p>`},
- {step:"Merge order",kind:"mc",q:R`<p>Merges, in order: (u, n) then (r, un). Encode the piece "rerun".</p>`,o:["r e run","rerun","re run","r e r un"],a:"A",sol:R`<p>(u, n): r e r un. (r, un): r e run. The first r can't merge: it's followed by e.</p>`},
- {step:"Bytes",kind:"num",q:R`<p><code>len("café")</code> and the number of UTF-8 bytes?</p>`,ans:[4,5],lab:["characters","bytes"],sol:R`<p>é takes 2 bytes.</p>`},
- {step:"Heaps' law: fit",key:"hp1",kind:"num",q:R`<p>40,000 instances have 2,000 types; 4,000,000 instances have 20,000 types. With \(|V|=kN^\beta\), find β and k.</p>`,ans:[0.5,10],lab:["β","k"],sol:R`<p>N grew 100×, |V| 10×: \(100^\beta=10\), β = 0.5. \(k=2000/\sqrt{40000}=2000/200=10\).</p>`},
- {step:"Heaps' law: predict",key:"hp2",kind:"num",q:R`<p>k = 10, β = 0.5. Types in 9,000,000 instances?</p>`,ans:[30000],sol:R`<p>\(10\cdot\sqrt{9000000}=10\cdot3000\).</p>`},
- {step:"One-hot cosine",key:"hp3",kind:"num",q:R`<p>A vocabulary has 30,000 types. Length of each one-hot vector, and the cosine between "cat" and "dog"?</p>`,ans:[30000,0],lab:["length","cosine"],sol:R`<p>Different words never share their 1, so the dot product is 0.</p>`},
- {step:"Counts in a table",key:"ct1",kind:"num",q:R`<p>Words with counts: "_ c a t" ×4, "_ c a r" ×3, "_ s c a t" ×1. Count of the pair (c, a), and of (_, c)?</p>`,ans:[8,7],lab:["(c, a)","(_, c)"],sol:R`<p>(c, a) is in all three: 4 + 3 + 1. (_, c) only where c follows _: 4 + 3.</p>`},
- {step:"Exam shape: count table",key:"es3",kind:"mc",q:R`<p>Words with counts: "_ c a t" ×4, "_ c a r" ×3, "_ s c a t" ×1. Tie-break: alphabetically smaller pair. The first three merges?</p>`,o:["(_, c), (_c, a), (a, t)","(c, a), (_, ca), (_ca, t)","(c, a), (a, t), (_, c)","(a, t), (c, at), (_, cat)"],a:"B",
-  sol:R`<p>Merge 1: (c, a) = 8 beats (_, c) = 7 and (a, t) = 5. Merge 2: (_, ca) = 7, (ca, t) = 5, (s, ca) = 1 → <b>_ca</b>. Merge 3: (_ca, t) = 4 beats (_ca, r) = 3 → <b>_cat</b>.</p>`},
- {step:"Exam shape: train",key:"es1",kind:"mc",q:R`<p>Corpus "low lower lowest low" (pieces low, ␣lower, ␣lowest, ␣low). The merges, in order?</p>`,o:["(o,w), (l,ow), (␣,low)","(␣,l), (␣l,o), (␣lo,w), (e,r)","(l,o), (o,w), (w,e), (e,r)","(l,o), (lo,w), (␣,low), (␣low,e)"],a:"D",
-  sol:R`<p>(l,o) and (o,w) tie at 4: take (l,o). Then (lo,w) 4, (␣,low) 3, (␣low,e) 2. Everything else is 1: stop.</p>`},
- {step:"Exam shape: encode",key:"es2",kind:"mc",q:R`<p>The merges learned, in order: (l, o), then (lo, w), then (␣, low), then (␣low, e). Encode <code>lowly</code> (no ␣ in front).</p>`,o:["low l y","lowly","lo w l y","l o w l y"],a:"A",sol:R`<p>(l,o): lo w l y; (lo,w): low l y. The second l is followed by y, not o.</p>`}
+ {step:"Types vs instances",kind:"num",q:R`<p>An <b>instance</b> is every word you see, counting repeats. A <b>type</b> is a different word, counted once however often it appears.</p>
+<p>Sentence: "the cat saw the dog and the cat ran". How many instances, and how many types?</p>`,ans:[9,6],lab:["instances","types"],sol:R`<p><b>Instances:</b> count every word, repeats included: the(1) cat(2) saw(3) the(4) dog(5) and(6) the(7) cat(8) ran(9) → <b>9</b>.</p>
+<p><b>Types:</b> list each different word once: the, cat, saw, dog, and, ran → <b>6</b>.</p>
+<p>"the" appears 3 times but is still just 1 type.</p>`},
+ {step:"One-hot",kind:"mc",q:R`<p>V = [cat, dog, fish, bird]. One-hot for fish?</p>`,o:["[0, 0, 0, 1]","[1, 1, 1, 0]","[0, 0, 1, 0]","[3]"],a:"C",sol:R`<p>A <b>one-hot vector</b> has one slot per word in the vocabulary V, in V's order. The word's own slot gets a 1; every other slot gets 0.</p>
+<p>V = [cat, dog, fish, bird] → 4 slots. fish is the 3rd word, so the 1 goes in slot 3: <b>[0, 0, 1, 0]</b>.</p>
+<p>Why not the others: [0, 0, 0, 1] is bird. [1, 1, 1, 0] has three 1s (one-hot has exactly one). [3] is just fish's position number, not a one-hot vector.</p>`},
+ {step:"Why subwords",kind:"mc",q:R`<p>Why does BPE beat a fixed list of whole words?</p>`,o:["It makes sequences longer","It never merges anything","It only works on English","Unseen words can still be built from known pieces, and frequent words stay whole"],a:"D",sol:R`<p><b>BPE</b> (byte-pair encoding) starts from single characters and keeps gluing together the pair of neighbours that appears most often. Its vocabulary ends up as a mix of whole words and word pieces.</p>
+<p>A fixed list of whole words has no answer for a word it never saw, like "unfriendliest": it can only say "unknown". BPE can always fall back to smaller pieces ("un", "friend", "li", "est"), all the way down to single letters, so no word is ever unknown.</p>
+<p>And a common word like "the" gets merged so often that it ends up as one piece. That's <b>D</b>.</p>
+<p>Why not the others: A, longer sequences, is a cost of BPE, not a benefit. B is false, because merging is all BPE does. C is false: it works on any text.</p>`},
+ {step:"Count pairs",kind:"num",q:R`<p>BPE counts <b>neighbour pairs</b>: two symbols right next to each other, in that order.</p>
+<p>Split "banana" into letters: b a n a n a. How many times does the pair (a, n) appear, and how many neighbour pairs are there in total?</p>`,ans:[2,5],lab:["(a, n)","all pairs"],sol:R`<p>Walk left to right, pairing each letter with the one after it:</p>
+<p>b-a, a-n, n-a, a-n, n-a</p>
+<p><b>Total:</b> 5 pairs (6 letters have 5 gaps between them).</p>
+<p><b>(a, n):</b> the 2nd and 4th pairs → <b>2</b>.</p>
+<p>(n, a) is a different pair: order matters.</p>`},
+ {step:"Tie rule",kind:"mc",q:R`<p>BPE merges the most frequent pair each step. When two pairs are tied, the course takes the <b>alphabetically smaller</b> pair: compare the first symbols, and if they're the same, compare the second.</p>
+<p>(o, w) and (l, o) both occur 4 times. Which is merged first?</p>`,o:["(o, w)","(l, o)","both at once","neither; ties stop BPE"],a:"B",sol:R`<p>Compare the first symbols: o for (o, w), l for (l, o).</p>
+<p>l comes before o in the alphabet, so <b>(l, o)</b> wins.</p>
+<p>A tie doesn't stop BPE or merge both at once: one pair is merged, then the counts are redone.</p>`},
+ {step:"Merge order",kind:"mc",q:R`<p>To encode a word with BPE: split it into letters, then apply the learned merges <b>one at a time, in the order they were learned</b>. Each merge glues that pair everywhere it appears.</p>
+<p>Merges, in order: (u, n), then (r, un). Encode "rerun".</p>`,o:["r e run","rerun","re run","r e r un"],a:"A",sol:R`<p><b>Start:</b> r e r u n</p>
+<p><b>Merge 1, (u, n):</b> glue every u that has n right after it → r e r <b>un</b></p>
+<p><b>Merge 2, (r, un):</b> glue every r that has "un" right after it. Only the second r does; the first r has e after it → r e <b>run</b></p>
+<p>Answer: <b>r e run</b>.</p>`},
+ {step:"Bytes",kind:"num",q:R`<p>In Python, <code>len("café")</code> counts characters. Computers store text as <b>UTF-8 bytes</b>: plain English letters take 1 byte each, but an accented letter like é takes 2.</p>
+<p>How many characters are in "café", and how many UTF-8 bytes?</p>`,ans:[4,5],lab:["characters","bytes"],sol:R`<p><b>Characters:</b> c, a, f, é → <b>4</b>.</p>
+<p><b>Bytes:</b> c 1 + a 1 + f 1 + é 2 → <b>5</b>.</p>
+<p>That's why byte-level BPE starts from bytes, not characters: there are only 256 possible bytes, so any text can be written with them.</p>`},
+ {step:"Heaps' law: fit",key:"hp1",kind:"num",q:R`<p><b>Heaps' law</b> says the number of types |V| grows with the number of instances N like \(|V|=kN^\beta\), where k and β are constants you fit from data.</p>
+<p>Data: 40,000 instances have 2,000 types; 4,000,000 instances have 20,000 types. Find β and k.</p>`,ans:[0.5,10],lab:["β","k"],sol:R`<p><b>Step 1: how much did each grow?</b> N: 40,000 → 4,000,000 is ×100. |V|: 2,000 → 20,000 is ×10.</p>
+<p><b>Step 2: find β.</b> k is the same both times, so N growing ×100 makes |V| grow \(\times100^\beta\). That has to be ×10: \(100^\beta=10\). Since √100 = 10, β = <b>0.5</b> (a power of 0.5 means "take the square root").</p>
+<p><b>Step 3: find k.</b> Use the first data point: 2,000 = k × √40,000 = k × 200, so k = 2,000 ÷ 200 = <b>10</b>.</p>
+<p>Check with the second point: 10 × √4,000,000 = 10 × 2,000 = 20,000 ✔</p>`},
+ {step:"Heaps' law: predict",key:"hp2",kind:"num",q:R`<p>Heaps' law: types \(|V|=kN^\beta\), where N is the number of instances. Use k = 10 and β = 0.5 (a power of 0.5 means the square root).</p>
+<p>How many types in N = 9,000,000 instances?</p>`,ans:[30000],sol:R`<p><b>Step 1:</b> \(N^{0.5}=\sqrt{9{,}000{,}000}=3{,}000\) (because 3,000 × 3,000 = 9,000,000).</p>
+<p><b>Step 2:</b> multiply by k: 10 × 3,000 = <b>30,000</b> types.</p>`},
+ {step:"One-hot cosine",key:"hp3",kind:"num",q:R`<p>A vocabulary has 30,000 types, and each word is a one-hot vector: one slot per type, a 1 in its own slot, 0 everywhere else.</p>
+<p>How many entries does each vector have? And what is the cosine similarity of "cat" and "dog"? (Cosine = a·b ÷ (‖a‖ × ‖b‖), where a·b multiplies matching slots and adds.)</p>`,ans:[30000,0],lab:["entries","cosine"],sol:R`<p><b>Entries:</b> one slot per type → <b>30,000</b>.</p>
+<p><b>Cosine:</b> cat's 1 and dog's 1 are in different slots. In every slot, at least one of the two vectors has a 0, so every product is 0 and a·b = 0. The cosine is 0 ÷ (1 × 1) = <b>0</b>.</p>
+<p>So one-hot vectors say every pair of words is equally unrelated: "cat" is no closer to "dog" than to "spoon". That's why we learn embeddings instead.</p>`},
+ {step:"Counts in a table",key:"ct1",kind:"num",q:R`<p>BPE often starts from a table of words and how often each appears. "_" marks the start of a word, and ×4 means that word appears 4 times.</p>
+<p>Words: "_ c a t" ×4, "_ c a r" ×3, "_ s c a t" ×1. Count the pair (c, a) and the pair (_, c) across all of them.</p>`,ans:[8,7],lab:["(c, a)","(_, c)"],sol:R`<p>Each time a pair appears inside a word, it counts as many times as that word appears. So add the word's count.</p>
+<p><b>(c, a):</b><br>"_ c a t" has c then a → 4<br>"_ c a r" has c then a → 3<br>"_ s c a t" has c then a → 1<br>Total 4 + 3 + 1 = <b>8</b>.</p>
+<p><b>(_, c):</b><br>"_ c a t" → 4<br>"_ c a r" → 3<br>"_ s c a t": here _ is followed by s, not c → 0<br>Total 4 + 3 = <b>7</b>.</p>`},
+ {step:"Exam shape: count table",key:"es3",kind:"mc",q:R`<p>BPE training, one merge at a time: count every neighbour pair (a pair inside a word counts as many times as that word appears), glue the most frequent pair everywhere, then count again. "_" marks the start of a word. Ties go to the alphabetically smaller pair.</p>
+<p>Words: "_ c a t" ×4, "_ c a r" ×3, "_ s c a t" ×1. What are the first three merges?</p>`,o:["(_, c), (_c, a), (a, t)","(c, a), (_, ca), (_ca, t)","(c, a), (a, t), (_, c)","(a, t), (c, at), (_, cat)"],a:"B",
+  sol:R`<p>Merge 1: (c, a) = 8 beats (_, c) = 7 and (a, t) = 5. Merge 2: (_, ca) = 7, (ca, t) = 5, (s, ca) = 1 → <b>_ca</b>. Merge 3: (_ca, t) = 4 beats (_ca, r) = 3 → <b>_cat</b>.</p>`,sol:R`<p><b>Merge 1.</b> Count the pairs:<br>(c, a) = 4 + 3 + 1 = 8<br>(_, c) = 4 + 3 = 7<br>(a, t) = 4 + 1 = 5<br>(a, r) = 3; (_, s) = 1; (s, c) = 1<br>Biggest: <b>(c, a)</b>. The words become "_ ca t" ×4, "_ ca r" ×3, "_ s ca t" ×1.</p>
+<p><b>Merge 2.</b> Count again:<br>(_, ca) = 4 + 3 = 7<br>(ca, t) = 4 + 1 = 5<br>(ca, r) = 3; (_, s) = 1; (s, ca) = 1<br>Biggest: <b>(_, ca)</b>. The words become "_ca t" ×4, "_ca r" ×3, "_ s ca t" ×1.</p>
+<p><b>Merge 3.</b> Count again:<br>(_ca, t) = 4<br>(_ca, r) = 3<br>(_, s), (s, ca), (ca, t) = 1 each<br>Biggest: <b>(_ca, t)</b> → "_cat".</p>
+<p>So the answer is (c, a), (_, ca), (_ca, t).</p>`},
+ {step:"Exam shape: train",key:"es1",kind:"mc",q:R`<p>BPE training: split every piece into letters, then repeat: count all neighbour pairs, glue the most frequent pair everywhere. Ties go to the alphabetically smaller pair. Stop when every pair appears only once. "␣" marks a space at the start of a word.</p>
+<p>Corpus "low lower lowest low" → pieces: low, ␣lower, ␣lowest, ␣low. Which merges happen, in order?</p>`,o:["(o,w), (l,ow), (␣,low)","(␣,l), (␣l,o), (␣lo,w), (e,r)","(l,o), (o,w), (w,e), (e,r)","(l,o), (lo,w), (␣,low), (␣low,e)"],a:"D",
+  sol:R`<p>(l,o) and (o,w) tie at 4: take (l,o). Then (lo,w) 4, (␣,low) 3, (␣low,e) 2. Everything else is 1: stop.</p>`,sol:R`<p><b>Start:</b> l o w | ␣ l o w e r | ␣ l o w e s t | ␣ l o w</p>
+<p><b>Merge 1.</b> (l, o) = 4 and (o, w) = 4 are tied (each appears once in every piece); (␣, l) = 3; (w, e) = 2. The tie goes to the alphabetically smaller pair: l comes before o, so <b>(l, o)</b>.</p>
+<p><b>Merge 2.</b> Now: lo w | ␣ lo w e r | … (lo, w) = 4 is the biggest → <b>(lo, w)</b>.</p>
+<p><b>Merge 3.</b> Now: low | ␣ low e r | ␣ low e s t | ␣ low. (␣, low) = 3, (low, e) = 2 → <b>(␣, low)</b>.</p>
+<p><b>Merge 4.</b> Now: low | ␣low e r | ␣low e s t | ␣low. (␣low, e) = 2; (e, r), (e, s), (s, t) = 1 each → <b>(␣low, e)</b>.</p>
+<p>Now every pair appears only once, so stop. Answer: <b>(l,o), (lo,w), (␣,low), (␣low,e)</b>.</p>`},
+ {step:"Exam shape: encode",key:"es2",kind:"mc",q:R`<p>The merges learned, in order: (l, o), then (lo, w), then (␣, low), then (␣low, e). Encode <code>lowly</code> (no ␣ in front).</p>`,o:["low l y","lowly","lo w l y","l o w l y"],a:"A",sol:R`<p>Split into letters, then apply the merges one at a time, in order.</p>
+<p><b>Start:</b> l o w l y</p>
+<p><b>(l, o):</b> glue each l that has o right after it. Only the first l does (the second l has y after it) → lo w l y</p>
+<p><b>(lo, w):</b> → low l y</p>
+<p><b>(␣, low)</b> and <b>(␣low, e)</b>: there's no ␣ in this word, so nothing changes.</p>
+<p>Answer: <b>low l y</b>.</p>`}
 ]},
 emb:{learn:R`<p class="idea"><b>The big idea:</b> words used in similar places mean similar things (the "distributional hypothesis"). So give each word a list of numbers, an <i>embedding</i>, such that similar words get vectors pointing in similar directions. Then measure similarity with the cosine.</p>
 <p><b>Two kinds of word vectors.</b> A <i>context-count vector</i> has one coordinate per context word, counting how often it appears nearby: long, mostly zeros. A <i>dense embedding</i> is short (say 100 numbers), learned, with no coordinate meaning anything by itself.</p>
@@ -780,16 +830,47 @@ Slides: cos(hilarious, funny) = 0.999 but cos(creepy, funny) = 0.108.</div>
 <p><b>Distributional hypothesis:</b> words that appear in similar contexts have similar meanings. That's the whole reason counting neighbours (or word2vec) gives useful vectors.</p>`,
 exam:R`Q1 Part B on both. Practice 1: lengths, dot products and cosines of 2-D count vectors, and why the dot product and cosine pick different "most similar" words. Practice 2: read a word's embedding as a column of E, the size of E for a big vocabulary, and an analogy by vector arithmetic. Plus true/false on the distributional hypothesis and on word2vec being static.`,
 warm:[
- {step:"Dot product",kind:"num",q:R`<p>[1, 2, 2] · [2, 1, 2]?</p>`,ans:[8]},
- {step:"Length",kind:"num",q:R`<p>Length of [1, 2, 2]?</p>`,ans:[3],sol:R`<p>Square each entry, add, square-root: \(\sqrt{1^2+2^2+2^2}=\sqrt{1+4+4}=\sqrt9=3\). (Length ‖a‖ means this, not the count of entries.)</p>`},
- {step:"Cosine",kind:"num",q:R`<p>cos([1, 2, 2], [2, 1, 2])?</p>`,ans:[8/9],sol:R`<p>dot ÷ (‖a‖ × ‖b‖): the dot is 8, each length is √9 = 3, so 8 / (3 · 3) = 8/9 ≈ 0.889.</p>`},
- {step:"Zero cosine",kind:"mc",q:R`<p>cos([1, 2, 2], [2, −1, 0]) = 0. What does that mean?</p>`,o:["The words are identical","One vector is longer","They are perpendicular: unrelated","One is the negative of the other"],a:"C",sol:R`<p>2 − 2 + 0 = 0.</p>`},
- {step:"E times one-hot",kind:"num",q:R`<p>\(E=\begin{bmatrix}1&4&7\\2&5&8\end{bmatrix}\), x = [0, 0, 1]. Find v = Ex.</p>`,ans:[7,8],lab:["v₁","v₂"],sol:R`<p>The third column.</p>`},
- {step:"Skip-gram pairs",kind:"num",q:R`<p>"I really like this movie", window ±2, center "like". How many training pairs?</p>`,ans:[4],sol:R`<p>really, I on the left; this, movie on the right.</p>`},
- {step:"Analogy arithmetic",kind:"num",q:R`<p>comedy = [1, 4], funny = [2, 6], horror = [5, 1]. funny − comedy + horror?</p>`,ans:[6,3],lab:["first","second"]},
- {step:"Dot vs cosine",key:"dc1",kind:"num",q:R`<p>a = (3, 4), b = (6, 8), c = (5, 12). Find a·b, a·c, cos(a, b), cos(a, c).</p>`,ans:[50,63,1,63/65],lab:["a·b","a·c","cos(a,b)","cos(a,c)"],sol:R`<p>Lengths 5, 10, 13. 50/50 = 1; 63/65 ≈ 0.969.</p>`},
- {step:"Why they disagree",key:"dc2",kind:"mc",q:R`<p>a = (3, 4), b = (6, 8), c = (5, 12). The dot product says c is closest to a (a·c = 63 beats a·b = 50), but the cosine says b (cos = 1 beats 0.97). Why?</p>`,o:["The cosine is wrong for 2-D vectors","b has a negative entry","The dot product grows with length; c is longer, b points the same way as a","They always agree; it's a rounding error"],a:"C"},
- {step:"Size of E",key:"es0",kind:"num",q:R`<p>20,000 words, 100 numbers per embedding. Rows of E, columns of E, numbers stored?</p>`,ans:[100,20000,2000000],lab:["rows","columns","numbers"],sol:R`<p>D × K = 100 × 20,000.</p>`},
+ {step:"Dot product",kind:"num",q:R`<p>The <b>dot product</b> a·b multiplies the entries in the same position, then adds the results.</p>
+<p>[1, 2, 2] · [2, 1, 2] = ?</p>`,ans:[8],sol:R`<p>Pair up the entries in the same position and multiply:</p>
+<p>1st: 1 × 2 = 2<br>2nd: 2 × 1 = 2<br>3rd: 2 × 2 = 4</p>
+<p>Add: 2 + 2 + 4 = <b>8</b>.</p>`},
+ {step:"Length",kind:"num",q:R`<p>The <b>length</b> ‖a‖ of a vector (also called its norm or magnitude) is how long the arrow is: square each entry, add them, then take the square root. It is <b>not</b> the number of entries.</p>
+<p>‖[1, 2, 2]‖ = ?</p>`,ans:[3],sol:R`<p><b>Square each entry:</b> 1² = 1, 2² = 4, 2² = 4</p>
+<p><b>Add:</b> 1 + 4 + 4 = 9</p>
+<p><b>Square root:</b> √9 = <b>3</b></p>
+<p>(The vector has 3 entries and its length is also 3, but that's a coincidence: ‖[3, 4]‖ = √(9 + 16) = 5.)</p>`},
+ {step:"Cosine",kind:"num",q:R`<p><b>Cosine similarity</b> = a·b ÷ (‖a‖ × ‖b‖): the dot product divided by both lengths.</p>
+<p>a = [1, 2, 2], b = [2, 1, 2]. cos(a, b) = ?</p>`,ans:[8/9],sol:R`<p><b>Step 1, dot product:</b> 1×2 + 2×1 + 2×2 = 2 + 2 + 4 = 8</p>
+<p><b>Step 2, lengths:</b> ‖a‖ = √(1 + 4 + 4) = 3; ‖b‖ = √(4 + 1 + 4) = 3</p>
+<p><b>Step 3, divide:</b> 8 ÷ (3 × 3) = 8/9 ≈ <b>0.889</b></p>
+<p>That's close to 1, so the two arrows point in nearly the same direction.</p>`},
+ {step:"Zero cosine",kind:"mc",q:R`<p>cos([1, 2, 2], [2, −1, 0]) = 0. What does that mean?</p>`,o:["The words are identical","One vector is longer","They are perpendicular: unrelated","One is the negative of the other"],a:"C",sol:R`<p><b>Check the 0:</b> dot product = 1×2 + 2×(−1) + 2×0 = 2 − 2 + 0 = 0, so the cosine is 0.</p>
+<p><b>What it means:</b> the cosine is the cos of the angle between the two arrows.<br>cos 0° = 1: same direction.<br>cos 90° = 0: at right angles (<b>perpendicular</b>).<br>cos 180° = −1: opposite directions.</p>
+<p>So 0 means perpendicular, which for word vectors means <b>unrelated</b> (C).</p>
+<p>Why not the others: identical words would give 1, and negatives of each other would give −1. Length doesn't matter, because the cosine divides it out.</p>`},
+ {step:"E times one-hot",kind:"num",q:R`<p>An <b>embedding matrix</b> E has one column per word. Multiplying E by a word's one-hot vector x gives that word's embedding v = Ex.</p>
+<p>\(E=\begin{bmatrix}1&4&7\\2&5&8\end{bmatrix}\), x = [0, 0, 1] (the 3rd word). Find v = Ex.</p>`,ans:[7,8],lab:["v₁","v₂"],sol:R`<p>Matrix × vector: each row of E dot x.</p>
+<p>Row 1: 1·0 + 4·0 + 7·1 = <b>7</b><br>Row 2: 2·0 + 5·0 + 8·1 = <b>8</b></p>
+<p>v = [7, 8], which is exactly <b>column 3</b> of E. That's the shortcut: E × one-hot just picks out that word's column.</p>`},
+ {step:"Skip-gram pairs",kind:"num",q:R`<p><b>Skip-gram</b> (word2vec) learns embeddings from (center word, nearby word) training pairs. A window of ±2 means the 2 words on each side of the center.</p>
+<p>Sentence "I really like this movie", center word "like". How many training pairs?</p>`,ans:[4],sol:R`<p><b>Left of "like"</b>, up to 2 words: "I", "really"</p>
+<p><b>Right of "like"</b>, up to 2 words: "this", "movie"</p>
+<p>One pair each: (like, I), (like, really), (like, this), (like, movie) → <b>4</b>.</p>`},
+ {step:"Analogy arithmetic",kind:"num",q:R`<p>Embedding analogies are solved with vector arithmetic. "funny is to comedy as ? is to horror" becomes funny − comedy + horror, computed one entry at a time.</p>
+<p>comedy = [1, 4], funny = [2, 6], horror = [5, 1]. funny − comedy + horror = ?</p>`,ans:[6,3],lab:["first","second"],sol:R`<p><b>1st entry:</b> 2 − 1 + 5 = <b>6</b></p>
+<p><b>2nd entry:</b> 6 − 4 + 1 = <b>3</b></p>
+<p>Result: [6, 3]. The answer to the analogy is the word whose vector is closest (by cosine) to [6, 3], for example "scary".</p>`},
+ {step:"Dot vs cosine",key:"dc1",kind:"num",q:R`<p>a = (3, 4), b = (6, 8), c = (5, 12). Find a·b, a·c, cos(a, b) and cos(a, c).</p>
+<p>(a·b: multiply matching entries and add. Length ‖a‖ = √(sum of squares). cos = a·b ÷ (‖a‖ × ‖b‖).)</p>`,ans:[50,63,1,63/65],lab:["a·b","a·c","cos(a,b)","cos(a,c)"],sol:R`<p><b>Dot products:</b><br>a·b = 3×6 + 4×8 = 18 + 32 = <b>50</b><br>a·c = 3×5 + 4×12 = 15 + 48 = <b>63</b></p>
+<p><b>Lengths:</b><br>‖a‖ = √(9 + 16) = 5<br>‖b‖ = √(36 + 64) = 10<br>‖c‖ = √(25 + 144) = 13</p>
+<p><b>Cosines:</b><br>cos(a, b) = 50 ÷ (5 × 10) = <b>1</b><br>cos(a, c) = 63 ÷ (5 × 13) = 63/65 ≈ <b>0.969</b></p>`},
+ {step:"Why they disagree",key:"dc2",kind:"mc",q:R`<p>a = (3, 4), b = (6, 8), c = (5, 12). The dot product says c is closest to a (a·c = 63 beats a·b = 50), but the cosine says b (cos = 1 beats 0.97). Why?</p>`,o:["The cosine is wrong for 2-D vectors","b has a negative entry","The dot product grows with length; c is longer, b points the same way as a","They always agree; it's a rounding error"],a:"C",sol:R`<p><b>b is exactly 2 × a</b> (6 = 2×3, 8 = 2×4), so b points the same way as a, just twice as long. That's why cos(a, b) = 1, the highest possible.</p>
+<p><b>The dot product also grows with length:</b> a·b = cos × ‖a‖ × ‖b‖. c is the longest vector (13, against 10 for b), and that extra length pushes a·c up to 63, even though c points a little away from a.</p>
+<p>The cosine divides the lengths out, so it only measures direction. Answer: <b>C</b>.</p>`},
+ {step:"Size of E",key:"es0",kind:"num",q:R`<p>The embedding matrix E has one <b>column</b> per word in the vocabulary and one <b>row</b> per number in an embedding.</p>
+<p>20,000 words, 100 numbers per embedding. How many rows and columns does E have, and how many numbers does it store?</p>`,ans:[100,20000,2000000],lab:["rows","columns","numbers"],sol:R`<p><b>Rows</b> = numbers per embedding = <b>100</b></p>
+<p><b>Columns</b> = words = <b>20,000</b></p>
+<p><b>Numbers stored</b> = rows × columns = 100 × 20,000 = <b>2,000,000</b></p>`},
  {step:"Exam shape: nearest",key:"es1",kind:"mc",q:R`<p>Target [6, 3]. Candidates: sad [1, 3], scary [4, 2], happy [3, 6]. Highest cosine?</p>`,o:["scary","sad","happy","they tie"],a:"A",sol:R`<p>Cosine only asks one thing: <b>do the two arrows point the same way?</b> Size doesn't matter.</p>
 <p>Look at the target [6, 3]: the first number is <b>2 times</b> the second.</p>
 <p>Now check each word the same way:</p>
@@ -845,7 +926,7 @@ warm:[
 <p>P(i | &lt;s&gt;): what fraction of sentences start with "i"?</p>`,ans:[2/3],sol:R`<p>P(i | &lt;s&gt;) means: "how often is i the first word of a sentence?"</p>
 <p>Every sentence starts with &lt;s&gt;, so &lt;s&gt; appears <b>3</b> times. It's followed by "i" in <b>2</b> of them.</p>
 <p>So P(i | &lt;s&gt;) = <b>2/3</b>.</p>`},
- {step:"Chain rule",kind:"mc",q:R`<p>Which equals p(a, b, c) exactly?</p>`,o:["p(a) p(b) p(c)","p(c|b) p(b|a)","p(a) p(b|a) p(c|a, b)","p(a|b) p(b|c) p(c|a)"],a:"C",sol:R`<p>Go word by word, and each word gets to "see" <b>every</b> word before it:</p>
+ {step:"Chain rule",kind:"mc",q:R`<p>p(a, b, c) is the probability of seeing a, then b, then c. Which expression equals p(a, b, c) exactly, with no simplifying assumption?</p>`,o:["p(a) p(b) p(c)","p(c|b) p(b|a)","p(a) p(b|a) p(c|a, b)","p(a|b) p(b|c) p(c|a)"],a:"C",sol:R`<p>Go word by word, and each word gets to "see" <b>every</b> word before it:</p>
 <p>• a comes first, nothing before it → p(a)<br>• b, after seeing a → p(b | a)<br>• c, after seeing a and b → p(c | a, b)</p>
 <p>Multiply: <b>p(a) p(b|a) p(c|a, b)</b>.</p>
 <p>Why not the others? A ignores the order completely. B forgets p(a). D has words depending on words that come after them.</p>
@@ -866,7 +947,8 @@ warm:[
 <p>The other sentence is longer, but every one of its pairs (i loved, loved this, this movie, movie was, was great) does appear, so it isn't 0.</p>`},
  {step:"Logs",kind:"mc",q:R`<p>Why sum log probabilities?</p>`,o:["To make probabilities bigger than 1","To avoid underflow when multiplying many small numbers","Because log is required by MLE","To remove &lt;s&gt;"],a:"B",sol:R`<p>A long sentence means multiplying many small numbers: 0.01 × 0.02 × 0.005 × … The result gets so tiny that the computer can't store it and rounds it to 0. That's called <i>underflow</i>.</p>
 <p>Logs turn multiplying into adding: log(a × b) = log a + log b. Adding numbers like −4.6 + −3.9 + … stays a normal size, and the more likely sentence still gets the bigger total.</p>`},
- {step:"Table size",kind:"num",q:R`<p>|V| = 1,000 and the model looks back L = 2 tokens. Up to how many contexts?</p>`,ans:[1000000],sol:R`<p>A "context" is the 2 words the model looks back at. The first can be any of 1,000 words, and so can the second.</p>
+ {step:"Table size",kind:"num",q:R`<p>A counting language model that looks back L tokens keeps separate counts for every possible <b>context</b>: every sequence of L previous tokens.</p>
+<p>The vocabulary has |V| = 1,000 tokens and L = 2. At most how many contexts are there?</p>`,ans:[1000000],sol:R`<p>A "context" is the 2 words the model looks back at. The first can be any of 1,000 words, and so can the second.</p>
 <p>1,000 × 1,000 = <b>1,000,000</b> possible pairs, each needing its own counts. That's why counting breaks down when you look further back.</p>`},
  {step:"Bigram vs LLM",key:"bl1",kind:"mc",q:R`<p>Which is true of a bigram model but <b>not</b> of an LLM?</p>`,o:["It can be scored with perplexity","It gives the next token a probability","It conditions on the previous token only and is trained by counting","It uses a vocabulary"],a:"C",sol:R`<p>Go through each choice and ask: is it true of <i>both</i>, or only of the bigram model?</p>
 <p>• A, perplexity: both give chances to the next word, so both can be scored this way. Both ✘<br>
@@ -904,39 +986,46 @@ nn:{learn:R`<p class="idea"><b>The big idea:</b> a neuron takes a weighted sum o
 <p><code>hidden_layer_sizes=(10, 6)</code> on 8 features and 3 output neurons is the chain 8 → 10 → 6 → 3. <code>coefs_</code> has one matrix per arrow: shapes (8, 10), (10, 6), (6, 3). Weights 80 + 60 + 18 = 158, biases 10 + 6 + 3 = 19 (one per non-input neuron), total 177.</p>`,
 exam:R`Q2 on both, 16 points. Practice 1: a ReLU network's output for all four binary inputs (it computes XNOR), whether one perceptron could, one neuron's z with step, ReLU and leaky ReLU, then true/false. Practice 2: a perceptron's sums, outputs and boundary line, counting an <code>MLPClassifier</code>'s weight matrices and parameters, and matching activations to descriptions.`,
 warm:[
- {step:"Weighted sum",kind:"num",q:R`<p>w = [2, −1], b = 1, x = [3, 4]. z?</p>`,ans:[3],sol:R`<p>z = (each weight × its input, added up) + the bias.</p>
+ {step:"Weighted sum",kind:"num",q:R`<p>A neuron first computes its <b>weighted sum</b> z = w₁x₁ + w₂x₂ + b: each weight times its input, added up, plus the bias b.</p>
+<p>w = [2, −1], b = 1, x = [3, 4]. z = ?</p>`,ans:[3],sol:R`<p>z = (each weight × its input, added up) + the bias.</p>
 <p>w₁x₁ = 2 × 3 = 6<br>w₂x₂ = −1 × 4 = −4<br>z = 6 + (−4) + 1 = <b>3</b>.</p>`},
- {step:"Sigmoid at 0",kind:"num",q:R`<p>\(\sigma(0)\)?</p>`,ans:[0.5],sol:R`<p>The sigmoid is \(\sigma(z)=\frac{1}{1+e^{-z}}\). Put in z = 0:</p>
+ {step:"Sigmoid at 0",kind:"num",q:R`<p>The <b>sigmoid</b> \(\sigma(z)=\frac{1}{1+e^{-z}}\) squashes any number into the range 0 to 1. Find \(\sigma(0)\).</p>`,ans:[0.5],sol:R`<p>The sigmoid is \(\sigma(z)=\frac{1}{1+e^{-z}}\). Put in z = 0:</p>
 <p>\(e^{0}=1\) (anything to the power 0 is 1), so \(\sigma(0)=\frac{1}{1+1}=\frac12=\) <b>0.5</b>.</p>
 <p>Meaning: a sum of exactly 0 is right on the fence, so the neuron says "50/50".</p>`},
- {step:"ReLU family",kind:"num",q:R`<p>ReLU(−2), ReLU(3), leaky ReLU(−2) with slope 0.1?</p>`,ans:[0,3,-0.2],lab:["ReLU(−2)","ReLU(3)","leaky(−2)"],sol:R`<p><b>ReLU:</b> negative → 0; positive → stays the same.<br>ReLU(−2) = <b>0</b>. ReLU(3) = <b>3</b>.</p>
+ {step:"ReLU family",kind:"num",q:R`<p><b>ReLU</b>(z) = max(0, z): negatives become 0, and positives pass through unchanged. <b>Leaky ReLU</b> multiplies negatives by a small slope instead of zeroing them.</p>
+<p>Find ReLU(−2), ReLU(3), and leaky ReLU(−2) with slope 0.1.</p>`,ans:[0,3,-0.2],lab:["ReLU(−2)","ReLU(3)","leaky(−2)"],sol:R`<p><b>ReLU:</b> negative → 0; positive → stays the same.<br>ReLU(−2) = <b>0</b>. ReLU(3) = <b>3</b>.</p>
 <p><b>Leaky ReLU:</b> positive stays the same; negative gets multiplied by the small slope (0.1) instead of becoming 0.<br>leaky(−2) = −2 × 0.1 = <b>−0.2</b>.</p>`},
- {step:"XOR row",kind:"num",q:R`<p>The XOR network: hidden \(h=\text{ReLU}(Wx+c)\), output \(y=1\cdot h_1-2\cdot h_2\), with \(W=\begin{bmatrix}1&1\\1&1\end{bmatrix}\), \(c=[0,-1]\). At x = (1, 1), find \(h_1,h_2\) and y.</p>`,ans:[2,1,0],lab:["h₁","h₂","y"],sol:R`<p><b>Step 1: hidden sums Wx + c.</b> Each row of W times x, plus that row's c:</p>
+ {step:"XOR row",kind:"num",q:R`<p>The XOR network: hidden layer \(h=\text{ReLU}(Wx+c)\), output \(y=1\cdot h_1-2\cdot h_2\), with \(W=\begin{bmatrix}1&1\\1&1\end{bmatrix}\), \(c=[0,-1]\). Hidden unit i uses row i of W and entry i of c.</p>
+<p>At x = (1, 1), find \(h_1\), \(h_2\) and y.</p>`,ans:[2,1,0],lab:["h₁","h₂","y"],sol:R`<p><b>Step 1: hidden sums Wx + c.</b> Each row of W times x, plus that row's c:</p>
 <p>c = [0, −1] is one bias per hidden unit: c₁ = 0 goes with row 1 (h₁), c₂ = −1 goes with row 2 (h₂). The −1 is <b>not</b> used for h₁.</p>
 <p>row 1: 1·1 + 1·1 + c₁ = 2 + 0 = 2<br>row 2: 1·1 + 1·1 + c₂ = 2 − 1 = 1</p>
 <p><b>Step 2: ReLU.</b> Both are positive, so they stay: h₁ = <b>2</b>, h₂ = <b>1</b>.</p>
 <p><b>Step 3: output y = 1·h₁ − 2·h₂</b> = 2 − 2 = <b>0</b>.</p>
 <p>XOR of (1, 1) is 0, so the network is right.</p>`},
- {step:"Perceptron limit",kind:"mc",q:R`<p>Why can't one perceptron learn XOR?</p>`,o:["Too few inputs","The step function has no zero","It has no bias","Its boundary is a single straight line"],a:"D",sol:R`<p>A perceptron draws <b>one straight line</b>: 1 on one side, 0 on the other.</p>
+ {step:"Perceptron limit",kind:"mc",q:R`<p>A perceptron outputs 1 if w·x + b &gt; 0 and 0 otherwise. XOR outputs 1 when exactly one of its two inputs is 1. Why can't a single perceptron learn XOR?</p>`,o:["Too few inputs","The step function has no zero","It has no bias","Its boundary is a single straight line"],a:"D",sol:R`<p>A perceptron draws <b>one straight line</b>: 1 on one side, 0 on the other.</p>
 <p>XOR's 1s are (0,1) and (1,0); its 0s are (0,0) and (1,1). Picture the 4 corners of a square: the 1s are on one diagonal, the 0s on the other. No single straight line can put both 1s on one side and both 0s on the other.</p>
 <p>So the answer is <b>its boundary is a single straight line</b>. (A hidden layer fixes this.)</p>`},
- {step:"Depth and width",kind:"num",q:R`<p><code>MLPClassifier(hidden_layer_sizes=(13,13,13))</code>: number of hidden layers, and neurons in each?</p>`,ans:[3,13],lab:["hidden layers","width"],sol:R`<p><code>hidden_layer_sizes=(13, 13, 13)</code> lists the hidden layers: one number per layer, and each number is how many neurons that layer has.</p>
+ {step:"Depth and width",kind:"num",q:R`<p><b>Hidden layers</b> are the layers between the input and the output. In scikit-learn, <code>MLPClassifier(hidden_layer_sizes=(13,13,13))</code> sets them up. How many hidden layers are there, and how many neurons in each?</p>`,ans:[3,13],lab:["hidden layers","width"],sol:R`<p><code>hidden_layer_sizes=(13, 13, 13)</code> lists the hidden layers: one number per layer, and each number is how many neurons that layer has.</p>
 <p>3 numbers → <b>3</b> hidden layers. Each number is 13 → <b>13</b> neurons each.</p>`},
- {step:"Count weights",kind:"num",q:R`<p>A layer from 2 inputs to 3 neurons. Weights plus biases?</p>`,ans:[9],sol:R`<p><b>Weights:</b> every input connects to every neuron. 2 inputs × 3 neurons = 6.</p>
+ {step:"Count weights",kind:"num",q:R`<p>In a fully connected layer, every input connects to every neuron with its own weight, and each neuron has one bias.</p>
+<p>A layer goes from 2 inputs to 3 neurons. How many weights plus biases?</p>`,ans:[9],sol:R`<p><b>Weights:</b> every input connects to every neuron. 2 inputs × 3 neurons = 6.</p>
 <p><b>Biases:</b> one per neuron = 3.</p>
 <p>Total 6 + 3 = <b>9</b>.</p>`},
- {step:"Name the function",key:"tt1",kind:"mc",q:R`<p>\(y=\text{ReLU}(x_1+x_2-1)\) for binary inputs. Outputs for (0,0), (0,1), (1,0), (1,1) and the function?</p>`,o:["0, 1, 1, 1: OR","1, 0, 0, 1: XNOR","0, 0, 0, 1: AND","0, 1, 1, 0: XOR"],a:"C",sol:R`<p>Put in each input, add, subtract 1, then ReLU (negative → 0):</p>
+ {step:"Name the function",key:"tt1",kind:"mc",q:R`<p>ReLU(z) = max(0, z). Take \(y=\text{ReLU}(x_1+x_2-1)\) with inputs that are only 0 or 1. What are the outputs for (0,0), (0,1), (1,0) and (1,1), and which logic function is this?</p>`,o:["0, 1, 1, 1: OR","1, 0, 0, 1: XNOR","0, 0, 0, 1: AND","0, 1, 1, 0: XOR"],a:"C",sol:R`<p>Put in each input, add, subtract 1, then ReLU (negative → 0):</p>
 <p>(0,0): 0 + 0 − 1 = −1 → 0<br>(0,1): 0 + 1 − 1 = 0 → 0<br>(1,0): 1 + 0 − 1 = 0 → 0<br>(1,1): 1 + 1 − 1 = 1 → 1</p>
 <p>Outputs 0, 0, 0, 1: it's 1 only when both inputs are 1. That's <b>AND</b>.</p>`},
- {step:"Perceptron boundary",key:"pb1",kind:"num",q:R`<p>Perceptron w = (2, 1), b = −4, step output. Sum and output for (1, 1), then for (2, 1).</p>`,ans:[-1,0,1,1],lab:["sum (1,1)","out (1,1)","sum (2,1)","out (2,1)"],sol:R`<p>Sum = 2·x₁ + 1·x₂ − 4. Step output: 1 if the sum is above 0, else 0.</p>
+ {step:"Perceptron boundary",key:"pb1",kind:"num",q:R`<p>A perceptron computes sum = w·x + b, then a <b>step output</b>: 1 if the sum is above 0, otherwise 0.</p>
+<p>w = (2, 1), b = −4. Find the sum and the output for x = (1, 1), then for x = (2, 1).</p>`,ans:[-1,0,1,1],lab:["sum (1,1)","out (1,1)","sum (2,1)","out (2,1)"],sol:R`<p>Sum = 2·x₁ + 1·x₂ − 4. Step output: 1 if the sum is above 0, else 0.</p>
 <p>(1, 1): 2 + 1 − 4 = <b>−1</b> → not above 0 → <b>0</b>.<br>(2, 1): 4 + 1 − 4 = <b>1</b> → above 0 → <b>1</b>.</p>
 <p>The boundary line is where the sum is exactly 0: 2x₁ + x₂ = 4.</p>`},
- {step:"Count an MLP",key:"mc1",kind:"num",q:R`<p><code>MLPClassifier(hidden_layer_sizes=(5, 4))</code>, 3 features, 4 output neurons. Number of matrices in <code>coefs_</code>, weights, biases, total.</p>`,ans:[3,51,13,64],lab:["matrices","weights","biases","total"],sol:R`<p><b>Step 1: write the chain of layer sizes.</b> 3 features in → hidden 5 → hidden 4 → 4 outputs: 3 → 5 → 4 → 4.</p>
+ {step:"Count an MLP",key:"mc1",kind:"num",q:R`<p>In scikit-learn, <code>coefs_</code> holds one weight matrix for each pair of neighbouring layers, and every neuron after the input has one bias.</p>
+<p><code>MLPClassifier(hidden_layer_sizes=(5, 4))</code> with 3 input features and 4 output neurons. Find the number of matrices in <code>coefs_</code>, the weights, the biases, and the total.</p>`,ans:[3,51,13,64],lab:["matrices","weights","biases","total"],sol:R`<p><b>Step 1: write the chain of layer sizes.</b> 3 features in → hidden 5 → hidden 4 → 4 outputs: 3 → 5 → 4 → 4.</p>
 <p><b>Step 2: matrices.</b> One per arrow. 3 arrows → <b>3</b>.</p>
 <p><b>Step 3: weights.</b> Each arrow is (size before × size after): 3×5 = 15, 5×4 = 20, 4×4 = 16. Total <b>51</b>.</p>
 <p><b>Step 4: biases.</b> One per neuron after the input: 5 + 4 + 4 = <b>13</b>.</p>
 <p><b>Total</b> 51 + 13 = <b>64</b>.</p>`},
- {step:"Exam shape",key:"es1",kind:"num",q:R`<p>\(W=\begin{bmatrix}1&1\\2&-1\end{bmatrix}\), \(c=[0,-1]\), ReLU, then \(y=2h_1-h_2+1\). Input x = [1, 2]. Find \(h_1,h_2,y\).</p>`,ans:[3,0,7],lab:["h₁","h₂","y"],sol:R`<p><b>Step 1: Wx.</b> Each row of W times x = [1, 2]:</p>
+ {step:"Exam shape",key:"es1",kind:"num",q:R`<p>Hidden layer \(h=\text{ReLU}(Wx+c)\) with \(W=\begin{bmatrix}1&1\\2&-1\end{bmatrix}\) and \(c=[0,-1]\), then output \(y=2h_1-h_2+1\). Hidden unit i uses row i of W and entry i of c.</p>
+<p>Input x = [1, 2]. Find \(h_1\), \(h_2\) and y.</p>`,ans:[3,0,7],lab:["h₁","h₂","y"],sol:R`<p><b>Step 1: Wx.</b> Each row of W times x = [1, 2]:</p>
 <p>row 1: 1·1 + 1·2 = 3<br>row 2: 2·1 + (−1)·2 = 0</p>
 <p><b>Step 2: add c = [0, −1].</b> [3 + 0, 0 − 1] = [3, −1].</p>
 <p><b>Step 3: ReLU.</b> 3 stays; −1 becomes 0. h₁ = <b>3</b>, h₂ = <b>0</b>.</p>
@@ -971,49 +1060,63 @@ train:{learn:R`<p class="idea"><b>The big idea:</b> to train a classifier, turn 
 <p>L2 term \(\lambda\frac12\|W\|^2=\lambda\frac12\sum W_{ij}^2\); L1 term \(\lambda\sum|W_{ij}|\). With \(W=\begin{bmatrix}2&-1\\0&1\end{bmatrix}\), λ = 3: L2 = 3 · ½ · (4 + 1 + 0 + 1) = 9; L1 = 3 · (2 + 1 + 0 + 1) = 12. L1 makes weights exactly 0 (sparse); L2 keeps them all small. A much bigger λ gives a simpler, smoother boundary.</p>`,
 exam:R`Q3 on both, plus the regularization part of Practice 2 Q4. GD vs SGD vs mini-batch (samples per update, updates per epoch), one SGD step for a sigmoid neuron, a full two-layer backprop (forward pass, output weights, then the hidden weights), gradient descent on \((w-4)^2\) with two step sizes, and L1 vs L2.`,
 warm:[
- {step:"Softmax",kind:"num",q:R`<p>\(e^z=[1,2,5]\). Probabilities?</p>`,ans:[1/8,1/4,5/8],lab:["1","2","3"],sol:R`<p>Softmax = each \(e^z\) divided by the total of all of them.</p>
+ {step:"Softmax",kind:"num",q:R`<p><b>Softmax</b> turns scores z into probabilities: each \(e^z\) divided by the total of all of them.</p>
+<p>The scores give \(e^z=[1,2,5]\). What are the probabilities?</p>`,ans:[1/8,1/4,5/8],lab:["1","2","3"],sol:R`<p>Softmax = each \(e^z\) divided by the total of all of them.</p>
 <p>Total: 1 + 2 + 5 = 8.</p>
 <p>1/8 = <b>0.125</b>, 2/8 = <b>0.25</b>, 5/8 = <b>0.625</b>. (They add to 1, as probabilities must.)</p>`},
- {step:"Loss",kind:"num",q:R`<p>The true class got 0.8. Loss (3 decimals)?</p>`,ans:[-Math.log(0.8)],sol:R`<p>The loss is −ln(chance given to the right answer). Here that chance is 0.8.</p>
+ {step:"Loss",kind:"num",q:R`<p><b>Cross-entropy loss</b> = −ln(the probability the model gave the true class).</p>
+<p>The true class got probability 0.8. Loss (3 decimals)?</p>`,ans:[-Math.log(0.8)],sol:R`<p>The loss is −ln(chance given to the right answer). Here that chance is 0.8.</p>
 <p>−ln(0.8) ≈ <b>0.223</b>.</p>
 <p>Small, because 0.8 is close to 1 (a confident, correct guess). A chance of 1 would give loss 0.</p>`},
- {step:"Starting loss",kind:"num",q:R`<p>10 classes, all equally likely. Loss (3 decimals)?</p>`,ans:[Math.log(10)],sol:R`<p>10 classes, all equal → each gets 1/10, including the right one.</p>
+ {step:"Starting loss",kind:"num",q:R`<p>Cross-entropy loss = −ln(the probability the model gave the true class).</p>
+<p>There are 10 classes, and the model makes them all equally likely. Loss (3 decimals)?</p>`,ans:[Math.log(10)],sol:R`<p>10 classes, all equal → each gets 1/10, including the right one.</p>
 <p>Loss = −ln(1/10) = ln(10) ≈ <b>2.303</b>.</p>
 <p>That's what an untrained model usually scores at the start.</p>`},
- {step:"Score gradient",kind:"num",q:R`<p>Predicted [0.7, 0.2, 0.1]; the true class is the second. Gradient on each score?</p>`,ans:[0.7,-0.8,0.1],lab:["1","2","3"],sol:R`<p>For softmax with this loss, the gradient on each score is: (predicted chance) − (1 if it's the true class, else 0).</p>
+ {step:"Score gradient",kind:"num",q:R`<p>With softmax and cross-entropy loss, the gradient on each score is (predicted probability) − (1 for the true class, 0 for the others).</p>
+<p>Predicted [0.7, 0.2, 0.1], and the true class is the second. What is the gradient on each score?</p>`,ans:[0.7,-0.8,0.1],lab:["1","2","3"],sol:R`<p>For softmax with this loss, the gradient on each score is: (predicted chance) − (1 if it's the true class, else 0).</p>
 <p>Class 1: 0.7 − 0 = <b>0.7</b><br>Class 2 (true): 0.2 − 1 = <b>−0.8</b><br>Class 3: 0.1 − 0 = <b>0.1</b></p>
 <p>Negative on the true class means "raise this score"; positive means "lower it".</p>`},
  {step:"SGD",kind:"mc",q:R`<p>Stochastic gradient descent uses…</p>`,o:["one sample per update","every sample per update","the test set","no learning rate"],a:"A",sol:R`<p>"Stochastic" means random: SGD picks <b>one sample</b>, updates the weights from it, then picks the next.</p>
 <p>(Using every sample per update is plain gradient descent; a small group is mini-batch.)</p>`},
  {step:"Learning rate",kind:"mc",q:R`<p>The loss bounces up and down and grows. Most likely fix?</p>`,o:["Add more layers","Use the test set","Lower the learning rate","Remove the bias"],a:"C",sol:R`<p>The learning rate is the step size. If it's too big, each step overshoots the bottom and lands higher on the other side, so the loss bounces and grows.</p>
 <p>Fix: <b>lower the learning rate</b> so the steps are small enough to settle down.</p>`},
- {step:"Data split",kind:"mc",q:R`<p>Where do you choose λ?</p>`,o:["Training set","Test set","Whichever scores best","Validation set"],a:"D",sol:R`<p>λ is a setting you choose, not something training learns. Pick it on the <b>validation set</b>.</p>
+ {step:"Data split",kind:"mc",q:R`<p>λ is the regularization strength: a setting you pick before training (a <b>hyperparameter</b>), not a weight the model learns. Which part of the data do you use to choose λ?</p>`,o:["Training set","Test set","Whichever scores best","Validation set"],a:"D",sol:R`<p>λ is a setting you choose, not something training learns. Pick it on the <b>validation set</b>.</p>
 <p>Not the training set: it always prefers the setting that memorises best. Not the test set: that's saved for the final, honest score; using it to choose would make that score too optimistic.</p>`},
- {step:"Updates per epoch",key:"up1",kind:"num",q:R`<p>N = 10,000 samples. Updates per epoch for GD, SGD, and mini-batch of 100.</p>`,ans:[1,10000,100],lab:["GD","SGD","mini-batch"],sol:R`<p>An epoch = one pass through all 10,000 samples. Count how many times the weights change during it.</p>
+ {step:"Updates per epoch",key:"up1",kind:"num",q:R`<p>An <b>epoch</b> is one pass through all N training samples. Gradient descent (GD) makes one update from all the samples. SGD makes one update per sample. Mini-batch makes one update per batch.</p>
+<p>N = 10,000. How many updates per epoch for GD, for SGD, and for mini-batches of 100?</p>`,ans:[1,10000,100],lab:["GD","SGD","mini-batch"],sol:R`<p>An epoch = one pass through all 10,000 samples. Count how many times the weights change during it.</p>
 <p><b>GD:</b> uses all samples for one update → <b>1</b>.<br><b>SGD:</b> one sample per update → 10,000 ÷ 1 = <b>10,000</b>.<br><b>Mini-batch of 100:</b> 100 samples per update → 10,000 ÷ 100 = <b>100</b>.</p>`},
- {step:"Step size",key:"ss1",kind:"num",q:R`<p>\(E=(w-2)^2\) from w = 0. w after 2 steps with α = 0.25, then after 2 steps with α = 1.</p>`,ans:[1,1.5,4,0],lab:["α=.25 step 1","α=.25 step 2","α=1 step 1","α=1 step 2"],sol:R`<p><b>Rule:</b> new w = w − α × slope. The slope of \((w-2)^2\) is \(2(w-2)\).</p>
+ {step:"Step size",key:"ss1",kind:"num",q:R`<p>Gradient descent update: new w = w − α × (slope of E at w), where α is the <b>learning rate</b> (step size).</p>
+<p>\(E=(w-2)^2\), whose slope is \(2(w-2)\). Start at w = 0. Find w after 2 steps with α = 0.25, then (starting again from 0) after 2 steps with α = 1.</p>`,ans:[1,1.5,4,0],lab:["α=.25 step 1","α=.25 step 2","α=1 step 1","α=1 step 2"],sol:R`<p><b>Rule:</b> new w = w − α × slope. The slope of \((w-2)^2\) is \(2(w-2)\).</p>
 <p><b>α = 0.25, from w = 0:</b><br>step 1: slope 2(0 − 2) = −4 → w = 0 − 0.25 × (−4) = <b>1</b><br>step 2: slope 2(1 − 2) = −2 → w = 1 − 0.25 × (−2) = <b>1.5</b><br>Getting closer to the bottom at w = 2. ✔</p>
 <p><b>α = 1, from w = 0:</b><br>step 1: slope −4 → w = 0 − 1 × (−4) = <b>4</b><br>step 2: slope 2(4 − 2) = 4 → w = 4 − 1 × 4 = <b>0</b><br>Back where it started: it jumps over the bottom every time and never settles.</p>`},
- {step:"L1 and L2",key:"rg1",kind:"num",q:R`<p>\(W=\begin{bmatrix}2&-1\\0&1\end{bmatrix}\), λ = 3. L2 term \(\lambda\frac12\|W\|^2\) and L1 term \(\lambda\sum|W_{ij}|\).</p>`,ans:[9,12],lab:["L2","L1"],sol:R`<p>The entries of W are 2, −1, 0, 1.</p>
+ {step:"L1 and L2",key:"rg1",kind:"num",q:R`<p>Regularization adds a penalty for big weights. L2 uses \(\lambda\frac12\|W\|^2\), where \(\|W\|^2\) is the sum of the squares of all entries. L1 uses \(\lambda\sum|W_{ij}|\), the sum of the entries without their minus signs.</p>
+<p>\(W=\begin{bmatrix}2&-1\\0&1\end{bmatrix}\), λ = 3. Find the L2 term and the L1 term.</p>`,ans:[9,12],lab:["L2","L1"],sol:R`<p>The entries of W are 2, −1, 0, 1.</p>
 <p><b>L2:</b> square each, add, halve, times λ.<br>4 + 1 + 0 + 1 = 6 → ½ × 6 = 3 → 3 × 3 = <b>9</b>.</p>
 <p><b>L1:</b> drop the minus signs, add, times λ.<br>2 + 1 + 0 + 1 = 4 → 3 × 4 = <b>12</b>.</p>`},
  {step:"Backprop: forward",key:"bp1",kind:"num",q:R`<p>\(h_1=\text{ReLU}(w_{11}x_1+w_{21}x_2)\), \(h_2=\text{ReLU}(w_{12}x_1+w_{22}x_2)\), \(o=W_1h_1+W_2h_2\), \(E=\frac12(y-o)^2\). x = (2, 1), y = 4; \(w_{11}=1,w_{21}=0,w_{12}=-1,w_{22}=1,W_1=W_2=1\). Find \(h_1,h_2,o,E\).</p>`,ans:[2,0,2,2],lab:["h₁","h₂","o","E"],sol:R`<p><b>h₁</b> = ReLU(1·2 + 0·1) = ReLU(2) = <b>2</b></p>
 <p><b>h₂</b> = ReLU(−1·2 + 1·1) = ReLU(−1) = <b>0</b> (negative → 0)</p>
 <p><b>o</b> = 1·2 + 1·0 = <b>2</b></p>
 <p><b>E</b> = ½ (4 − 2)² = ½ × 4 = <b>2</b></p>`},
- {step:"Backprop: output weight",key:"bp2",kind:"num",q:R`<p>\(h_1=\text{ReLU}(w_{11}x_1+w_{21}x_2)\), \(h_2=\text{ReLU}(w_{12}x_1+w_{22}x_2)\), \(o=W_1h_1+W_2h_2\), \(E=\frac12(y-o)^2\). x = (2, 1), y = 4, α = 0.25; \(w_{11}=1,w_{21}=0,w_{12}=-1,w_{22}=1,W_1=W_2=1\). Find \(\partial E/\partial W_1\) and the new \(W_1\).</p>`,ans:[-4,2],lab:["∂E/∂W₁","new W₁"],sol:R`<p><b>Step 1: the output's error signal</b> δₒ = −(y − o) = −(4 − 2) = −2.</p>
-<p><b>Step 2: slope for W₁</b> = δₒ × (what W₁ multiplies, h₁) = −2 × 2 = <b>−4</b>.</p>
-<p><b>Step 3: update</b> W₁ = W₁ − α × slope = 1 − 0.25 × (−4) = 1 + 1 = <b>2</b>.</p>
-<p>(The forward pass gave h₁ = 2, h₂ = 0, o = 2.)</p>`},
- {step:"Exam shape: hidden weights",key:"es2",kind:"num",q:R`<p>\(h_1=\text{ReLU}(w_{11}x_1+w_{21}x_2)\), \(h_2=\text{ReLU}(w_{12}x_1+w_{22}x_2)\), \(o=W_1h_1+W_2h_2\), \(E=\frac12(y-o)^2\). x = (2, 1), y = 4, α = 0.25; \(w_{11}=1,w_{21}=0,w_{12}=-1,w_{22}=1,W_1=W_2=1\). Find \(\partial E/\partial w_{11}\), \(\partial E/\partial w_{21}\), \(\partial E/\partial w_{12}\), and the new \(w_{11}\).</p>`,ans:[-4,-2,0,2],lab:["∂E/∂w₁₁","∂E/∂w₂₁","∂E/∂w₁₂","new w₁₁"],sol:R`<p>(Forward pass: h₁ = 2, h₂ = 0, o = 2, and the output error δₒ = −(4 − 2) = −2.)</p>
-<p><b>Step 1: error signal for h₁.</b> δ₁ = δₒ × W₁ (old, = 1) × ReLU's slope. h₁'s input was 2, positive, so ReLU's slope is 1. δ₁ = −2 × 1 × 1 = −2.</p>
-<p><b>Step 2: slopes for h₁'s two weights</b> = δ₁ × the input each one multiplies:<br>∂E/∂w₁₁ = −2 × x₁ (2) = <b>−4</b><br>∂E/∂w₂₁ = −2 × x₂ (1) = <b>−2</b></p>
-<p><b>Step 3: h₂'s weights.</b> h₂'s input was −1, negative, so ReLU's slope there is 0. Everything multiplied by 0 is 0: ∂E/∂w₁₂ = <b>0</b>.</p>
-<p><b>Step 4: update</b> w₁₁ = 1 − 0.25 × (−4) = <b>2</b>.</p>`},
- {step:"Exam shape",key:"es1",kind:"num",q:R`<p>Sigmoid neuron, w = [0, 0], x = [1, 2], y = 1, α = 1, \(E=\frac12(y-f)^2\). Find f, then the new \(w_1,w_2\).</p>`,ans:[0.5,0.125,0.25],lab:["f","w₁","w₂"],sol:R`<p><b>Step 1: forward.</b> z = 0·1 + 0·2 = 0, so f = σ(0) = <b>0.5</b>.</p>
-<p><b>Step 2: error signal.</b> δ = −(y − f) × f(1 − f) = −(1 − 0.5) × 0.5 × 0.5 = −0.125. (f(1 − f) is the sigmoid's slope.)</p>
-<p><b>Step 3: slope for each weight</b> = δ × its input: w₁: −0.125 × 1 = −0.125; w₂: −0.125 × 2 = −0.25.</p>
-<p><b>Step 4: update</b> w = w − α × slope:<br>w₁ = 0 − 1 × (−0.125) = <b>0.125</b><br>w₂ = 0 − 1 × (−0.25) = <b>0.25</b></p>`}
+ {step:"Backprop: output weight",key:"bp2",kind:"num",q:R`<p>\(h_1=\text{ReLU}(w_{11}x_1+w_{21}x_2)\), \(h_2=\text{ReLU}(w_{12}x_1+w_{22}x_2)\), \(o=W_1h_1+W_2h_2\), \(E=\frac12(y-o)^2\). x = (2, 1), y = 4, α = 0.25; \(w_{11}=1,w_{21}=0,w_{12}=-1,w_{22}=1,W_1=W_2=1\). Find \(\partial E/\partial W_1\) and the new \(W_1\).</p>`,ans:[-4,2],lab:["∂E/∂W₁","new W₁"],sol:R`<p>(Forward pass first: h₁ = ReLU(1·2 + 0·1) = 2, h₂ = ReLU(−1·2 + 1·1) = ReLU(−1) = 0, o = 1·2 + 1·0 = 2.)</p>
+<p><b>Chain rule:</b> W₁ affects E only through o, so ∂E/∂W₁ = (∂E/∂o) × (∂o/∂W₁).</p>
+<p><b>Step 1, ∂E/∂o:</b> the slope of ½(y − o)² with respect to o is −(y − o) = −(4 − 2) = −2. Call this δₒ, the output's error signal.</p>
+<p><b>Step 2, ∂o/∂W₁:</b> o = W₁h₁ + W₂h₂, so changing W₁ changes o by h₁ = 2.</p>
+<p><b>Step 3, multiply:</b> ∂E/∂W₁ = −2 × 2 = <b>−4</b>.</p>
+<p><b>Step 4, update:</b> W₁ = W₁ − α × slope = 1 − 0.25 × (−4) = 1 + 1 = <b>2</b>.</p>`},
+ {step:"Exam shape: hidden weights",key:"es2",kind:"num",q:R`<p>\(h_1=\text{ReLU}(w_{11}x_1+w_{21}x_2)\), \(h_2=\text{ReLU}(w_{12}x_1+w_{22}x_2)\), \(o=W_1h_1+W_2h_2\), \(E=\frac12(y-o)^2\). x = (2, 1), y = 4, α = 0.25; \(w_{11}=1,w_{21}=0,w_{12}=-1,w_{22}=1,W_1=W_2=1\). Find \(\partial E/\partial w_{11}\), \(\partial E/\partial w_{21}\), \(\partial E/\partial w_{12}\), and the new \(w_{11}\).</p>`,ans:[-4,-2,0,2],lab:["∂E/∂w₁₁","∂E/∂w₂₁","∂E/∂w₁₂","new w₁₁"],sol:R`<p>(Forward pass first: h₁ = ReLU(1·2 + 0·1) = 2, h₂ = ReLU(−1·2 + 1·1) = ReLU(−1) = 0, o = 2. The output error δₒ = −(y − o) = −(4 − 2) = −2.)</p>
+<p><b>Chain rule:</b> w₁₁ changes h₁'s input sum, which changes h₁, which changes o, which changes E. Multiply the slope of every link:</p>
+<p>∂E/∂w₁₁ = δₒ × W₁ × (ReLU's slope at h₁'s sum) × x₁</p>
+<p><b>Step 1, error at h₁:</b> δ₁ = δₒ × W₁ × ReLU's slope. h₁'s sum was 2, which is positive, so ReLU's slope there is 1. δ₁ = −2 × 1 × 1 = −2.</p>
+<p><b>Step 2, h₁'s two weights:</b> multiply δ₁ by the input each weight multiplies:<br>∂E/∂w₁₁ = −2 × x₁ (= 2) = <b>−4</b><br>∂E/∂w₂₁ = −2 × x₂ (= 1) = <b>−2</b></p>
+<p><b>Step 3, h₂'s weights:</b> h₂'s sum was −1, which is negative, so ReLU is flat there (slope 0). Anything times 0 is 0: ∂E/∂w₁₂ = <b>0</b>.</p>
+<p><b>Step 4, update:</b> w₁₁ = 1 − 0.25 × (−4) = <b>2</b>.</p>`},
+ {step:"Exam shape",key:"es1",kind:"num",q:R`<p>A sigmoid neuron computes z = w·x, then f = σ(z) = 1 ÷ (1 + e^(−z)). Error \(E=\frac12(y-f)^2\). Update: new w = w − α × ∂E/∂w.</p>
+<p>w = [0, 0], x = [1, 2], y = 1, α = 1. Find f, then the new \(w_1\) and \(w_2\).</p>`,ans:[0.5,0.125,0.25],lab:["f","w₁","w₂"],sol:R`<p><b>Step 1, forward:</b> z = 0·1 + 0·2 = 0, so f = σ(0) = 1/(1 + 1) = <b>0.5</b>.</p>
+<p><b>Step 2, chain rule:</b> ∂E/∂wᵢ = (∂E/∂f) × (∂f/∂z) × (∂z/∂wᵢ)</p>
+<p>∂E/∂f = −(y − f) = −(1 − 0.5) = −0.5<br>∂f/∂z = f(1 − f) = 0.5 × 0.5 = 0.25 (this is the sigmoid's slope)<br>∂z/∂wᵢ = xᵢ</p>
+<p>The first two multiply to δ = −0.5 × 0.25 = −0.125.</p>
+<p><b>Step 3, slope for each weight</b> = δ × its input:<br>w₁: −0.125 × 1 = −0.125<br>w₂: −0.125 × 2 = −0.25</p>
+<p><b>Step 4, update</b> (w − α × slope):<br>w₁ = 0 − 1 × (−0.125) = <b>0.125</b><br>w₂ = 0 − 1 × (−0.25) = <b>0.25</b></p>`}
 ]},
 cnn:{learn:R`<p class="idea"><b>The big idea:</b> a fully connected layer on an image needs a weight for every pixel times every neuron, which explodes as images grow. A convolutional layer uses one small block of weights, a <i>filter</i>, and slides it over the whole image. Pooling then shrinks the result.</p>
 <p><b>Two tricks</b> (slides): <i>local connections</i> (each output looks at a small patch) and <i>weight sharing</i> (every position uses the same filter).</p>
@@ -1033,30 +1136,39 @@ cnn:{learn:R`<p class="idea"><b>The big idea:</b> a fully connected layer on an 
 <p><b>Working backwards from a pooled map</b> (Practice 2): each output is the max of its 2×2 block, so every block of a possible input must contain that value and nothing bigger.</p>`,
 exam:R`Q4 on both. Output size with the stride formula, a stride-2 convolution with bias and ReLU, max pooling, filter dimensions and parameter counts, sizes through a LeNet-style stack, and which inputs could have produced a pooled map.`,
 warm:[
- {step:"One position",kind:"num",q:R`<p>Patch [[1, 2], [0, 3]], filter [[1, 0], [0, 1]], bias 0. Output?</p>`,ans:[4],sol:R`<p>Lay the filter on the patch and multiply the numbers in the same spot, then add:</p>
+ {step:"One position",kind:"num",q:R`<p>A convolution <b>filter</b> is a small grid of weights. Lay it on a patch of the image the same size, multiply the numbers in matching spots, add them all, then add the bias.</p>
+<p>Patch [[1, 2], [0, 3]], filter [[1, 0], [0, 1]], bias 0. Output?</p>`,ans:[4],sol:R`<p>Lay the filter on the patch and multiply the numbers in the same spot, then add:</p>
 <p>top-left 1×1 = 1, top-right 2×0 = 0, bottom-left 0×0 = 0, bottom-right 3×1 = 3.</p>
 <p>1 + 0 + 0 + 3 = <b>4</b> (plus bias 0).</p>`},
- {step:"Bias and ReLU",kind:"num",q:R`<p>The sum is 4 and the bias is −5. Output after ReLU?</p>`,ans:[0],sol:R`<p>Add the bias: 4 + (−5) = −1.</p>
+ {step:"Bias and ReLU",kind:"num",q:R`<p>After a filter's multiply-and-add, the bias is added, then ReLU(z) = max(0, z) is applied.</p>
+<p>The filter's sum is 4 and the bias is −5. What is the output after ReLU?</p>`,ans:[0],sol:R`<p>Add the bias: 4 + (−5) = −1.</p>
 <p>ReLU turns negatives into 0: ReLU(−1) = <b>0</b>.</p>`},
- {step:"Count positions",kind:"num",q:R`<p>5×5 image, 3×3 filter, stride 1, no padding. Side length of the feature map?</p>`,ans:[3],sol:R`<p>Slide the 3-wide filter across 5 columns, one step at a time. It can start at column 1, 2 or 3; starting at 4 would hang off the edge.</p>
+ {step:"Count positions",kind:"num",q:R`<p>A filter slides across the image one pixel at a time (stride 1). With no padding, it must stay fully inside the image. Each place it fits gives one output number, and these outputs form the <b>feature map</b>.</p>
+<p>5×5 image, 3×3 filter. What is the side length of the feature map?</p>`,ans:[3],sol:R`<p>Slide the 3-wide filter across 5 columns, one step at a time. It can start at column 1, 2 or 3; starting at 4 would hang off the edge.</p>
 <p>That's 3 positions across, and likewise 3 down: <b>3</b>×3. (Shortcut: 5 − 3 + 1 = 3.)</p>`},
- {step:"Max pool",kind:"num",q:R`<p>2×2 max pool (stride 2) of \(\begin{bmatrix}1&1&2&4\\5&6&7&8\\3&2&1&0\\1&2&3&4\end{bmatrix}\). Give the 2×2 result row by row.</p>`,ans:[6,8,3,4],lab:["top-left","top-right","bottom-left","bottom-right"],sol:R`<p>Cut the 4×4 into four 2×2 blocks and keep the biggest number in each:</p>
+ {step:"Max pool",kind:"num",q:R`<p><b>2×2 max pooling with stride 2</b> cuts the grid into separate 2×2 blocks and keeps only the biggest number in each block.</p>
+<p>Pool \(\begin{bmatrix}1&1&2&4\\5&6&7&8\\3&2&1&0\\1&2&3&4\end{bmatrix}\). Give the 2×2 result row by row.</p>`,ans:[6,8,3,4],lab:["top-left","top-right","bottom-left","bottom-right"],sol:R`<p>Cut the 4×4 into four 2×2 blocks and keep the biggest number in each:</p>
 <p>top-left block 1, 1, 5, 6 → <b>6</b><br>top-right block 2, 4, 7, 8 → <b>8</b><br>bottom-left block 3, 2, 1, 2 → <b>3</b><br>bottom-right block 1, 0, 3, 4 → <b>4</b></p>`},
- {step:"Filter depth",kind:"num",q:R`<p>Parameters of one 3×3 filter on an RGB image, bias included?</p>`,ans:[28],sol:R`<p>An RGB image has 3 layers (red, green, blue), so the filter needs a 3×3 grid for each: 3 × 3 × 3 = 27 weights.</p>
+ {step:"Filter depth",kind:"num",q:R`<p>An RGB image has 3 <b>channels</b> (red, green, blue), and a filter always covers every channel of its input.</p>
+<p>How many parameters does one 3×3 filter on an RGB image have, bias included?</p>`,ans:[28],sol:R`<p>An RGB image has 3 layers (red, green, blue), so the filter needs a 3×3 grid for each: 3 × 3 × 3 = 27 weights.</p>
 <p>Plus 1 bias: <b>28</b>.</p>`},
  {step:"Feature maps",kind:"mc",q:R`<p>64 filters give…</p>`,o:["1 map, 64 deep in weights","3 maps, one per color","64 times smaller maps","64 feature maps"],a:"D",sol:R`<p>Each filter slides over the image and makes its own output picture (a feature map).</p>
 <p>64 filters → <b>64 feature maps</b>.</p>`},
  {step:"Why share weights",kind:"mc",q:R`<p>Main reason for weight sharing?</p>`,o:["Far fewer parameters, and a pattern is detected wherever it appears","It makes images bigger","It removes the need for ReLU","It replaces softmax"],a:"A",sol:R`<p>"Sharing" means the same small filter is reused at every position of the image.</p>
 <p>So you only store one small filter (far fewer numbers than a weight per pixel), and it finds its pattern (say an edge) <b>wherever</b> in the image it appears.</p>`},
- {step:"Stride",key:"st1",kind:"num",q:R`<p>7×7 input, 3×3 filter, no padding. Output side with S = 1 and with S = 2.</p>`,ans:[5,3],lab:["S = 1","S = 2"],sol:R`<p>Formula: output side = (n − f) ÷ S + 1, with n = 7 (input), f = 3 (filter), S = stride (how far it jumps each move).</p>
+ {step:"Stride",key:"st1",kind:"num",q:R`<p>The <b>stride</b> S is how many pixels the filter jumps each move. Output side = (n − f) ÷ S + 1, where n is the input side and f the filter side.</p>
+<p>7×7 input, 3×3 filter, no padding. Find the output side with S = 1 and with S = 2.</p>`,ans:[5,3],lab:["S = 1","S = 2"],sol:R`<p>Formula: output side = (n − f) ÷ S + 1, with n = 7 (input), f = 3 (filter), S = stride (how far it jumps each move).</p>
 <p>S = 1: (7 − 3) ÷ 1 + 1 = <b>5</b><br>S = 2: (7 − 3) ÷ 2 + 1 = 2 + 1 = <b>3</b> (the filter sits at columns 1, 3, 5)</p>`},
- {step:"Layer parameters",key:"pp1",kind:"num",q:R`<p>16×16×3 input, 10 filters of 3×3, stride 1, one bias each. Parameters per filter, in the layer, and the output side length.</p>`,ans:[28,280,14],lab:["per filter","layer","output side"],sol:R`<p><b>Per filter:</b> 3×3 on a 3-deep input = 3 × 3 × 3 = 27 weights, + 1 bias = <b>28</b>.</p>
+ {step:"Layer parameters",key:"pp1",kind:"num",q:R`<p>16×16×3 input (3 channels). 10 filters of 3×3 (each covers all 3 channels), stride 1, no padding, one bias per filter.</p>
+<p>Find the parameters per filter, the parameters in the whole layer, and the output side length.</p>`,ans:[28,280,14],lab:["per filter","layer","output side"],sol:R`<p><b>Per filter:</b> 3×3 on a 3-deep input = 3 × 3 × 3 = 27 weights, + 1 bias = <b>28</b>.</p>
 <p><b>Layer:</b> 10 filters × 28 = <b>280</b>.</p>
 <p><b>Output side:</b> (16 − 3) ÷ 1 + 1 = <b>14</b>.</p>`},
- {step:"Exam shape: a stack",key:"es2",kind:"num",q:R`<p>32×32×1 → conv 8 filters 5×5 (S 1) → pool 2×2 (S 2) → conv 16 filters 3×3 (S 1) → pool 2×2 (S 2) → flatten. Side after each of the four layers, and the flattened length.</p>`,ans:[28,14,12,6,576],lab:["conv1","pool1","conv2","pool2","flatten"],sol:R`<p>Use (n − f) ÷ S + 1 at each layer. Pooling 2×2 with stride 2 just halves the side.</p>
+ {step:"Exam shape: a stack",key:"es2",kind:"num",q:R`<p>Output side = (n − f) ÷ S + 1, where n is the input side, f the filter side and S the stride. Flatten turns the final maps into one long list of numbers.</p>
+<p>32×32×1 → conv 8 filters 5×5 (S 1) → pool 2×2 (S 2) → conv 16 filters 3×3 (S 1) → pool 2×2 (S 2) → flatten. Give the side after each of the four layers, and the flattened length.</p>`,ans:[28,14,12,6,576],lab:["conv1","pool1","conv2","pool2","flatten"],sol:R`<p>Use (n − f) ÷ S + 1 at each layer. Pooling 2×2 with stride 2 just halves the side.</p>
 <p>conv1: (32 − 5) ÷ 1 + 1 = <b>28</b><br>pool1: 28 ÷ 2 = <b>14</b><br>conv2: (14 − 3) ÷ 1 + 1 = <b>12</b><br>pool2: 12 ÷ 2 = <b>6</b></p>
 <p><b>Flatten:</b> the last layer is 6 × 6, and there are 16 maps (one per filter in conv2). 6 × 6 × 16 = <b>576</b> numbers.</p>`},
- {step:"Exam shape",key:"es1",kind:"num",q:R`<p>Input rows [3,0,1,2], [1,2,0,1], [0,1,4,0], [2,0,1,3]; filter [[1,0],[0,1]], bias −2, then ReLU. Find the top-left output, the center output, and the top-right block of a 2×2 max pool on the input.</p>`,ans:[3,4,2],lab:["top-left","center","pool top-right"],sol:R`<p>The filter [[1,0],[0,1]] means: add the top-left and bottom-right of each 2×2 patch.</p>
+ {step:"Exam shape",key:"es1",kind:"num",q:R`<p>Input rows [3,0,1,2], [1,2,0,1], [0,1,4,0], [2,0,1,3]. A 2×2 filter [[1,0],[0,1]] slides with stride 1 and no padding; each output = (multiply matching spots, add) + bias −2, then ReLU.</p>
+<p>Find the top-left output, the center output, and the top-right block of a 2×2 max pool (stride 2) on the input.</p>`,ans:[3,4,2],lab:["top-left","center","pool top-right"],sol:R`<p>The filter [[1,0],[0,1]] means: add the top-left and bottom-right of each 2×2 patch.</p>
 <p><b>Top-left output:</b> patch rows 1–2, columns 1–2 = [3, 0 / 1, 2]. 3 + 2 = 5, plus bias −2 = 3, ReLU → <b>3</b>.</p>
 <p><b>Center output:</b> the output is 3×3, so the center is the patch at rows 2–3, columns 2–3 = [2, 0 / 1, 4]. 2 + 4 = 6, minus 2 = 4, ReLU → <b>4</b>.</p>
 <p><b>Pool, top-right:</b> the input's top-right 2×2 block (rows 1–2, columns 3–4) = 1, 2, 0, 1. Biggest = <b>2</b>.</p>`}
@@ -1088,40 +1200,51 @@ attn:{learn:R`<p class="idea"><b>The big idea:</b> in self-attention every token
 <p><b>Reading heat maps:</b> each row is one query and is a probability distribution; dark cells are big weights; grey (above the diagonal) is masked. A head that's dark just left of the diagonal looks at the previous token; one dark in column 1 looks at the first token.</p>`,
 exam:R`Q5 on both, plus the position-encoding parts of Q1. The causal mask matrix, \(D_k=D/H\) and the shapes of \(QK^\top\) and the concatenated heads, a full masked head by hand (Q, K, V, scores, scaling, softmax with the e^x table, weighted sum), why we scale, hard vs soft attention, reading four heat maps, and what happens when \(W^{(q)}=W^{(k)}\).`,
 warm:[
- {step:"Raw score",kind:"num",q:R`<p>q = [1, 0], k = [1, 1]. q · k?</p>`,ans:[1],sol:R`<p>The score is the dot product: multiply matching entries, add.</p>
+ {step:"Raw score",kind:"num",q:R`<p>In attention, each token has a <b>query</b> q (what it's looking for) and a <b>key</b> k (what it offers). The raw score between two tokens is the dot product q·k: multiply matching entries and add.</p>
+<p>q = [1, 0], k = [1, 1]. q·k = ?</p>`,ans:[1],sol:R`<p>The score is the dot product: multiply matching entries, add.</p>
 <p>1×1 + 0×1 = <b>1</b>.</p>`},
- {step:"Weights",kind:"num",q:R`<p>Exponentials of the scaled scores are [1, 1, 2]. Attention weights?</p>`,ans:[0.25,0.25,0.5],lab:["a₁","a₂","a₃"],sol:R`<p>Softmax step: divide each by the total. Total = 1 + 1 + 2 = 4.</p>
+ {step:"Weights",kind:"num",q:R`<p>Attention turns scores into weights with softmax: take e^score for each, then divide each by their total.</p>
+<p>The e^score values are [1, 1, 2]. What are the attention weights?</p>`,ans:[0.25,0.25,0.5],lab:["a₁","a₂","a₃"],sol:R`<p>Softmax step: divide each by the total. Total = 1 + 1 + 2 = 4.</p>
 <p>1/4 = <b>0.25</b>, 1/4 = <b>0.25</b>, 2/4 = <b>0.5</b>.</p>`},
- {step:"Weighted sum",kind:"num",q:R`<p>Weights [0.25, 0.25, 0.5], values [2,0], [0,1], [2,1]. Output?</p>`,ans:[1.5,0.75],lab:["first","second"],sol:R`<p>Multiply each value vector by its weight, then add them up:</p>
+ {step:"Weighted sum",kind:"num",q:R`<p>The attention output is the weighted sum of the <b>value</b> vectors: multiply each value vector by its weight, then add them.</p>
+<p>Weights [0.25, 0.25, 0.5], values [2, 0], [0, 1], [2, 1]. Output?</p>`,ans:[1.5,0.75],lab:["first","second"],sol:R`<p>Multiply each value vector by its weight, then add them up:</p>
 <p>0.25 × [2, 0] = [0.5, 0]<br>0.25 × [0, 1] = [0, 0.25]<br>0.5 × [2, 1] = [1, 0.5]</p>
 <p>Add: [0.5 + 0 + 1, 0 + 0.25 + 0.5] = <b>[1.5, 0.75]</b>.</p>`},
  {step:"Why √D_k",kind:"mc",q:R`<p>Why divide the scores by \(\sqrt{D_k}\)?</p>`,o:["To make them integers","Large dot products make softmax nearly one-hot and gradients vanish","To make D_q equal D_k","To add position information"],a:"B",sol:R`<p>Dot products of long vectors get big. Softmax of big numbers puts almost all the weight on the biggest one (nearly 1, the rest nearly 0).</p>
 <p>Then small changes barely change the output, so the gradients are almost 0 and learning stalls. Dividing by \(\sqrt{D_k}\) shrinks the scores back to a normal size. Answer: <b>B</b>.</p>`},
- {step:"Causal mask",kind:"mc",q:R`<p>Decoder, 5 tokens. Token 3 attends to…</p>`,o:["token 3 only","tokens 3, 4, 5","tokens 1, 2, 3","all five"],a:"C",sol:R`<p>A decoder writes left to right, so a token may only look at itself and the tokens <b>before</b> it, never ahead (that would be peeking at the answer).</p>
+ {step:"Causal mask",kind:"mc",q:R`<p>A decoder writes text left to right and uses a <b>causal mask</b>. In a decoder with 5 tokens, which tokens does token 3 attend to?</p>`,o:["token 3 only","tokens 3, 4, 5","tokens 1, 2, 3","all five"],a:"C",sol:R`<p>A decoder writes left to right, so a token may only look at itself and the tokens <b>before</b> it, never ahead (that would be peeking at the answer).</p>
 <p>Token 3 → tokens <b>1, 2, 3</b>.</p>`},
  {step:"Positions",kind:"mc",q:R`<p>How is the position vector combined with the token embedding?</p>`,o:["Added: same length","Concatenated: twice as long","Multiplied entry by entry","Used only in the LM head"],a:"A",sol:R`<p>The position vector is <b>added</b> to the word's vector, entry by entry. Both have the same length, so the result is still that length and nothing later has to change size.</p>`},
- {step:"Heads",kind:"num",q:R`<p>D = 768, H = 16. \(D_k\)?</p>`,ans:[48],sol:R`<p>The D numbers are split evenly between the H heads: \(D_k=D/H\).</p>
+ {step:"Heads",kind:"num",q:R`<p><b>Multi-head attention</b> splits the embedding size D evenly across H heads; each head works with \(D_k=D/H\) numbers.</p>
+<p>D = 768, H = 16. \(D_k\) = ?</p>`,ans:[48],sol:R`<p>The D numbers are split evenly between the H heads: \(D_k=D/H\).</p>
 <p>768 ÷ 16 = <b>48</b>.</p>`},
- {step:"Parameters",kind:"num",q:R`<p>Per-layer parameters \(12D^2\) for D = 64?</p>`,ans:[49152],sol:R`<p>Put D = 64 into 12D²:</p>
+ {step:"Parameters",kind:"num",q:R`<p>A transformer layer has about \(12D^2\) parameters, where D is the embedding size (numbers per token).</p>
+<p>How many parameters for D = 64?</p>`,ans:[49152],sol:R`<p>Put D = 64 into 12D²:</p>
 <p>64² = 4,096. 12 × 4,096 = <b>49,152</b>.</p>`},
- {step:"Shapes",key:"sh1",kind:"num",q:R`<p>D = 256, H = 4, N = 10 tokens. \(D_k\), the number of entries in one head's \(QK^\top\), and the width of the concatenated heads.</p>`,ans:[64,100,256],lab:["D_k","entries of QKᵀ","concat width"],sol:R`<p><b>D_k</b> = D ÷ H = 256 ÷ 4 = <b>64</b>.</p>
+ {step:"Shapes",key:"sh1",kind:"num",q:R`<p>Embedding size D = 256, H = 4 heads (each with \(D_k=D/H\)), N = 10 tokens. \(QK^\top\) holds one score for every (query token, key token) pair. Each head outputs N × \(D_k\), and the heads are concatenated side by side.</p>
+<p>Find \(D_k\), the number of entries in one head's \(QK^\top\), and the width of the concatenated heads.</p>`,ans:[64,100,256],lab:["D_k","entries of QKᵀ","concat width"],sol:R`<p><b>D_k</b> = D ÷ H = 256 ÷ 4 = <b>64</b>.</p>
 <p><b>QKᵀ</b> has one score for every (query token, key token) pair: N × N = 10 × 10 = <b>100</b> entries.</p>
 <p><b>Concatenated heads:</b> 4 heads, each 64 wide, side by side: 4 × 64 = <b>256</b> (back to D).</p>`},
- {step:"Table softmax",key:"sm1",kind:"num",q:R`<p>Query 3 of a decoder has scaled scores [0, 2.12, 1.41]. Using e^0 = 1, e^2.12 ≈ 8, e^1.41 ≈ 4, its weights?</p>`,ans:[1/13,8/13,4/13],lab:["a₁","a₂","a₃"],sol:R`<p><b>Step 1: turn each score into e^score</b> using the given values: [1, 8, 4].</p>
+ {step:"Table softmax",key:"sm1",kind:"num",q:R`<p>Softmax: e^score for each, then divide each by their total. In a decoder, query 3 sees tokens 1, 2 and 3.</p>
+<p>Query 3's scaled scores are [0, 2.12, 1.41]. Using e^0 = 1, e^2.12 ≈ 8 and e^1.41 ≈ 4, what are its weights?</p>`,ans:[1/13,8/13,4/13],lab:["a₁","a₂","a₃"],sol:R`<p><b>Step 1: turn each score into e^score</b> using the given values: [1, 8, 4].</p>
 <p><b>Step 2: total</b> = 1 + 8 + 4 = 13.</p>
 <p><b>Step 3: divide each by the total:</b> <b>1/13, 8/13, 4/13</b>.</p>`},
- {step:"Hard or soft",key:"hs1",kind:"mc",q:R`<p>Which row is valid <b>soft</b> attention for query 2 of a decoder with 3 tokens?</p>`,o:["[0, 1, 0]","[0.5, 0.5, 0]","[0.4, 0.4, 0.2]","[0.6, 0.6, 0]"],a:"B",sol:R`<p>A valid <b>soft</b> row for query 2 needs all three of:</p>
+ {step:"Hard or soft",key:"hs1",kind:"mc",q:R`<p><b>Soft</b> attention spreads weights over tokens: every weight is 0 or more, and they add to 1. <b>Hard</b> attention puts all the weight (1) on a single token. A decoder can't look at later tokens.</p>
+<p>Which row is valid <b>soft</b> attention for query 2 of a decoder with 3 tokens?</p>`,o:["[0, 1, 0]","[0.5, 0.5, 0]","[0.4, 0.4, 0.2]","[0.6, 0.6, 0]"],a:"B",sol:R`<p>A valid <b>soft</b> row for query 2 needs all three of:</p>
 <p>(a) every weight 0 or more, (b) they add up to 1, (c) 0 on token 3, because a decoder can't look ahead.</p>
 <p>• [0, 1, 0]: all weight on one token. That's <i>hard</i> attention, not soft. ✘<br>
 • [0.5, 0.5, 0]: adds to 1, nothing on token 3. ✔<br>
 • [0.4, 0.4, 0.2]: puts 0.2 on token 3, a future token. ✘<br>
 • [0.6, 0.6, 0]: adds to 1.2, not 1. ✘</p>`},
- {step:"Shared W",key:"sy1",kind:"mc",q:R`<p>If \(W^{(q)}=W^{(k)}\), the score matrix is…</p>`,o:["diagonal","symmetric: n→m scores the same as m→n","all zeros","already masked"],a:"B",sol:R`<p>The score from n to m is \(q_n\cdot k_m\). If the same matrix makes both queries and keys, then q and k are the same vector for each token, so n→m and m→n compute the same dot product.</p>
+ {step:"Shared W",key:"sy1",kind:"mc",q:R`<p>Each token's query is \(q=xW^{(q)}\) and its key is \(k=xW^{(k)}\). The score from token n to token m is \(q_n\cdot k_m\).</p>
+<p>If \(W^{(q)}=W^{(k)}\), the score matrix is…</p>`,o:["diagonal","symmetric: n→m scores the same as m→n","all zeros","already masked"],a:"B",sol:R`<p>The score from n to m is \(q_n\cdot k_m\). If the same matrix makes both queries and keys, then q and k are the same vector for each token, so n→m and m→n compute the same dot product.</p>
 <p>Same score both ways = <b>symmetric</b>. That's bad, because "it" looking for "course" shouldn't score the same as "course" looking for "it".</p>`},
- {step:"Exam shape: one head",key:"es2",kind:"num",q:R`<p>Decoder, query 2 sees keys 1 and 2 with scaled scores [1.41, 0.71]; \(v_1=[3,0]\), \(v_2=[0,6]\). Weights (use e^1.41 ≈ 4, e^0.71 ≈ 2) and \(y_2\).</p>`,ans:[2/3,1/3,2,2],lab:["a₁","a₂","y₂ first","y₂ second"],sol:R`<p><b>Step 1: e^score</b> from the given values: [4, 2].</p>
+ {step:"Exam shape: one head",key:"es2",kind:"num",q:R`<p>Softmax the scores (e^score, divide by the total), then output = weights × value vectors, added up.</p>
+<p>Decoder, query 2 sees keys 1 and 2 with scaled scores [1.41, 0.71]; \(v_1=[3,0]\), \(v_2=[0,6]\). Find the weights (use e^1.41 ≈ 4, e^0.71 ≈ 2) and \(y_2\).</p>`,ans:[2/3,1/3,2,2],lab:["a₁","a₂","y₂ first","y₂ second"],sol:R`<p><b>Step 1: e^score</b> from the given values: [4, 2].</p>
 <p><b>Step 2: divide by the total (6):</b> weights a₁ = 4/6 = <b>2/3</b>, a₂ = 2/6 = <b>1/3</b>.</p>
 <p><b>Step 3: weighted sum of the values:</b><br>⅔ × [3, 0] = [2, 0]<br>⅓ × [0, 6] = [0, 2]<br>Add: y₂ = <b>[2, 2]</b>.</p>`},
- {step:"Exam shape",key:"es1",kind:"num",q:R`<p>Weights for token 3 are [0.25, 0.25, 0.5]; values \(v_1=[4,0],v_2=[0,4],v_3=[2,2]\). Find \(y_3\).</p>`,ans:[2,2],lab:["first","second"],sol:R`<p>Multiply each value by its weight, then add:</p>
+ {step:"Exam shape",key:"es1",kind:"num",q:R`<p>The attention output is the weighted sum of the value vectors: each value times its weight, then add.</p>
+<p>The weights for token 3 are [0.25, 0.25, 0.5]; values \(v_1=[4,0]\), \(v_2=[0,4]\), \(v_3=[2,2]\). Find \(y_3\).</p>`,ans:[2,2],lab:["first","second"],sol:R`<p>Multiply each value by its weight, then add:</p>
 <p>0.25 × [4, 0] = [1, 0]<br>0.25 × [0, 4] = [0, 1]<br>0.5 × [2, 2] = [1, 1]</p>
 <p>Add: y₃ = <b>[2, 2]</b>.</p>`}
 ]},
@@ -1154,40 +1277,57 @@ llm:{learn:R`<p class="idea"><b>The big idea:</b> a large language model is a tr
 <p><b>Pretraining targets</b> are the inputs shifted left by one: for inputs &lt;s&gt;, students, love, data the targets are students, love, data, science. The causal mask is still needed in training: without it each position could just look at the next token, its own answer.</p>`,
 exam:R`Q6 on both, plus Practice 2 Q5 Part B. Greedy, sampling with a random number, top-k, top-p, beam search with B = 2, temperature with the e^x table, perplexity of two models, which architecture fits a task, the pretraining targets, and true/false on decoding rules.`,
 warm:[
- {step:"Greedy",kind:"mc",q:R`<p>happy 0.212, sad 0.210, excited 0.121. Greedy picks…</p>`,o:["sad","excited","happy","a random one"],a:"C",sol:R`<p>Greedy always picks the single most likely token. The biggest is happy (0.212). Answer: <b>happy</b>.</p>`},
- {step:"Top-k",kind:"num",q:R`<p>[0.5, 0.3, 0.2], k = 2. Renormalized probabilities of the two kept?</p>`,ans:[0.625,0.375],lab:["first","second"],sol:R`<p><b>Step 1:</b> keep only the top k = 2: 0.5 and 0.3. Drop 0.2.</p>
+ {step:"Greedy",kind:"mc",q:R`<p>happy 0.212, sad 0.210, excited 0.121. Greedy picks…</p>`,o:["sad","excited","happy","a random one"],a:"C",sol:R`<p><b>Greedy decoding</b> always picks the single most likely next token, with no randomness.</p>
+<p>The biggest probability is happy (0.212), so it picks <b>happy</b>, even though sad (0.210) is almost as likely.</p>`},
+ {step:"Top-k",kind:"num",q:R`<p><b>Top-k sampling</b> keeps only the k most likely tokens, then rescales (<b>renormalizes</b>) their probabilities so they add to 1.</p>
+<p>Probabilities [0.5, 0.3, 0.2], k = 2. What are the renormalized probabilities of the two tokens kept?</p>`,ans:[0.625,0.375],lab:["first","second"],sol:R`<p><b>Step 1:</b> keep only the top k = 2: 0.5 and 0.3. Drop 0.2.</p>
 <p><b>Step 2:</b> they now add to 0.8, not 1, so divide each by 0.8:</p>
 <p>0.5 ÷ 0.8 = <b>0.625</b>, 0.3 ÷ 0.8 = <b>0.375</b>.</p>`},
- {step:"Top-p",kind:"num",q:R`<p>[0.5, 0.3, 0.2], p = 0.75. How many kept?</p>`,ans:[2],sol:R`<p>Top-p keeps the most likely tokens until their total reaches p.</p>
+ {step:"Top-p",kind:"num",q:R`<p><b>Top-p sampling</b> keeps the most likely tokens, biggest first, until their total reaches at least p.</p>
+<p>Probabilities [0.5, 0.3, 0.2], p = 0.75. How many tokens are kept?</p>`,ans:[2],sol:R`<p>Top-p keeps the most likely tokens until their total reaches p.</p>
 <p>Take 0.5: total 0.5, not yet 0.75. Add 0.3: total 0.8, now past 0.75, so stop.</p>
 <p>Kept: <b>2</b>.</p>`},
- {step:"Temperature",kind:"mc",q:R`<p>Going from T = 1 to T = 0.2…</p>`,o:["flattens the distribution","makes it uniform","changes the vocabulary","sharpens it toward the top tokens"],a:"D",sol:R`<p>Temperature divides the scores by T before the softmax. T = 0.2 multiplies them by 5, which makes the gaps between them much bigger.</p>
+ {step:"Temperature",kind:"mc",q:R`<p><b>Temperature</b> T divides the scores by T before the softmax. What happens going from T = 1 to T = 0.2?</p>`,o:["flattens the distribution","makes it uniform","changes the vocabulary","sharpens it toward the top tokens"],a:"D",sol:R`<p>Temperature divides the scores by T before the softmax. T = 0.2 multiplies them by 5, which makes the gaps between them much bigger.</p>
 <p>So the top tokens get even more of the probability: the distribution <b>sharpens</b>. (A high T would flatten it.)</p>`},
- {step:"Loss",kind:"num",q:R`<p>The true token had probability 1/4. Loss (3 decimals)?</p>`,ans:[Math.log(4)],sol:R`<p>Loss = −ln(chance given to the right token) = −ln(1/4) = ln 4 ≈ <b>1.386</b>.</p>`},
- {step:"Uniform perplexity",kind:"num",q:R`<p>A model is uniform over 50 tokens. Perplexity?</p>`,ans:[50],sol:R`<p>Perplexity means "how many tokens is the model choosing between, on average". If it spreads evenly over 50 tokens, that's exactly <b>50</b>.</p>
-<p>(Formula check: 1 ÷ (1/50) = 50.)</p>`},
- {step:"Families",kind:"mc",q:R`<p>BERT is…</p>`,o:["encoder-only","decoder-only","encoder-decoder","not a transformer"],a:"A",sol:R`<p>BERT reads the whole sentence in both directions to understand it; it doesn't write text. That's an <b>encoder-only</b> model.</p>
-<p>(GPT, which writes text, is decoder-only.)</p>`},
- {step:"Sampling",key:"sa1",kind:"mc",q:R`<p>A 0.4, B 0.3, C 0.2, D 0.1 in that order; r = 0.75. Which token?</p>`,o:["A","B","D","C"],a:"D",sol:R`<p>Line the tokens up on a ruler from 0 to 1, each taking a slice as wide as its chance:</p>
+ {step:"Loss",kind:"num",q:R`<p>The loss for one token = −ln(the probability the model gave the true token).</p>
+<p>The true token had probability 1/4. Loss (3 decimals)?</p>`,ans:[Math.log(4)],sol:R`<p>Loss = −ln(1/4). Since −ln(1/x) = ln x, that's ln 4 ≈ <b>1.386</b>.</p>
+<p>(Probability 1 would give loss 0; the lower the probability, the bigger the loss.)</p>`},
+ {step:"Uniform perplexity",kind:"num",q:R`<p><b>Perplexity</b> = 1 ÷ (the geometric average of the probabilities the model gave the true tokens). Lower is better.</p>
+<p>A model spreads its probability evenly over 50 tokens, so every token gets 1/50. What is its perplexity?</p>`,ans:[50],sol:R`<p>Every true token gets probability 1/50, so their average is also 1/50.</p>
+<p>Perplexity = 1 ÷ (1/50) = <b>50</b>.</p>
+<p>Meaning: perplexity is "how many tokens the model is choosing between, on average". Evenly over 50 → 50.</p>`},
+ {step:"Families",kind:"mc",q:R`<p>BERT is…</p>`,o:["encoder-only","decoder-only","encoder-decoder","not a transformer"],a:"A",sol:R`<p>The three transformer families:<br>
+<b>Encoder-only</b>: reads the whole input in both directions to understand it; writes no new text.<br>
+<b>Decoder-only</b>: writes text left to right, one token at a time (GPT).<br>
+<b>Encoder-decoder</b>: reads an input, then writes a different output (translation).</p>
+<p>BERT reads and understands but doesn't write, so it's <b>encoder-only</b>.</p>`},
+ {step:"Sampling",key:"sa1",kind:"mc",q:R`<p>To sample with a random number r between 0 and 1, lay the probabilities end to end from 0 to 1 in the order given, and pick the token whose slice contains r.</p>
+<p>A 0.4, B 0.3, C 0.2, D 0.1, in that order; r = 0.75. Which token?</p>`,o:["A","B","D","C"],a:"D",sol:R`<p>Line the tokens up on a ruler from 0 to 1, each taking a slice as wide as its chance:</p>
 <p>A: 0 to 0.4<br>B: 0.4 to 0.7<br>C: 0.7 to 0.9<br>D: 0.9 to 1</p>
 <p>r = 0.75 lands between 0.7 and 0.9, so it picks <b>C</b>.</p>`},
- {step:"Beam",key:"bm1",kind:"num",q:R`<p>Step 1: A 0.5, B 0.4. After A: x 0.4, y 0.3. After B: x 0.9, y 0.1. Probability of the sequence greedy returns, and of the best one beam search (B = 2) returns.</p>`,ans:[0.2,0.36],lab:["greedy","beam"],sol:R`<p><b>Greedy</b> takes the best at each step: A (0.5), then after A the best is x (0.4). Sequence Ax: 0.5 × 0.4 = <b>0.2</b>.</p>
+ {step:"Beam",key:"bm1",kind:"num",q:R`<p><b>Greedy</b> keeps only the best token at each step. <b>Beam search</b> with B = 2 keeps the 2 best partial sequences at each step. A sequence's probability is the product of its step probabilities.</p>
+<p>Step 1: A 0.5, B 0.4. After A: x 0.4, y 0.3. After B: x 0.9, y 0.1. Find the probability of the sequence greedy returns, and of the best one beam search returns.</p>`,ans:[0.2,0.36],lab:["greedy","beam"],sol:R`<p><b>Greedy</b> takes the best at each step: A (0.5), then after A the best is x (0.4). Sequence Ax: 0.5 × 0.4 = <b>0.2</b>.</p>
 <p><b>Beam (B = 2)</b> keeps the top 2 at step 1 (A and B), then tries every next word:</p>
 <p>Ax = 0.5 × 0.4 = 0.20<br>Ay = 0.5 × 0.3 = 0.15<br>Bx = 0.4 × 0.9 = 0.36<br>By = 0.4 × 0.1 = 0.04</p>
 <p>The best is Bx = <b>0.36</b>. Greedy missed it, because it threw B away at step 1.</p>`},
- {step:"Temperature",key:"tp1",kind:"num",q:R`<p>Scores [1.41, 0, 0]. Probability of the first token at T = 1 and at T = 0.5 (use e^1.41 ≈ 4, e^2.83 ≈ 16).</p>`,ans:[2/3,8/9],lab:["T = 1","T = 0.5"],sol:R`<p><b>T = 1:</b> e^score = [4, 1, 1] (e⁰ = 1). Total 6. First token: 4/6 = <b>2/3</b>.</p>
+ {step:"Temperature",key:"tp1",kind:"num",q:R`<p>Temperature T: divide the scores by T, then softmax (e^score, divide by the total).</p>
+<p>Scores [1.41, 0, 0]. Find the probability of the first token at T = 1 and at T = 0.5 (use e^1.41 ≈ 4, e^2.83 ≈ 16).</p>`,ans:[2/3,8/9],lab:["T = 1","T = 0.5"],sol:R`<p><b>T = 1:</b> e^score = [4, 1, 1] (e⁰ = 1). Total 6. First token: 4/6 = <b>2/3</b>.</p>
 <p><b>T = 0.5:</b> divide the scores by 0.5 (i.e. double them): [2.83, 0, 0]. e^score = [16, 1, 1]. Total 18. First token: 16/18 = <b>8/9</b>.</p>
 <p>The lower temperature gave the top token even more of the probability.</p>`},
- {step:"Which architecture",key:"ar1",kind:"mc",q:R`<p>Translate English to French; finish a sentence as you type; tag each word's part of speech.</p>`,o:["encoder-decoder; decoder; encoder","decoder; encoder; encoder-decoder","encoder; decoder; decoder","decoder; decoder; decoder"],a:"A",sol:R`<p>• Translate English → French: one input turned into a different output → <b>encoder-decoder</b>.<br>
-• Finish a sentence as you type: writes text one word at a time → <b>decoder</b>.<br>
-• Tag each word: understands the input, writes nothing new → <b>encoder</b>.</p>`},
- {step:"Exam shape: compare",key:"es2",kind:"num",q:R`<p>3 test tokens. Model A gives 1/2, 1/4, 1/8; model B gives 1/3 each. Perplexity of A and of B.</p>`,ans:[4,3],lab:["A","B"],sol:R`<p>Perplexity = 1 ÷ (multiply all the chances, then take the root for the number of tokens). Here there are 3 tokens, so the cube root.</p>
+ {step:"Which architecture",key:"ar1",kind:"mc",q:R`<p>Translate English to French; finish a sentence as you type; tag each word's part of speech.</p>`,o:["encoder-decoder; decoder; encoder","decoder; encoder; encoder-decoder","encoder; decoder; decoder","decoder; decoder; decoder"],a:"A",sol:R`<p>The three families: <b>encoder</b> reads and understands, but writes nothing new; <b>decoder</b> writes text left to right; <b>encoder-decoder</b> reads an input, then writes a different output.</p>
+<p>• Translate English → French: read English, write French → <b>encoder-decoder</b>.<br>
+• Finish a sentence as you type: keep writing the next word → <b>decoder</b>.<br>
+• Tag each word's part of speech: understand the input, one label per word, no new text → <b>encoder</b>.</p>`},
+ {step:"Exam shape: compare",key:"es2",kind:"num",q:R`<p>Perplexity = 1 ÷ (product of the probabilities)^(1/N), where N is the number of test tokens. Lower is better.</p>
+<p>3 test tokens. Model A gives them 1/2, 1/4, 1/8; model B gives 1/3 each. Find the perplexity of A and of B.</p>`,ans:[4,3],lab:["A","B"],sol:R`<p>Perplexity = 1 ÷ (multiply all the chances, then take the root for the number of tokens). Here there are 3 tokens, so the cube root.</p>
 <p><b>A:</b> ½ × ¼ × ⅛ = 1/64. Cube root of 64 = 4 → <b>4</b>.</p>
 <p><b>B:</b> ⅓ × ⅓ × ⅓ = 1/27. Cube root of 27 = 3 → <b>3</b>.</p>
 <p>Lower perplexity is better, so B is better.</p>`},
- {step:"Exam shape",key:"es1",kind:"num",q:R`<p>4 test tokens get probabilities 1/2, 1/8, 1/4, 1/4. Average loss (3 decimals) and perplexity?</p>`,ans:[Math.log(4),4],lab:["average loss","perplexity"],sol:R`<p><b>Step 1: multiply the chances.</b> ½ × ⅛ × ¼ × ¼ = 1/256.</p>
-<p><b>Step 2: perplexity</b> = 4th root of 256 (4 tokens) = <b>4</b>, since 4 × 4 × 4 × 4 = 256.</p>
-<p><b>Step 3: average loss</b> = ln(perplexity) = ln 4 ≈ <b>1.386</b>.</p>`}
+ {step:"Exam shape",key:"es1",kind:"num",q:R`<p>Loss per token = −ln(probability of the true token); average loss = the mean over tokens. Perplexity = 1 ÷ (product of the probabilities)^(1/N).</p>
+<p>4 test tokens get probabilities 1/2, 1/8, 1/4, 1/4. Find the average loss (3 decimals) and the perplexity.</p>`,ans:[Math.log(4),4],lab:["average loss","perplexity"],sol:R`<p><b>Step 1, multiply the probabilities:</b> ½ × ⅛ × ¼ × ¼ = 1/256.</p>
+<p><b>Step 2, perplexity:</b> (1/256)^(1/4) = 1/4, since 4 × 4 × 4 × 4 = 256. Then 1 ÷ (1/4) = <b>4</b>.</p>
+<p><b>Step 3, average loss:</b> the losses are ln 2, ln 8, ln 4, ln 4. Their sum is ln(2 × 8 × 4 × 4) = ln 256, and ÷ 4 gives ln 256 / 4 = ln 4 ≈ <b>1.386</b>.</p>
+<p>(Shortcut: average loss = ln(perplexity).)</p>`}
 ]}
 };
 
