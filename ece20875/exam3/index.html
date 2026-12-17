@@ -1102,29 +1102,58 @@ warm:[
 <p><b>h₂</b> = ReLU(−1·2 + 1·1) = ReLU(−1) = <b>0</b> (negative → 0)</p>
 <p><b>o</b> = 1·2 + 1·0 = <b>2</b></p>
 <p><b>E</b> = ½ (4 − 2)² = ½ × 4 = <b>2</b></p>`},
- {step:"Backprop: output weight",key:"bp2",kind:"num",q:R`<p>\(h_1=\text{ReLU}(w_{11}x_1+w_{21}x_2)\), \(h_2=\text{ReLU}(w_{12}x_1+w_{22}x_2)\), \(o=W_1h_1+W_2h_2\), \(E=\frac12(y-o)^2\). x = (2, 1), y = 4, α = 0.25; \(w_{11}=1,w_{21}=0,w_{12}=-1,w_{22}=1,W_1=W_2=1\). Find \(\partial E/\partial W_1\) and the new \(W_1\).</p>`,ans:[-4,2],lab:["∂E/∂W₁","new W₁"],sol:R`<p><b>Forward pass first.</b> h₁ = ReLU(1·2 + 0·1) = 2. h₂ = ReLU(−1·2 + 1·1) = ReLU(−1) = 0. o = 1·2 + 1·0 = 2.</p>
-<p><b>Step 1, the output's δ.</b> δₒ answers "if o went up by 1, how much would E change?" For \(E=\frac12(y-o)^2\) that is −(y − o) = −(4 − 2) = <b>−2</b>. It's negative because o (2) is below the target (4), so raising o would lower the error.</p>
-<p><b>Step 2, from δ to W₁'s slope.</b> o = W₁h₁ + W₂h₂, so raising W₁ by 1 raises o by h₁ = 2. The error then changes by δₒ × h₁ = −2 × 2 = <b>−4</b>. That is ∂E/∂W₁.</p>
-<p><b>Step 3, update.</b> W₁ = W₁ − α × slope = 1 − 0.25 × (−4) = 1 + 1 = <b>2</b>.</p>`},
- {step:"Exam shape: hidden weights",key:"es2",kind:"num",q:R`<p>\(h_1=\text{ReLU}(w_{11}x_1+w_{21}x_2)\), \(h_2=\text{ReLU}(w_{12}x_1+w_{22}x_2)\), \(o=W_1h_1+W_2h_2\), \(E=\frac12(y-o)^2\). x = (2, 1), y = 4, α = 0.25; \(w_{11}=1,w_{21}=0,w_{12}=-1,w_{22}=1,W_1=W_2=1\). Find \(\partial E/\partial w_{11}\), \(\partial E/\partial w_{21}\), \(\partial E/\partial w_{12}\), and the new \(w_{11}\).</p>`,ans:[-4,-2,0,2],lab:["∂E/∂w₁₁","∂E/∂w₂₁","∂E/∂w₁₂","new w₁₁"],sol:R`<p><b>What a δ is.</b> Each unit adds up its inputs into a <i>sum</i>, then applies its activation. Its δ answers: "if this unit's sum went up by 1, how much would the error E change?" Once you know a unit's δ, each weight going into it is one multiplication.</p>
-<p><b>Forward pass</b> (x₁ = 2, x₂ = 1):<br>h₁'s sum = w₁₁x₁ + w₂₁x₂ = 1·2 + 0·1 = 2 → h₁ = ReLU(2) = 2<br>h₂'s sum = w₁₂x₁ + w₂₂x₂ = −1·2 + 1·1 = −1 → h₂ = ReLU(−1) = 0<br>o = W₁h₁ + W₂h₂ = 1·2 + 1·0 = 2</p>
-<p><b>Step 1, the output's δ.</b> o has no activation, so δₒ = −(y − o) = −(4 − 2) = −2. (o is too low; raising it would lower the error.)</p>
-<p><b>Step 2, pass δ back to h₁:</b> δ₁ = δₒ × W₁ × (ReLU's slope at h₁'s sum).<br>
-• × W₁: o = W₁h₁ + …, so h₁ going up by 1 moves o by W₁ = 1. Use the <i>old</i> W₁ = 1, not the updated one.<br>
-• × ReLU's slope: h₁'s sum was 2, which is positive. There ReLU just passes the sum through, so the sum going up by 1 moves h₁ by 1 (slope 1).<br>
-δ₁ = −2 × 1 × 1 = <b>−2</b>.</p>
-<p><b>Step 3, h₁'s weights.</b> h₁'s sum = w₁₁x₁ + w₂₁x₂. Raising w₁₁ by 1 raises the sum by x₁ = 2; raising w₂₁ by 1 raises it by x₂ = 1. So each weight's slope = δ₁ × its input:<br>
-∂E/∂w₁₁ = −2 × 2 = <b>−4</b><br>∂E/∂w₂₁ = −2 × 1 = <b>−2</b></p>
-<p><b>Step 4, h₂'s weights.</b> h₂'s sum was −1, which is negative. ReLU gives 0 for any negative number, so nudging the sum (−1 → −0.99) leaves h₂ at 0: the slope is 0. δ₂ = δₒ × W₂ × 0 = 0, so ∂E/∂w₁₂ = 0 × x₁ = <b>0</b>. This input teaches h₂ nothing (a "dead" unit).</p>
-<p><b>Step 5, update.</b> w₁₁ = w₁₁ − α × slope = 1 − 0.25 × (−4) = <b>2</b>.</p>
-<p><b>The pattern:</b> δ(hidden) = δ(above) × weight between them × activation slope. Weight slope = δ of the unit it feeds × the input it multiplies.</p>`},
+ {step:"Backprop: output weight",key:"bp2",kind:"num",q:R`<p>\(h_1=\text{ReLU}(w_{11}x_1+w_{21}x_2)\), \(h_2=\text{ReLU}(w_{12}x_1+w_{22}x_2)\), \(o=W_1h_1+W_2h_2\), \(E=\frac12(y-o)^2\). x = (2, 1), y = 4, α = 0.25; \(w_{11}=1,w_{21}=0,w_{12}=-1,w_{22}=1,W_1=W_2=1\). Find \(\partial E/\partial W_1\) and the new \(W_1\).</p>`,ans:[-4,2],lab:["∂E/∂W₁","new W₁"],sol:R`<p><b>What the network is, in words.</b> Two inputs x₁ = 2, x₂ = 1. Each hidden unit multiplies the inputs by its own weights and adds them (its <b>sum</b>), then applies ReLU (negative → 0, positive stays). The output o = W₁h₁ + W₂h₂ has no ReLU. The error E = ½(y − o)² is 0 when o hits the target y = 4.<br>
+<b>What ∂E/∂(weight) asks:</b> if I raise this one weight by a tiny bit, how much does E change, per unit of raise?</p>
+<p><b>Forward pass (just plug in):</b><br>
+h₁'s sum = w₁₁x₁ + w₂₁x₂ = 1·2 + 0·1 = <b>2</b> → h₁ = ReLU(2) = <b>2</b><br>
+h₂'s sum = w₁₂x₁ + w₂₂x₂ = (−1)·2 + 1·1 = <b>−1</b> → h₂ = ReLU(−1) = <b>0</b><br>
+o = W₁h₁ + W₂h₂ = 1·2 + 1·0 = <b>2</b>, and E = ½(4 − 2)² = <b>2</b>. The output is too low.</p>
+<p><b>The output's δ</b> ("if o goes up by 1, how much does E change?"): for E = ½(y − o)² the rule is δₒ = −(y − o) = −(4 − 2) = <b>−2</b>.<br>
+Check with numbers: o = 2.01 gives E = ½(1.99)² = 1.98005, a drop of about 0.02 for a raise of 0.01 → rate −2. ✔ Negative = raising o lowers the error.</p>
+<p><b>W₁'s slope: follow the chain from W₁ to E.</b><br>
+• W₁ → o: o = W₁h₁ + …, so raising W₁ by 1 raises o by <b>h₁ = 2</b>.<br>
+• o → E: each +1 on o changes E by <b>δₒ = −2</b>.<br>
+Multiply: ∂E/∂W₁ = h₁ × δₒ = 2 × (−2) = <b>−4</b>.</p>
+<p><b>Check with numbers:</b> W₁ = 1.01 → o = 2.02 → E = ½(1.98)² = 1.9602. E fell 0.0398 for a raise of 0.01 → rate ≈ −4. ✔</p>
+<p><b>Update:</b> new W₁ = W₁ − α × slope = 1 − 0.25 × (−4) = 1 + 1 = <b>2</b>. (A negative slope means "raising W₁ helps", so the update raises it.)</p>
+<p><b>Rule to remember:</b> slope of an output weight = δₒ × the hidden value it multiplies.</p>`},
+ {step:"Exam shape: hidden weights",key:"es2",kind:"num",q:R`<p>\(h_1=\text{ReLU}(w_{11}x_1+w_{21}x_2)\), \(h_2=\text{ReLU}(w_{12}x_1+w_{22}x_2)\), \(o=W_1h_1+W_2h_2\), \(E=\frac12(y-o)^2\). x = (2, 1), y = 4, α = 0.25; \(w_{11}=1,w_{21}=0,w_{12}=-1,w_{22}=1,W_1=W_2=1\). Find \(\partial E/\partial w_{11}\), \(\partial E/\partial w_{21}\), \(\partial E/\partial w_{12}\), and the new \(w_{11}\).</p>`,ans:[-4,-2,0,2],lab:["∂E/∂w₁₁","∂E/∂w₂₁","∂E/∂w₁₂","new w₁₁"],sol:R`<p><b>What the network is, in words.</b> Two inputs x₁ = 2, x₂ = 1. Each hidden unit multiplies the inputs by its own weights and adds them (its <b>sum</b>), then applies ReLU (negative → 0, positive stays). The output o = W₁h₁ + W₂h₂ has no ReLU. The error E = ½(y − o)² is 0 when o hits the target y = 4.<br>
+<b>What ∂E/∂(weight) asks:</b> if I raise this one weight by a tiny bit, how much does E change, per unit of raise?</p>
+<p><b>Forward pass (just plug in):</b><br>
+h₁'s sum = w₁₁x₁ + w₂₁x₂ = 1·2 + 0·1 = <b>2</b> → h₁ = ReLU(2) = <b>2</b><br>
+h₂'s sum = w₁₂x₁ + w₂₂x₂ = (−1)·2 + 1·1 = <b>−1</b> → h₂ = ReLU(−1) = <b>0</b><br>
+o = W₁h₁ + W₂h₂ = 1·2 + 1·0 = <b>2</b>, and E = ½(4 − 2)² = <b>2</b>. The output is too low.</p>
+<p><b>The output's δ</b> ("if o goes up by 1, how much does E change?"): for E = ½(y − o)² the rule is δₒ = −(y − o) = −(4 − 2) = <b>−2</b>.<br>
+Check with numbers: o = 2.01 gives E = ½(1.99)² = 1.98005, a drop of about 0.02 for a raise of 0.01 → rate −2. ✔ Negative = raising o lowers the error.</p>
+<p><b>h₁'s δ (the "hidden delta")</b>: if h₁'s <i>sum</i> goes up by 1, how much does E change? Follow the chain one link at a time:<br>
+• h₁'s sum → h₁: the sum is 2 (positive), so ReLU passes it straight through: h₁ goes up by <b>1</b>.<br>
+• h₁ → o: o = W₁h₁ + …, so o goes up by <b>W₁ = 1</b> (the old W₁, before any update).<br>
+• o → E: E changes by <b>δₒ = −2</b>.<br>
+Multiply the links: δ₁ = 1 × 1 × (−2) = <b>−2</b>.</p>
+<p><b>Weights into h₁: slope = δ₁ × the input the weight multiplies.</b> Raising w₁₁ by 1 raises h₁'s sum by x₁ = 2; raising w₂₁ by 1 raises it by x₂ = 1.<br>
+∂E/∂w₁₁ = −2 × 2 = <b>−4</b><br>
+∂E/∂w₂₁ = −2 × 1 = <b>−2</b></p>
+<p><b>Check with numbers:</b> w₁₁ = 1.01 → h₁'s sum = 2.02 → h₁ = 2.02 → o = 2.02 → E = 1.9602. E fell 0.0398 for a raise of 0.01 → rate ≈ −4. ✔</p>
+<p><b>Weight into h₂ (w₁₂):</b> h₂'s sum is −1, negative. ReLU outputs 0 for every negative number, so nudging the sum (−1 → −0.99) leaves h₂ at 0: the first link is <b>0</b>. Then δ₂ = 0 × W₂ × δₒ = 0, and ∂E/∂w₁₂ = 0 × x₁ = <b>0</b>. (A "dead" unit learns nothing from this input.)</p>
+<p><b>Update:</b> new w₁₁ = w₁₁ − α × slope = 1 − 0.25 × (−4) = 1 + 1 = <b>2</b>.</p>
+<p><b>One line to remember:</b> for a hidden weight, multiply backwards along its path:<br>
+∂E/∂w = δₒ × (weight from the hidden unit to the output) × (ReLU slope: 1 or 0) × (the input).<br>
+w₁₁: (−2) × 1 × 1 × 2 = −4. w₂₁: (−2) × 1 × 1 × 1 = −2. w₁₂: (−2) × 1 × <b>0</b> × 2 = 0.</p>`},
  {step:"Exam shape",key:"es1",kind:"num",q:R`<p>A sigmoid neuron computes z = w·x, then f = σ(z) = 1 ÷ (1 + e^(−z)). Error \(E=\frac12(y-f)^2\). Update: new w = w − α × ∂E/∂w.</p>
-<p>w = [0, 0], x = [1, 2], y = 1, α = 1. Find f, then the new \(w_1\) and \(w_2\).</p>`,ans:[0.5,0.125,0.25],lab:["f","w₁","w₂"],sol:R`<p><b>Step 1, forward:</b> z = 0·1 + 0·2 = 0, so f = σ(0) = 1/(1 + 1) = <b>0.5</b>.</p>
-<p><b>Step 2, chain rule:</b> ∂E/∂wᵢ = (∂E/∂f) × (∂f/∂z) × (∂z/∂wᵢ)</p>
-<p>∂E/∂f = −(y − f) = −(1 − 0.5) = −0.5<br>∂f/∂z = f(1 − f) = 0.5 × 0.5 = 0.25 (this is the sigmoid's slope)<br>∂z/∂wᵢ = xᵢ</p>
-<p>The first two multiply to δ = −0.5 × 0.25 = −0.125.</p>
-<p><b>Step 3, slope for each weight</b> = δ × its input:<br>w₁: −0.125 × 1 = −0.125<br>w₂: −0.125 × 2 = −0.25</p>
-<p><b>Step 4, update</b> (w − α × slope):<br>w₁ = 0 − 1 × (−0.125) = <b>0.125</b><br>w₂ = 0 − 1 × (−0.25) = <b>0.25</b></p>`}
+<p>w = [0, 0], x = [1, 2], y = 1, α = 1. Find f, then the new \(w_1\) and \(w_2\).</p>`,ans:[0.5,0.125,0.25],lab:["f","w₁","w₂"],sol:R`<p><b>What the neuron is, in words.</b> It multiplies each input by its weight and adds them (z), then squashes z with the sigmoid σ, which turns any number into something between 0 and 1. The error E = ½(y − f)² is 0 when f hits the target y = 1.</p>
+<p><b>Step 1, forward:</b> z = w₁x₁ + w₂x₂ = 0·1 + 0·2 = <b>0</b>, so f = σ(0) = 1 ÷ (1 + e⁰) = 1 ÷ 2 = <b>0.5</b>. The output is too low (target 1).</p>
+<p><b>Step 2, the neuron's δ</b> ("if z goes up by 1, how much does E change?"). Two links:<br>
+• z → f: the sigmoid's slope is f(1 − f) (a fact to memorise) = 0.5 × 0.5 = <b>0.25</b>. So f goes up by 0.25.<br>
+• f → E: for E = ½(y − f)² the rule is −(y − f) = −(1 − 0.5) = <b>−0.5</b>.<br>
+Multiply: δ = 0.25 × (−0.5) = <b>−0.125</b>.</p>
+<p><b>Step 3, each weight's slope = δ × the input it multiplies</b> (raising wᵢ by 1 raises z by xᵢ):<br>
+∂E/∂w₁ = −0.125 × 1 = −0.125<br>
+∂E/∂w₂ = −0.125 × 2 = −0.25</p>
+<p><b>Check with numbers:</b> w₂ = 0.01 → z = 0.02 → f ≈ 0.505 → E = ½(0.495)² ≈ 0.12251, versus 0.125 before. E fell about 0.0025 for a raise of 0.01 → rate ≈ −0.25. ✔</p>
+<p><b>Step 4, update</b> (new w = w − α × slope, α = 1):<br>
+w₁ = 0 − 1 × (−0.125) = <b>0.125</b><br>
+w₂ = 0 − 1 × (−0.25) = <b>0.25</b></p>
+<p><b>Same pattern as the ReLU network:</b> δ = (error's slope) × (activation's slope), then weight slope = δ × input. Only the activation slope changed: ReLU's is 1 or 0, sigmoid's is f(1 − f).</p>`}
 ]},
 cnn:{learn:R`<p class="idea"><b>The big idea:</b> a fully connected layer on an image needs a weight for every pixel times every neuron, which explodes as images grow. A convolutional layer uses one small block of weights, a <i>filter</i>, and slides it over the whole image. Pooling then shrinks the result.</p>
 <p><b>Two tricks</b> (slides): <i>local connections</i> (each output looks at a small patch) and <i>weight sharing</i> (every position uses the same filter).</p>
