@@ -832,12 +832,14 @@ lm:{learn:R`<p class="idea"><b>The big idea:</b> a language model guesses the ne
 <li><b>Same for both:</b> both give a chance to every possible next word, so both can be scored with perplexity.</li></ul>`,
 exam:R`Only small parts: true/false and matching on bigram models vs LLMs (what each looks at, counting vs learning, zeros without smoothing, perplexity). The counting below is how you judge those statements.`,
 warm:[
- {step:"One bigram",kind:"num",q:R`<p>In the slides' corpus, "i" appears twice and "i loved" once. P(loved | i)?</p>`,ans:[1/2],sol:R`<p>P(loved | i) means: "after the word i, how often does loved come next?"</p>
-<p>Out of the <b>2</b> times "i" appears, it's followed by "loved" <b>1</b> time.</p>
-<p>So P(loved | i) = 1 ÷ 2 = <b>1/2</b>.</p>
-<p><b>Why not 1/3?</b> The "i loved" is not a third, separate thing. It's one of the two i's. List the two times "i" appears:</p>
-<p>① i <b>loved</b> this movie<br>② i <b>hated</b> this movie</p>
-<p>That's 2 i's: one followed by loved, one followed by hated. So it's 1 out of 2, not 1 out of 3. The bottom of the fraction is only "how many times i appears"; don't add the pair count to it.</p>`},
+ {step:"One bigram",kind:"num",q:R`<p>The slides' sentences:</p>
+<p>① &lt;s&gt; i loved this movie &lt;/s&gt;<br>② &lt;s&gt; i hated this movie &lt;/s&gt;<br>③ &lt;s&gt; this movie was great &lt;/s&gt;</p>
+<p>P(loved | i) = out of all the times the word "i" appears, what fraction of them have "loved" right after?</p>`,ans:[1/2],sol:R`<p><b>Step 1: find every "i".</b> There are 2: one in ①, one in ②. (③ has none.) That's the bottom of the fraction: <b>2</b>.</p>
+<p><b>Step 2: of those 2, how many have "loved" next?</b></p>
+<p>① i → <b>loved</b> ✔<br>② i → <b>hated</b> ✘</p>
+<p>Just 1. That's the top: <b>1</b>.</p>
+<p><b>Answer:</b> 1 out of 2 = <b>1/2</b>.</p>
+<p><b>Not 1/3:</b> the bottom is just the number of i's (2). The "i loved" is one of those same two i's, not an extra one, so you don't add it on.</p>`},
  {step:"Start symbol",kind:"num",q:R`<p>Two of the three sentences start "&lt;s&gt; i". P(i | &lt;s&gt;)?</p>`,ans:[2/3],sol:R`<p>P(i | &lt;s&gt;) means: "how often is i the first word of a sentence?"</p>
 <p>Every sentence starts with &lt;s&gt;, so &lt;s&gt; appears <b>3</b> times. It's followed by "i" in <b>2</b> of them.</p>
 <p>So P(i | &lt;s&gt;) = <b>2/3</b>.</p>`},
