@@ -983,7 +983,7 @@ nn:{learn:R`<p class="idea"><b>The big idea:</b> a neuron takes a weighted sum o
 <h5>A perceptron's boundary (Practice 2)</h5>
 <p>Output 1 when \(w_1x_1+w_2x_2+b&gt;0\). The boundary is the line where the sum is exactly 0: with w = (1, 1), b = −1.5 it is \(x_1+x_2=1.5\). Swap the step for a sigmoid and the same neuron is logistic regression.</p>
 <h5>Counting an MLPClassifier</h5>
-<p><code>hidden_layer_sizes=(10, 6)</code> on 8 features and 3 output neurons is the chain 8 → 10 → 6 → 3. <code>coefs_</code> has one matrix per arrow: shapes (8, 10), (10, 6), (6, 3). Weights 80 + 60 + 18 = 158, biases 10 + 6 + 3 = 19 (one per non-input neuron), total 177.</p>`,
+<p><code>hidden_layer_sizes=(10, 6)</code> on 8 features and 3 output neurons is the chain 8 → 10 → 6 → 3: <code>(10, 6)</code> lists only the hidden layers, and the input (8) and output (3) layers are added on the ends. <code>coefs_</code> has one matrix per arrow (the connections between two neighbouring layers), so 3 matrices, not 2: shapes (8, 10), (10, 6), (6, 3). Weights 80 + 60 + 18 = 158, biases 10 + 6 + 3 = 19 (one per non-input neuron), total 177.</p>`,
 exam:R`Q2 on both, 16 points. Practice 1: a ReLU network's output for all four binary inputs (it computes XNOR), whether one perceptron could, one neuron's z with step, ReLU and leaky ReLU, then true/false. Practice 2: a perceptron's sums, outputs and boundary line, counting an <code>MLPClassifier</code>'s weight matrices and parameters, and matching activations to descriptions.`,
 warm:[
  {step:"Weighted sum",kind:"num",q:R`<p>A neuron first computes its <b>weighted sum</b> z = w₁x₁ + w₂x₂ + b: each weight times its input, added up, plus the bias b.</p>
@@ -1020,7 +1020,9 @@ warm:[
 <p>The boundary line is where the sum is exactly 0: 2x₁ + x₂ = 4.</p>`},
  {step:"Count an MLP",key:"mc1",kind:"num",q:R`<p>In scikit-learn, <code>coefs_</code> holds one weight matrix for each pair of neighbouring layers, and every neuron after the input has one bias.</p>
 <p><code>MLPClassifier(hidden_layer_sizes=(5, 4))</code> with 3 input features and 4 output neurons. Find the number of matrices in <code>coefs_</code>, the weights, the biases, and the total.</p>`,ans:[3,51,13,64],lab:["matrices","weights","biases","total"],sol:R`<p><b>Step 1: write the chain of layer sizes.</b> 3 features in → hidden 5 → hidden 4 → 4 outputs: 3 → 5 → 4 → 4.</p>
-<p><b>Step 2: matrices.</b> One per arrow. 3 arrows → <b>3</b>.</p>
+<p><b>Step 2: matrices.</b> A weight matrix holds the connections <i>between</i> two neighbouring layers, so there is one per arrow, not one per layer. Why 3 when <code>(5, 4)</code> lists only 2 numbers? Because <code>hidden_layer_sizes</code> lists only the <b>hidden</b> layers. The input layer (3) and the output layer (4) are there too, so the network has 4 layers in total, and 4 layers have 3 gaps between them:</p>
+<p>3 →<sub>matrix 1 (3×5)</sub> 5 →<sub>matrix 2 (5×4)</sub> 4 →<sub>matrix 3 (4×4)</sub> 4 → <b>3</b> matrices.</p>
+<p>Shortcut: matrices = number of hidden layers + 1.</p>
 <p><b>Step 3: weights.</b> Each arrow is (size before × size after): 3×5 = 15, 5×4 = 20, 4×4 = 16. Total <b>51</b>.</p>
 <p><b>Step 4: biases.</b> One per neuron after the input: 5 + 4 + 4 = <b>13</b>.</p>
 <p><b>Total</b> 51 + 13 = <b>64</b>.</p>`},
